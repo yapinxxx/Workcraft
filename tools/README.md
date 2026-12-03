@@ -1,0 +1,59 @@
+# tools
+
+What keeps this repo reliable. Nothing here is copied into projects, except the skill evals,
+which travel inside each skill.
+
+| Tool | What it checks | Cost | Run |
+|---|---|---|---|
+| [`leak-check.sh`](leak-check.sh) | No private name enters the repo (deny-list outside the repo) | free | pre-commit hook; `tools/leak-check.sh --all` |
+| [`test/`](test/) | The scripts and templates work | free, ~20 s | `tools/test/run.sh` |
+| [`evals/`](evals/) | The skills make an agent do the right thing | **quota** | `tools/evals/run.sh` (dry run), then `--yes` |
+
+Run `tools/test/run.sh` before every commit that touches `core/`, `workflows/` or `tools/`, and
+before tagging. Run the evals before tagging when a skill changed, and after a model change.
+
+## Script tests (`test/`)
+
+`run.sh [test_name ...]` runs each `test_*.sh` with `HOME` set to a fresh temp dir, so the
+example project, git's global config and every file the scripts write stay inside it. Needs
+bash, git and python3; uses `shellcheck` when installed.
+
+| Test | Covers |
+|---|---|
+| `test_new_project` | Both workflows bootstrap; links; no placeholder left; rerun and existing files are left alone; dry run writes nothing; bad input refused |
+| `test_role_skills` | Linking, switching and clearing a role; git status stays clean; tracked skills untouched; workspace conf wins; fallback conf |
+| `test_link_config` | Linking, backup of a different copy, tracked files skipped, rerun |
+| `test_leak_check` | Blocks content, file names and identities on a made-up deny-list; no false positive on a longer word; missing or empty list fails closed |
+| `test_knowledge_check` | Finds stale, header-less, temporary, superseded and broken-link docs; lists forge references; skill links |
+| `test_eval_fixture` | The eval fixture builds, every case has its files, each scaffold rebuilds it, the seeder refuses a real overlay |
+| `test_lint` | Every `{{X}}` is filled by `new-project.sh` and documented; every workflow has its required files; skill front matter; scripts parse |
+
+A new script or template rule gets a test here first: it should fail before the change.
+
+## Skill evals (`evals/`)
+
+Cases live with their skill: `core/skills/<skill>/evals/<case>/` (`case.yaml`, `prompt.md`,
+`graders/`, `scaffold.sh`), in the `claude plugin eval` format. Graders are `regex` checks on
+files the agent wrote (free) and `llm` criteria (judged by a small model).
+
+- `build-fixture.sh` builds the example project with **relative paths**, seeded by
+  `seed-fixture.sh` (workflow notes with project names to strip, an active item, a stale note, a
+  broken link, a temporary draft). Skills rendered from it point into whatever folder a run
+  starts in.
+- `run.sh` builds it once to render the skills under test, then runs `claude plugin eval
+  --scaffold` on each; every case's `scaffold.sh` rebuilds the fixture in its own empty
+  workspace. `seed-fixture.sh` refuses any overlay without the `.workcraft-fixture` marker.
+- Each run is a full agent session on your account plus a no-skill baseline arm. `run.sh`
+  defaults to `--allow-tools Write Edit --runs 1 --max-cost-usd 5 --no-publish` per skill (without
+  the Write/Edit grant the agent cannot save notes and every file check fails); without `--yes` it only prints
+  the commands.
+
+| Skill | Case | Checks |
+|---|---|---|
+| workflow-feedback | `sort-general-vs-custom` | Two open notes, sorted general / custom with reasons; workcraft untouched |
+| workflow-feedback | `harvest-strips-project-names` | Proposals only for open general notes, without names, keeping the reason; waits for the owner |
+| knowledge-capture | `decision-with-rejected-alternative` | Dated decision record with the rejected option and its reason; evidence marked |
+| knowledge-resume | `resume-reads-work-first` | Brief from WORK.md and the area note; statuses flagged unverified; no changes |
+| knowledge-closeout | `weekly-check-stale-records` | Broken link, stale note, temporary draft, harvest candidates; nothing deleted |
+
+Projects carry these cases in their rendered skills; a project adds its own cases beside them.

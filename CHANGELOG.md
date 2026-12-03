@@ -20,6 +20,11 @@ project, never a name.
 
 ## Unreleased
 
+- tools: script tests (`tools/test/run.sh`, each test in a temp HOME) for new-project, role-skills,
+  link-config, leak-check, knowledge_check, the eval fixture, and a template/skill lint; skill
+  evals in `claude plugin eval` format under `core/skills/*/evals/`, run against a seeded example
+  fixture by `tools/evals/run.sh` (dry run unless `--yes`).
+
 - workflows: several workflows. `core/` keeps what every workflow shares; `workflows/team-forge-pr/`
   holds the team roles, workspace docs and PR worktree skill; new `workflows/solo-fork/` for one
   person on a fork of an upstream project (coordinator with task records, isolated issue

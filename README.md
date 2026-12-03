@@ -34,7 +34,7 @@ this loop.
 | **Workflows** | [`workflows/`](workflows/README.md) | One kind of project each | Roles, workspace docs and worktree skill: `team-forge-pr`, `solo-fork` |
 | **Profile** | [`profile/`](profile/PROFILE.md) | Me, in every project | My language, commit and report preferences |
 | **Projects** | [`projects/`](projects/README.md) | One project each | Only the values that differ (`project.env`) and extra notes. Projects with private material keep their overlay in their own private repo |
-| **Tools** | [`tools/`](tools/) | This repo | `leak-check.sh` and the pre-commit hook that runs it |
+| **Tools** | [`tools/`](tools/) | This repo | Leak check (pre-commit), script tests, skill evals; see [`tools/README.md`](tools/README.md) |
 
 Versions and what changed: [CHANGELOG.md](CHANGELOG.md).
 

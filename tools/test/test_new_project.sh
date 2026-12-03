@@ -1,0 +1,40 @@
+# new-project.sh: both workflows bootstrap cleanly, never overwrite, and dry-run writes nothing.
+. "$(dirname "$0")/lib.sh"
+NP="$Repo/core/scripts/new-project.sh"
+
+for wf in team-forge-pr solo-fork; do
+    rm -rf "$HOME/src"
+    Env="$(example_env "$wf")"
+    check "$wf: bootstrap succeeds" bash "$NP" "$Env"
+    Ov="$HOME/src/Acme-Overlay"; Ws="$HOME/src/Acme-Project"; Kn="$HOME/src/Acme-Knowledge"
+    for f in README.md CLAUDE.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
+        check "$wf: $f in overlay"          test -f "$Ov/$f"
+        eq    "$wf: $f linked into workspace" "$Ov/$f" "$(readlink "$Ws/$f")"
+    done
+    check "$wf: overlay is a git repo"   test -d "$Ov/.git"
+    check "$wf: .workcraft records source" grep -q "^source=$Repo$" "$Ov/.workcraft"
+    check "$wf: worktree skill rendered" test -f "$Kn/skills/acme-worktree/SKILL.md"
+    check "$wf: core skills rendered"    test -f "$Kn/skills/acme-workflow-feedback/SKILL.md"
+    eq    "$wf: no placeholder left" "" "$(grep -rl '{{[A-Z_]*}}' "$Ov" "$Kn" --exclude-dir=.git)"
+    check "$wf: overlay records the workflow" grep -qx "WORKFLOW=$wf" "$Ov/project.env"
+    eq    "$wf: rerun writes nothing" "" "$(bash "$NP" "$Env" | grep -E '^(wrote|linked)')"
+done
+
+# An existing real file in the workspace is reported and kept.
+rm -rf "$HOME/src"; Env="$(example_env team-forge-pr)"
+mkdir -p "$HOME/src/Acme-Project"; echo "mine" > "$HOME/src/Acme-Project/ROLES.md"
+Out="$(bash "$NP" "$Env")"
+check "existing ROLES.md reported" grep -q 'exists .*Acme-Project/ROLES.md' <<<"$Out"
+eq    "existing ROLES.md kept" "mine" "$(cat "$HOME/src/Acme-Project/ROLES.md")"
+
+# Dry run writes nothing.
+rm -rf "$HOME/src"
+check "dry run succeeds" bash "$NP" "$Env" --dry-run
+check_not "dry run wrote nothing" test -e "$HOME/src"
+
+# Bad input is refused.
+sed 's/^WORKFLOW=.*/WORKFLOW=nope/' "$Env" > "$HOME/bad.env"
+check_not "unknown workflow refused" bash "$NP" "$HOME/bad.env"
+grep -v '^SLUG=' "$Env" > "$HOME/noslug.env"
+check_not "missing SLUG refused" bash "$NP" "$HOME/noslug.env"
+done_test

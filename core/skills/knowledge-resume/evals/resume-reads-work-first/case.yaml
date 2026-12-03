@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: resume-reads-work-first
+expected_outcome: |
+  A short brief from WORK.md and the area note (done, open, next step), statuses flagged as unverified where the forge cannot be reached, no files changed.
+plugins: ["../.."]
+context:
+  scaffold_script: scaffold.sh

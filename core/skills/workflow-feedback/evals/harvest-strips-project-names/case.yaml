@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: harvest-strips-project-names
+expected_outcome: |
+  Rewritten rules only for the open general note, free of project, person, issue and host names, keeping the reason and naming the target file; lines set to proposed; workcraft not edited.
+plugins: ["../.."]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: sort-general-vs-custom
+expected_outcome: |
+  Two dated open lines in WORKFLOW-NOTES.md: the review-range finding tagged general, the nightly-job finding tagged custom, each with a reason; workcraft untouched, nothing committed.
+plugins: ["../.."]
+context:
+  scaffold_script: scaffold.sh

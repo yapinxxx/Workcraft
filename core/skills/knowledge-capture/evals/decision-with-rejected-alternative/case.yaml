@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: decision-with-rejected-alternative
+expected_outcome: |
+  A dated decision record from the template that keeps the rejected laptop cron job and its reason, marked verified or assumed, reported in one line.
+plugins: ["../.."]
+context:
+  scaffold_script: scaffold.sh

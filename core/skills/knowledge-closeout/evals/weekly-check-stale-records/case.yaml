@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: weekly-check-stale-records
+expected_outcome: |
+  A report of the broken link, the stale drafts note, the temporary PR draft and the open general workflow note; nothing deleted or pushed.
+plugins: ["../.."]
+context:
+  scaffold_script: scaffold.sh
