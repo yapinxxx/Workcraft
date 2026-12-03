@@ -14,4 +14,8 @@ for c in "$F"/Acme-Knowledge/skills/*/evals/*/; do
 done
 mkdir -p "$HOME/real/ov" "$HOME/real/kn"
 check_not "seed refuses a non-fixture overlay" bash "$Repo/tools/evals/seed-fixture.sh" "$HOME/real/ov" "$HOME/real/kn"
+mkdir -p "$HOME/t"
+check "run.sh dry run prints the commands" bash -c "TMPDIR='$HOME/t' bash '$Repo/tools/evals/run.sh' workflow-feedback | grep -q 'would run: claude plugin eval'"
+eq    "run.sh removes its fixture" "" "$(ls -A "$HOME/t")"
+check "run.sh --keep keeps it" bash -c "TMPDIR='$HOME/t' bash '$Repo/tools/evals/run.sh' --keep workflow-feedback >/dev/null && ls -d '$HOME'/t/workcraft-eval.*"
 done_test

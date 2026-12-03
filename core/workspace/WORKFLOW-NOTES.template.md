@@ -23,6 +23,7 @@ Started from workcraft {{WORKCRAFT_VERSION}} on {{TODAY}}.
 | `open` | Noted, nothing done yet |
 | `applied` | `[custom]`: changed in this workspace (say which file) |
 | `proposed` | `[general]`: rewritten proposal shown to the owner |
+| `approved` | `[general]`: owner said yes; waits at least 7 days, then a second check before it goes into workcraft |
 | `harvested` | `[general]`: committed to workcraft (say the version or commit subject) |
 | `dropped` | Owner decided against it (say why, so it is not proposed again) |
 

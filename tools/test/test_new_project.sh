@@ -27,6 +27,20 @@ Out="$(bash "$NP" "$Env")"
 check "existing ROLES.md reported" grep -q 'exists .*Acme-Project/ROLES.md' <<<"$Out"
 eq    "existing ROLES.md kept" "mine" "$(cat "$HOME/src/Acme-Project/ROLES.md")"
 
+# The project's identifiers reach the deny-list (env outside workcraft), once.
+D="$HOME/.config/workcraft/deny-words"
+check "deny-list created"        test -f "$D"
+eq    "deny-list is private"     600 "$(stat -c %a "$D")"
+check "project name denied"      grep -qxF '\bAcme\b' "$D"
+check "short slug as whole word" grep -qxF '\bacme\b' "$D"
+check "issue repo denied"        grep -qxF 'acme/app' "$D"
+eq    "no duplicates on rerun"   1 "$(bash "$NP" "$Env" >/dev/null; grep -cxF '\bAcme\b' "$D")"
+check "leak check now blocks the name" bash -c "grep -Eiqf <(grep -v '^#' '$D') <<<'notes about Acme'"
+# Inside workcraft (the example itself): deny-list untouched.
+rm -rf "$HOME/src" "$D"
+check "example env inside workcraft runs" bash "$NP" "$Repo/projects/example/project.env"
+check_not "example leaves the deny-list alone" test -e "$D"
+
 # Dry run writes nothing.
 rm -rf "$HOME/src"
 check "dry run succeeds" bash "$NP" "$Env" --dry-run

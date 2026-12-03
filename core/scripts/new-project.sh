@@ -11,6 +11,7 @@
 #   $WORKSPACE/  symlinks to those workspace files (the workspace folder is not a repo)
 #   $KNOWLEDGE/  README.md GOVERNANCE.md WORK.md CLEANUP.md templates/ skills/<slug>-*  (git init)
 # The product repo is never touched. Never overwrites: an existing file is reported and left alone.
+# Adds the project's identifiers to the private leak-check deny-list (not for files inside workcraft).
 # Leaves the agreement and profile in this repo: the workspace CLAUDE.md imports them.
 
 set -euo pipefail
@@ -113,6 +114,33 @@ done
 if [ "$Dry" != --dry-run ] && [ ! -d "$KNOWLEDGE/.git" ]; then
     git -C "$KNOWLEDGE" init -q -b main && echo "git init $KNOWLEDGE"
 fi
+
+# Leak check: this project's identifiers go into the private deny-list, so none of them can
+# enter workcraft. Skipped for project files kept inside workcraft (the example, or a project
+# whose names are not private).
+Deny="${WORKCRAFT_DENY:-$HOME/.config/workcraft/deny-words}"
+case "$(cd "$(dirname "$Env")" && pwd)/" in
+    "$Root"/*) echo "deny-list unchanged ($Env is inside workcraft)" ;;
+    *)
+        Ids=("$PROJECT" "$SLUG" "$MAIN_CHECKOUT" "${ISSUE_REF%%#*}")
+        [[ "$FORGE" == *.* ]] && Ids+=("$FORGE")
+        if [ "$Dry" = --dry-run ]; then
+            echo "would add to $Deny: ${Ids[*]}"
+        else
+            mkdir -p "$(dirname "$Deny")"; [ -e "$Deny" ] || install -m 600 /dev/null "$Deny"
+            Added=()
+            for id in "${Ids[@]}"; do
+                [ -n "$id" ] || continue
+                re="$(sed 's/[][\\.*^$()+?{}|]/\\&/g' <<<"$id")"
+                [ ${#id} -lt 5 ] && re="\\b$re\\b"   # short ids only as whole words
+                grep -qxF -- "$re" "$Deny" && continue
+                [ ${#Added[@]} -eq 0 ] && printf '# %s (new-project.sh %s)\n' "$PROJECT" "$TODAY" >> "$Deny"
+                echo "$re" >> "$Deny"; Added+=("$id")
+            done
+            echo "deny-list $Deny: added ${Added[*]:-nothing new}"
+        fi
+        ;;
+esac
 
 cat <<EOF
 

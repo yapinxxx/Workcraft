@@ -80,7 +80,9 @@ The list and meaning of every placeholder is in [core/README.md](core/README.md#
 - **Project end:** a retro in `retros/<YYYY-MM>-<kind-of-project>.md`.
 - **Safety:** every commit here passes `tools/leak-check.sh`, which blocks the names in a private
   deny-list kept outside the repo (`~/.config/workcraft/deny-words`). After cloning, run once:
-  `git config core.hooksPath tools/hooks`.
+  `git config core.hooksPath tools/hooks`. The pre-push hook checks the whole history and
+  refuses to push until the owner has checked the employer's policy and recorded it with
+  `git config workcraft.policy-checked <date>`.
 
 ## Rules for this repo
 

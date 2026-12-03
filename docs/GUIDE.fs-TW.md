@@ -61,7 +61,9 @@ mkdir -p ~/.config/workcraft && $EDITOR ~/.config/workcraft/deny-words && chmod 
 tools/test/run.sh                                      # all tests should pass
 ```
 
-Deny-list 一逝一个 regex：頭家、產品、主機佮同事的名。伊囥佇 repo 外口，因為這份清單本身就是私人的。無這份清單，逐个 commit 攏會予人拒絕。
+Deny-list 一逝一个 regex：頭家、產品、主機佮同事的名。伊囥佇 repo 外口，因為這份清單本身就是私人的。無這份清單，逐个 commit 攏會予人拒絕。`new-project.sh` 會共逐个新專案的名加入去。
+
+仝一个 hooks 資料夾閣有一个 pre-push hook：伊會檢查規个歷史，你若猶未檢查頭家對個人 repo 的規定、閣家己用 `git config workcraft.policy-checked <YYYY-MM-DD>` 記落來，伊就毋予 push。干焦 push 去個人的私人 remote，永遠莫 push 去頭家的伺服器。
 
 個人的 skill（隨在你，一台機器設一擺）：`ln -s ~/github-project/workcraft/profile/skills/* ~/.claude/skills/`。
 
@@ -96,9 +98,10 @@ Agent 愛守的規則對 `core/agreement/AGREEMENT.md` 佮 `profile/PROFILE.md` 
 
 1. **記：** 逐條 finding 是 overlay 的 `WORKFLOW-NOTES.md` 內底的一逝，標 `[general]`（仝款的專案會閣發生）抑是 `[custom]`（干焦這个專案），狀態 `open`。
 2. **Custom：** agent 提出欲按怎改專案家己的複本；你答應；狀態 `applied`。
-3. **General（逐禮拜抑是上尾）：** agent 共伊改寫，提掉專案的名，留原因，講伊應該囥佇 workcraft 的佗一个檔案；狀態 `proposed`。你揀好／欲改／放棄。
-4. **入去 workcraft：** 答應的規則佇遮改，佇 `CHANGELOG.md` 的 *Unreleased* 記一逝，過 leak check、review 了 commit；狀態 `harvested`。
-5. **專案結束：** 佇 `retros/<YYYY-MM>-<kind-of-project>.md` 寫一篇 retro，用專案的種類號名，永遠袂用伊真正的名。
+3. **General（逐禮拜抑是上尾）：** agent 共伊改寫，提掉專案的名，留原因，講伊應該囥佇 workcraft 的佗一个檔案，閣予一个毋知專案的審查者檢查（過關檢查）；狀態 `proposed`。你揀好／欲改／放棄。
+4. **冷靜期：** 你講好就變做 `approved`；規則佇私人的 overlay 等上無 7 工，才閣做第二擺過關檢查，你嘛閣讀一擺。
+5. **入去 workcraft：** 猶原有過的規則佇遮改，佇 `CHANGELOG.md` 的 *Unreleased* 記一逝，過 leak check、review 了 commit；狀態 `harvested`。
+6. **專案結束：** 佇 `retros/<YYYY-MM>-<kind-of-project>.md` 寫一篇 retro，用專案的種類號名，永遠袂用伊真正的名。
 
 ## 6. 版本佮更新專案
 
@@ -110,7 +113,7 @@ Agent 愛守的規則對 `core/agreement/AGREEMENT.md` 佮 `profile/PROFILE.md` 
 
 | 工具 | 用途 |
 |---|---|
-| `tools/leak-check.sh` | 逐个 commit 進前會跑；`--all` 檢查規个 repo |
+| `tools/leak-check.sh` | 逐个 commit 進前會跑；`--all` 檢查規个 repo；`--history` 檢查逐个 commit（pre-push hook） |
 | `tools/test/run.sh` | 腳本佮 template 的測試，免錢；commit `core/`、`workflows/`、`tools/` 進前跑 |
 | `tools/evals/run.sh` | Skill eval；本底是試跑，`--yes` 才會開額度 |
 | `tools/fs-tw-check.sh` | 掠出 fs-TW 文章內底干焦華語用的詞 |

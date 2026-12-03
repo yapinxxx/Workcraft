@@ -67,6 +67,12 @@ tools/test/run.sh                                      # all tests should pass
 
 The deny-list holds one regex per line: employer, product, host and colleague names. It stays
 outside the repo because the list itself is private. Without it every commit is refused.
+`new-project.sh` adds each new project's names to it.
+
+The same hooks folder holds a pre-push hook: it checks the whole history and refuses to push
+until you have checked your employer's policy on personal repos and recorded it yourself with
+`git config workcraft.policy-checked <YYYY-MM-DD>`. Push only to a personal private remote,
+never to your employer's servers.
 
 Personal skills (optional, once per machine): `ln -s ~/github-project/workcraft/profile/skills/* ~/.claude/skills/`.
 
@@ -110,10 +116,13 @@ imported by the workspace `CLAUDE.md`, so a change here reaches every project at
    `[general]` (would recur in similar projects) or `[custom]` (this project only), status `open`.
 2. **Custom:** the agent proposes the edit to the project's own copy; you approve; status `applied`.
 3. **General (weekly or at the end):** the agent rewrites it without project names, keeps the
-   reason, says which workcraft file it belongs in; status `proposed`. You pick yes / change / drop.
-4. **Into workcraft:** approved rules are edited here, noted under *Unreleased* in
+   reason, says which workcraft file it belongs in, and a reviewer with no project context
+   checks it (the crossing check); status `proposed`. You pick yes / change / drop.
+4. **Cooling-off:** a yes sets `approved`; the rule waits at least 7 days in the private
+   overlay, then gets a second crossing check and a second read from you.
+5. **Into workcraft:** rules that still pass are edited here, noted under *Unreleased* in
    `CHANGELOG.md`, leak-checked, reviewed and committed; status `harvested`.
-5. **Project end:** a retro in `retros/<YYYY-MM>-<kind-of-project>.md`, named by the kind of
+6. **Project end:** a retro in `retros/<YYYY-MM>-<kind-of-project>.md`, named by the kind of
    project, never its real name.
 
 ## 6. Versions and updating a project
@@ -130,7 +139,7 @@ imported by the workspace `CLAUDE.md`, so a change here reaches every project at
 
 | Tool | Use |
 |---|---|
-| `tools/leak-check.sh` | Runs before every commit; `--all` checks the whole repo |
+| `tools/leak-check.sh` | Runs before every commit; `--all` checks the whole repo; `--history` every commit (the pre-push hook) |
 | `tools/test/run.sh` | Script and template tests, free; run before committing `core/`, `workflows/`, `tools/` |
 | `tools/evals/run.sh` | Skill evals; dry run by default, `--yes` spends quota |
 | `tools/fs-tw-check.sh` | Flags Mandarin-only words in an fs-TW text |

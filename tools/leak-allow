@@ -1,0 +1,6 @@
+# Exemptions for tools/leak-patterns: made-up values used in examples and tests.
+# One extended regex per line, matched against the hit; keep this list short and generic.
+@([a-z0-9-]+\.)*(example|invalid|test)$
+@example\.(com|org|net)$
+\bacme\.internal$
+^/home/me$

@@ -133,8 +133,20 @@ project end ──► retro by kind of project ──► retros/ ──► the n
 ```
 
 The rewrite step is the safety point: a lesson from a private project enters as a general rule
-with its reason, never with its names. `tools/leak-check.sh` (pre-commit) catches what the
-rewrite missed.
+with its reason, never with its names. Several layers guard it, because a trade secret is
+usually not a name and no word list catches it:
+
+| Guard | Catches | Kind |
+|---|---|---|
+| Allow-list: only rules about how people and agents work may cross | Product behaviour, architecture, customers, security findings, numbers, plans | Rule ([crossing check](core/skills/workflow-feedback/references/crossing-check.md), part 1) |
+| Review by a reader with no project context, seeing only the proposed text | Anything that lets a stranger identify the employer or learn something confidential | Judgement (part 2) |
+| Owner approval of each rule, then owner review of the commit | What both of the above missed | Judgement |
+| Cooling-off: an approved rule waits at least 7 days in the private overlay, then a second crossing check and a second read | Details that felt normal right after the problem | Time + judgement |
+| `tools/leak-check.sh` (pre-commit): private deny-list, extended with every project's identifiers by `new-project.sh`, plus built-in patterns (internal hosts, private IPs, e-mail addresses, home paths) | Names and identifiers | Automatic |
+| Pre-push hook: `leak-check.sh --history` over every commit, message and tag, and the owner's own record `git config workcraft.policy-checked <date>`; no remote until then, never the employer's servers | Anything committed by mistake reaching others | Automatic + physical limit |
+
+Employment contracts may count even generalised know-how as the employer's. Generic
+engineering practice is usually fine, but check the policy before this repo is ever published.
 
 ## Approvals, in one table
 

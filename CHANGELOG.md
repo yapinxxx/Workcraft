@@ -20,29 +20,28 @@ project, never a name.
 
 ## Unreleased
 
-- docs: architecture diagram (Mermaid) in both guides; plus a standalone illustrated
-  `docs/architecture.svg` and `docs/architecture.fs-TW.svg` (icons, notes, the improve loop) for readers who only want the picture.
+**Breaking** (allowed below 1.0): new layout with `workflows/`, and `project.env` needs
+`WORKFLOW=` and `OVERLAY=`.
 
-- docs: `docs/GUIDE.md` and `docs/GUIDE.fs-TW.md`, how to set up workcraft, start a project, work
-  with it daily, run the improve loop and update a project.
-- profile: `explain-fs-tw` skill (mirror the en-US text, Taigi not Mandarin, MOE Hanji) with a
-  Mandarin → Taigi word list; `tools/fs-tw-check.sh` flags Mandarin-only words outside code.
-
-- tools: script tests (`tools/test/run.sh`, each test in a temp HOME) for new-project, role-skills,
-  link-config, leak-check, knowledge_check, the eval fixture, and a template/skill lint; skill
-  evals in `claude plugin eval` format under `core/skills/*/evals/`, run against a seeded example
-  fixture by `tools/evals/run.sh` (dry run unless `--yes`).
-
-- workflows: several workflows. `core/` keeps what every workflow shares; `workflows/team-forge-pr/`
-  holds the team roles, workspace docs and PR worktree skill; new `workflows/solo-fork/` for one
-  person on a fork of an upstream project (coordinator with task records, isolated issue
-  worktrees, pinned review and test checkouts, upstream reference). `project.env` picks one with
-  `WORKFLOW=`. Breaking: layout and a new required value (allowed below 1.0).
-
-- core: overlay repo per project. `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
-  `project.env`, `.workcraft` (adopted version) and `config/` into a private overlay repo
-  (`OVERLAY=`) and symlinks them into the workspace; the product repo is never touched.
-  ARCHITECTURE explains how the files sit next to a project's own git.
+- **Overlay repo per project.** `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
+  `project.env`, `.workcraft` (adopted version) and `config/` into a private overlay repo and
+  symlinks them into the workspace; the product repo is never touched.
+- **Several workflows.** `core/` keeps what every workflow shares; `workflows/team-forge-pr/`
+  (team repo, reviewed PRs) and `workflows/solo-fork/` (one person on a fork) hold roles,
+  workspace docs, the worktree skill and the role → skill mapping.
+- **Safe harvest.** Before a rule from a project enters workcraft: a crossing check (allow-list
+  of what may cross, review by a reader with no project context), owner approval, a 7-day
+  cooling-off and a second check. `new-project.sh` adds each project's identifiers to the
+  private deny-list; `leak-check.sh` adds built-in patterns (private IPs, internal hosts,
+  e-mail addresses, home paths) and a `--history` mode; a pre-push hook needs a clean history
+  and the owner's `workcraft.policy-checked` mark.
+- **Tools.** Script tests (`tools/test/run.sh`, each in a temp HOME) and a template/skill lint;
+  skill evals in `claude plugin eval` format against a seeded example fixture
+  (`tools/evals/run.sh`, dry run unless `--yes`, cleans up after itself); `fs-tw-check.sh`.
+- **Docs and profile.** `docs/GUIDE.md` and `docs/GUIDE.fs-TW.md` (setup, starting a project,
+  daily work, the improve loop, updating); an architecture diagram in the guides and as
+  standalone illustrated SVGs in en-US and fs-TW; the `explain-fs-tw` profile skill with a
+  Mandarin → Taigi word list.
 
 ## v0.1.0 — 2026-12-03
 

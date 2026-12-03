@@ -5,7 +5,7 @@ which travel inside each skill.
 
 | Tool | What it checks | Cost | Run |
 |---|---|---|---|
-| [`leak-check.sh`](leak-check.sh) | No private name enters the repo (deny-list outside the repo) | free | pre-commit hook; `tools/leak-check.sh --all` |
+| [`leak-check.sh`](leak-check.sh) | No private name enters the repo: deny-list outside the repo (each project's identifiers added by `new-project.sh`) plus built-in patterns in `leak-patterns`, exemptions in `leak-allow` | free | pre-commit hook (`--staged`); pre-push hook (`--history`, plus the owner's `workcraft.policy-checked` mark); `--all` by hand |
 | [`test/`](test/) | The scripts and templates work | free, ~20 s | `tools/test/run.sh` |
 | [`fs-tw-check.sh`](fs-tw-check.sh) | An fs-TW text has no Mandarin-only words (list in `profile/skills/explain-fs-tw/references/`) | free | `tools/fs-tw-check.sh <file>` |
 | [`evals/`](evals/) | The skills make an agent do the right thing | **quota** | `tools/evals/run.sh` (dry run), then `--yes` |
@@ -49,6 +49,9 @@ files the agent wrote (free) and `llm` criteria (judged by a small model).
   defaults to `--allow-tools Write Edit --runs 1 --max-cost-usd 5 --no-publish` per skill (without
   the Write/Edit grant the agent cannot save notes and every file check fails); without `--yes` it only prints
   the commands.
+- Results (JSON and HTML report per skill) go to `./workcraft-eval-results/<time>/`
+  (git-ignored; `WORKCRAFT_EVAL_OUT` overrides). The temp fixture is removed afterwards;
+  `--keep` keeps it for debugging.
 
 | Skill | Case | Checks |
 |---|---|---|
