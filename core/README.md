@@ -1,16 +1,15 @@
 # core
 
-Generic parts: usable by anyone, in any project. Nothing here names a company, product, host
-or person.
+Shared parts: used by every workflow, in any project. Nothing here names a company, product,
+host or person. What differs between workflows (roles, workspace docs, the worktree skill) is in
+[`../workflows/`](../workflows/README.md).
 
 | Path | What | Used how |
 |---|---|---|
 | [`agreement/AGREEMENT.md`](agreement/AGREEMENT.md) | Working rules for agents: when to ask, review gates, reporting, git | Imported by every workspace `CLAUDE.md` |
-| [`roles/`](roles/) | `ROLES.template.md` (six roles and their flow), `HANDOFF.template.md`, `role-skills.conf` | Copied into the workspace |
-| [`workspace/`](workspace/) | `README.template.md`, `CLAUDE.template.md` for a "one folder per role" workspace | Copied into the workspace |
+| [`workspace/`](workspace/) | `WORKFLOW-NOTES.template.md` (findings about the workflow, tagged general or custom), `HANDOFF.template.md` (one task assignment) | Copied into the overlay |
 | [`knowledge/`](knowledge/) | Knowledge repo skeleton: `README`, `GOVERNANCE`, `WORK`, `CLEANUP`, `templates/` | Copied into a new knowledge repo |
-| [`skills/`](skills/) | `worktree`, `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` | Filled in and copied into the knowledge repo's `skills/` |
-| [`workflow-notes/`](workflow-notes/) | `WORKFLOW-NOTES.template.md`: findings about the workflow, tagged general or custom | Copied into the workspace |
+| [`skills/`](skills/) | `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` (each workflow adds its own `worktree`) | Filled in and copied into the knowledge repo's `skills/` |
 | [`scripts/`](scripts/) | `new-project.sh`, `role-skills.sh`, `link-config.sh` | Run from here |
 
 ## Placeholders
@@ -20,6 +19,7 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 | Placeholder | Meaning | Example |
 |---|---|---|
 | `{{PROJECT}}` | Display name | `Acme` |
+| `{{WORKFLOW}}` | Folder in `workflows/` | `team-forge-pr` |
 | `{{SLUG}}` | Lowercase name, used in skill names | `acme` |
 | `{{WORKSPACE}}` | Absolute path of the workspace folder (holds the role folders) | `/home/me/src/Acme-Project` |
 | `{{OVERLAY}}` | Absolute path of the project's private overlay repo (workspace files, notes, config) | `/home/me/src/Acme-Overlay` |

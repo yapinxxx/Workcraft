@@ -4,7 +4,7 @@
 # Usage: role-skills.sh <worktree> <role>
 #
 # - Roles and their skills come from role-skills.conf: the worktree's workspace copy
-#   (<workspace>/role-skills.conf) if present, else core/roles/role-skills.conf.
+#   (<workspace>/role-skills.conf) if present, else $ROLE_SKILLS_CONF, else the team-forge-pr one.
 # - Skills are linked from $ROLE_SKILLS_SRC/skills (default ~/github-project/agent-skills).
 # - Removes links left by a previous role first (only symlinks into $ROLE_SKILLS_SRC; real
 #   skills tracked by the repo are never touched).
@@ -25,7 +25,7 @@ Role="$2"
 
 Conf="$(dirname "$Wt")/role-skills.conf"
 [ -f "$Conf" ] || Conf="$(dirname "$(dirname "$Wt")")/role-skills.conf"
-[ -f "$Conf" ] || Conf="$Here/../roles/role-skills.conf"
+[ -f "$Conf" ] || Conf="${ROLE_SKILLS_CONF:-$Here/../../workflows/team-forge-pr/role-skills.conf}"
 
 Line="$(grep -E "^$Role( |$)" "$Conf" || true)"
 if [ -z "$Line" ]; then

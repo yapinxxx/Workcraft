@@ -1,7 +1,8 @@
 # Task: <short task name>
 
-Copy into the item's vault folder (`1. Projects/<Feature>/tasks/<task-id>.md`) when the Manager
-assigns a task. Only the assigned owner of the task updates it.
+Copy to `tasks/<task-id>.md` in the workspace (solo-fork), or into the item's vault folder
+`1. Projects/<Feature>/tasks/` (team-forge-pr, when the Manager assigns it). Only the assigned
+owner of the task updates it.
 
 | Field | Value |
 |---|---|

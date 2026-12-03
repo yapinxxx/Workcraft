@@ -48,7 +48,8 @@ so internal notes never reach a release.
 | Close out after merge: consolidate into `areas/`, backlog the rest, clean up | Manager | knowledge repo, `CLEANUP.md` | `knowledge-closeout` (Mode A) |
 | Weekly check: stale records, open follow-ups, one improvement | Owner + agent | knowledge repo | `knowledge-closeout` (Mode B) |
 
-The roles and their handoffs are in [core/roles/ROLES.template.md](core/roles/ROLES.template.md).
+The roles and their handoffs depend on the workflow: [workflows/](workflows/README.md)
+(`team-forge-pr`, `solo-fork`).
 
 ## Why a workspace folder per role
 
@@ -101,12 +102,13 @@ only through folder layout and symlinks.
 - **A personal file must be tracked on a branch** (a build script the dev setup needs): commit it
   as a separate, additive file on personal branches only; the PR preparer drops it.
 
-## Three layers of configuration
+## Layers of configuration
 
 ```
-core/      generic: anyone can use it            ─┐
-profile/   personal: imported into every project ─┼─► project workspace CLAUDE.md (imports)
-project    one project's values (project.env)    ─┘   + copied, filled-in templates
+core/                shared by every workflow        ─┐
+workflows/<name>/    one kind of project             ─┤
+profile/             personal: imported everywhere   ─┼─► project overlay: CLAUDE.md (imports)
+project.env          one project's values            ─┘   + copied, filled-in templates
 ```
 
 - **Imported, not copied:** `core/agreement/AGREEMENT.md` and `profile/PROFILE.md`. The

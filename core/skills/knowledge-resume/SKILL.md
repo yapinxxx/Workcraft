@@ -52,8 +52,10 @@ built on stale records sends the next session down the wrong path, so status alw
    ```
 
    Keep it short; link to the records rather than copying them.
-6. **New work:** the item gets a Manager (`{{PROJECT}}-Manager/<Feature>/`) and a vault folder
-   `1. Projects/<Feature>/` with its main note `<Feature>.md`; add a line to `WORK.md` Active.
+6. **New work:** the item gets a vault folder `1. Projects/<Feature>/` with its main note
+   `<Feature>.md`, and whoever coordinates in this workflow (a Manager folder
+   `{{PROJECT}}-Manager/<Feature>/` in team-forge-pr; the owner's `tasks/` records in solo-fork);
+   add a line to `WORK.md` Active.
    Read the related `areas/` note first.
 7. **Fix stale status** you found, then save as below. Tell the owner what changed.
 

@@ -30,7 +30,8 @@ this loop.
 
 | Layer | Folder | Who it is for | Contains |
 |---|---|---|---|
-| **Core** | [`core/`](core/README.md) | Anyone, any project | Roles, workspace layout, knowledge system, skills, scripts, the working agreement. No names, no project details |
+| **Core** | [`core/`](core/README.md) | Anyone, any project | What every workflow shares: the working agreement, knowledge system, improve loop, scripts. No names, no project details |
+| **Workflows** | [`workflows/`](workflows/README.md) | One kind of project each | Roles, workspace docs and worktree skill: `team-forge-pr`, `solo-fork` |
 | **Profile** | [`profile/`](profile/PROFILE.md) | Me, in every project | My language, commit and report preferences |
 | **Projects** | [`projects/`](projects/README.md) | One project each | Only the values that differ (`project.env`) and extra notes. Projects with private material keep their overlay in their own private repo |
 | **Tools** | [`tools/`](tools/) | This repo | `leak-check.sh` and the pre-commit hook that runs it |
@@ -54,7 +55,8 @@ The script creates, without overwriting anything that exists:
   `CLAUDE.md` imports the agreement and the profile from this repo, so a rule changed here
   reaches every project.
 - **the knowledge repo** (`$KNOWLEDGE`, a new git repo): `README.md`, `GOVERNANCE.md`,
-  `WORK.md`, `CLEANUP.md`, `templates/`, and the five skills with the project's values filled in.
+  `WORK.md`, `CLEANUP.md`, `templates/`, and the skills (four from core, the worktree skill from
+  the chosen workflow) with the project's values filled in.
 
 Then it prints the remaining manual steps: clone the code into the workspace, link the skills,
 and create the vault folder.

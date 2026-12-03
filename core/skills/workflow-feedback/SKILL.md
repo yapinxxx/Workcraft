@@ -39,8 +39,9 @@ skill under `{{KNOWLEDGE}}/skills/`), wait for the owner's yes, apply it, then s
    - No project, product, company, host, colleague or issue names; no paths of this project.
      Keep the *reason* — it is the valuable part — told as the kind of situation
      ("a PR branch was force-pushed after a conflict before the owner saw the resolution").
-   - Say where it goes: `core/agreement/AGREEMENT.md`, `core/roles/ROLES.template.md`, a skill
-     in `core/skills/`, or a workflow-specific file.
+   - Say where it goes: `core/agreement/AGREEMENT.md`, a shared skill in `core/skills/`, or a
+     file of the workflow this project uses (`workflows/<workflow>/ROLES.template.md`, its skills)
+     — or a new workflow, if this kind of project fits none of the existing ones.
    - If an existing rule already covers it, propose sharpening that rule instead of adding one.
 3. Show all proposals in one list; set each line to `Status: proposed`. Wait for the owner to
    pick (yes / change / drop).

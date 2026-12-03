@@ -4,8 +4,8 @@
 #
 # Usage: new-project.sh <project.env> [--dry-run]
 #
-# Reads the values from <project.env> (see projects/example/project.env), fills every
-# {{PLACEHOLDER}} in the core templates, and writes:
+# Reads the values from <project.env> (see projects/example/project.env), takes the templates of
+# workflows/$WORKFLOW plus core/, fills every {{PLACEHOLDER}}, and writes:
 #   $OVERLAY/    README.md ROLES.md CLAUDE.md HANDOFF.template.md role-skills.conf
 #                WORKFLOW-NOTES.md project.env .workcraft config/   (git init; private)
 #   $WORKSPACE/  symlinks to those workspace files (the workspace folder is not a repo)
@@ -28,8 +28,14 @@ TODAY="$(date +%F)"
 WORKCRAFT="$Root"
 WORKCRAFT_VERSION="$(git -C "$Root" describe --tags --always 2>/dev/null || echo unversioned)"
 : "${COMMIT_LANG:=en-US}"
+: "${WORKFLOW:=}"
+Wf="$Root/workflows/$WORKFLOW"
+if [ -z "$WORKFLOW" ] || [ ! -f "$Wf/ROLES.template.md" ]; then
+    echo "WORKFLOW must name a folder in $Root/workflows/: $(ls "$Root/workflows" | grep -v README | tr '\n' ' ')" >&2
+    exit 1
+fi
 
-Vars=(PROJECT SLUG WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
+Vars=(PROJECT SLUG WORKFLOW WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
 for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
@@ -61,12 +67,12 @@ link() {  # link <file in overlay> <link in workspace>
 }
 
 # Overlay: this project's workflow files, under version control, outside the product repo
-render "$Core/workspace/README.template.md"  "$OVERLAY/README.md"
-render "$Core/workspace/CLAUDE.template.md"  "$OVERLAY/CLAUDE.md"
-render "$Core/roles/ROLES.template.md"       "$OVERLAY/ROLES.md"
-render "$Core/roles/HANDOFF.template.md"     "$OVERLAY/HANDOFF.template.md"
-render "$Core/roles/role-skills.conf"        "$OVERLAY/role-skills.conf"
-render "$Core/workflow-notes/WORKFLOW-NOTES.template.md" "$OVERLAY/WORKFLOW-NOTES.md"
+render "$Wf/WORKSPACE-README.template.md"    "$OVERLAY/README.md"
+render "$Wf/CLAUDE.template.md"              "$OVERLAY/CLAUDE.md"
+render "$Wf/ROLES.template.md"               "$OVERLAY/ROLES.md"
+render "$Wf/role-skills.conf"                "$OVERLAY/role-skills.conf"
+render "$Core/workspace/HANDOFF.template.md" "$OVERLAY/HANDOFF.template.md"
+render "$Core/workspace/WORKFLOW-NOTES.template.md" "$OVERLAY/WORKFLOW-NOTES.md"
 if [ "$Dry" != --dry-run ]; then
     mkdir -p "$OVERLAY/config"
     [ -e "$OVERLAY/config/.gitkeep" ] || touch "$OVERLAY/config/.gitkeep"
@@ -94,9 +100,12 @@ render "$Core/knowledge/CLEANUP.template.md"    "$KNOWLEDGE/CLEANUP.md"
 for t in "$Core"/knowledge/templates/*.md; do
     render "$t" "$KNOWLEDGE/templates/$(basename "$t")"
 done
-(cd "$Core/skills" && find . -type f -not -path '*/__pycache__/*' -printf '%P\n') | while read -r Rel; do
-    Skill="${Rel%%/*}"
-    render "$Core/skills/$Rel" "$KNOWLEDGE/skills/$SLUG-$Skill/${Rel#*/}"
+for SkillRoot in "$Core/skills" "$Wf/skills"; do
+    [ -d "$SkillRoot" ] || continue
+    (cd "$SkillRoot" && find . -type f -not -path '*/__pycache__/*' -printf '%P\n') | while read -r Rel; do
+        Skill="${Rel%%/*}"
+        render "$SkillRoot/$Rel" "$KNOWLEDGE/skills/$SLUG-$Skill/${Rel#*/}"
+    done
 done
 for d in areas decisions proposals; do
     if [ "$Dry" != --dry-run ]; then mkdir -p "$KNOWLEDGE/$d"; touch "$KNOWLEDGE/$d/.gitkeep"; fi

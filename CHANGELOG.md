@@ -7,10 +7,24 @@ what changed in workcraft since. Versions are git tags `vMAJOR.MINOR.PATCH`:
 - **MINOR:** a new workflow part or rule (skill, script, agreement rule).
 - **PATCH:** wording, fixes, clarifications.
 
+**When to tag:** a tag is a release a project can adopt, not a mark on every commit. Changes
+collect under *Unreleased*; tag when a coherent batch is finished and tested, or right before a
+project adopts or updates (so it records a release, not a hash).
+
+**Before 1.0:** while the version starts with `0.`, the design is still settling and a breaking
+change bumps MINOR. `1.0.0` comes when the first real project has run on workcraft and it held
+up; from then on a breaking change bumps MAJOR.
+
 Harvested findings are added under **Unreleased** with where they came from, as a kind of
 project, never a name.
 
 ## Unreleased
+
+- workflows: several workflows. `core/` keeps what every workflow shares; `workflows/team-forge-pr/`
+  holds the team roles, workspace docs and PR worktree skill; new `workflows/solo-fork/` for one
+  person on a fork of an upstream project (coordinator with task records, isolated issue
+  worktrees, pinned review and test checkouts, upstream reference). `project.env` picks one with
+  `WORKFLOW=`. Breaking: layout and a new required value (allowed below 1.0).
 
 - core: overlay repo per project. `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
   `project.env`, `.workcraft` (adopted version) and `config/` into a private overlay repo

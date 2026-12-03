@@ -23,7 +23,7 @@ workspace docs, knowledge skeleton, skills) belong to the project; compare and p
 ```bash
 core/scripts/new-project.sh projects/<name>/project.env --dry-run              # files core would add
 git log --oneline <adopted-commit>..HEAD -- core/                               # what changed in core since
-diff -u core/skills/worktree/SKILL.md <knowledge>/skills/<slug>-worktree/SKILL.md   # placeholders vs values
+diff -u workflows/<workflow>/skills/worktree/SKILL.md <knowledge>/skills/<slug>-worktree/SKILL.md   # placeholders vs values
 ```
 
 Record the workcraft commit a project was created from in its knowledge repo's first
