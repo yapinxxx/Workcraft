@@ -20,6 +20,14 @@ project, never a name.
 
 ## Unreleased
 
+- docs: architecture diagram (Mermaid) in both guides; plus a standalone illustrated
+  `docs/architecture.svg` and `docs/architecture.fs-TW.svg` (icons, notes, the improve loop) for readers who only want the picture.
+
+- docs: `docs/GUIDE.md` and `docs/GUIDE.fs-TW.md`, how to set up workcraft, start a project, work
+  with it daily, run the improve loop and update a project.
+- profile: `explain-fs-tw` skill (mirror the en-US text, Taigi not Mandarin, MOE Hanji) with a
+  Mandarin → Taigi word list; `tools/fs-tw-check.sh` flags Mandarin-only words outside code.
+
 - tools: script tests (`tools/test/run.sh`, each test in a temp HOME) for new-project, role-skills,
   link-config, leak-check, knowledge_check, the eval fixture, and a template/skill lint; skill
   evals in `claude plugin eval` format under `core/skills/*/evals/`, run against a seeded example

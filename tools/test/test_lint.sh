@@ -34,6 +34,18 @@ for s in core/skills/*/SKILL.md workflows/*/skills/*/SKILL.md; do
     check "$s has a description" grep -qE '^description: .{40,}' "$s"
 done
 
+# Personal skills: plain name = folder.
+for s in profile/skills/*/SKILL.md; do
+    d="$(basename "$(dirname "$s")")"
+    eq "$s name matches folder" "$d" "$(sed -n 's/^name: //p' "$s" | head -1)"
+    check "$s has a description" grep -qE '^description: .{40,}' "$s"
+done
+
+# Standalone picture: well-formed SVG.
+for f in docs/*.svg; do
+    check "$f is valid XML" python3 -I -c "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])" "$f"
+done
+
 # Scripts parse.
 for f in core/scripts/*.sh tools/*.sh tools/hooks/* tools/test/*.sh; do
     check "bash -n $f" bash -n "$f"

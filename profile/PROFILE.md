@@ -17,6 +17,8 @@ project's own rules. Preferences only: nothing private, nothing from an employer
     elsewhere (PR bodies, code) is not translated.
   - Write MOE-recommended Hanji (佇, 毋, 袂, 予, 个, 佮), or full POJ — one script, no inline POJ
     glosses after Hanji, as short as the en-US version.
+  - How, with the common Mandarin traps: the `explain-fs-tw` skill in
+    [skills/explain-fs-tw/](skills/explain-fs-tw/SKILL.md); check a file with `tools/fs-tw-check.sh`.
 - **Names of languages** are written as codes: en-US, zh-TW, fs-TW. Never "English", "Chinese",
   "中文", "fstw".
 - **No Mandarin in en-US replies:** describe UI states in English instead of quoting zh-TW strings;

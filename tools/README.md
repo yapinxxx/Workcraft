@@ -7,6 +7,7 @@ which travel inside each skill.
 |---|---|---|---|
 | [`leak-check.sh`](leak-check.sh) | No private name enters the repo (deny-list outside the repo) | free | pre-commit hook; `tools/leak-check.sh --all` |
 | [`test/`](test/) | The scripts and templates work | free, ~20 s | `tools/test/run.sh` |
+| [`fs-tw-check.sh`](fs-tw-check.sh) | An fs-TW text has no Mandarin-only words (list in `profile/skills/explain-fs-tw/references/`) | free | `tools/fs-tw-check.sh <file>` |
 | [`evals/`](evals/) | The skills make an agent do the right thing | **quota** | `tools/evals/run.sh` (dry run), then `--yes` |
 
 Run `tools/test/run.sh` before every commit that touches `core/`, `workflows/` or `tools/`, and
@@ -26,6 +27,7 @@ bash, git and python3; uses `shellcheck` when installed.
 | `test_leak_check` | Blocks content, file names and identities on a made-up deny-list; no false positive on a longer word; missing or empty list fails closed |
 | `test_knowledge_check` | Finds stale, header-less, temporary, superseded and broken-link docs; lists forge references; skill links |
 | `test_eval_fixture` | The eval fixture builds, every case has its files, each scaffold rebuilds it, the seeder refuses a real overlay |
+| `test_fs_tw_check` | Flags Mandarin words outside code; every shipped `*.fs-TW.md` is clean |
 | `test_lint` | Every `{{X}}` is filled by `new-project.sh` and documented; every workflow has its required files; skill front matter; scripts parse |
 
 A new script or template rule gets a test here first: it should fail before the change.

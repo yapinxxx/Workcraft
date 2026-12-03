@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 840" width="1280" height="840" font-family="Ubuntu, 'Noto Sans', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>workcraft architecture</title>
+  <desc>How a project is built from workcraft with new-project.sh, what is copied and what is imported, and the improve loop that brings general findings back into workcraft.</desc>
+  <defs>
+    <marker id="a-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+    <marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f97316"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8b5cf6"/></marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+    <!-- Icons: 24x24, white strokes, drawn on a coloured circle -->
+    <g id="i-layers" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3 L21 8 L12 13 L3 8 Z"/><path d="M3 12 L12 17 L21 12"/><path d="M3 16 L12 21 L21 16"/></g>
+    <g id="i-branch" fill="none" stroke="#fff" stroke-width="2"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5 V16.5"/><path d="M18 10.5 C18 15 6 13 6 16.5"/></g>
+    <g id="i-person" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21 C4 15 20 15 20 21"/></g>
+    <g id="i-shield" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z"/><path d="M8.5 12 L11 14.5 L15.5 9.5"/></g>
+    <g id="i-key" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12 H21"/><path d="M17 12 V15"/><path d="M20 12 V14.5"/></g>
+    <g id="i-terminal" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9 L10 12 L7 15"/><path d="M12 15 H17"/></g>
+    <g id="i-lock" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"/></g>
+    <g id="i-folder" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V17 A2 2 0 0 1 19 19 H5 A2 2 0 0 1 3 17 Z"/></g>
+    <g id="i-book" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 6 C9 4 5 4 3 5 V19 C5 18 9 18 12 20 C15 18 19 18 21 19 V5 C19 4 15 4 12 6 Z"/><path d="M12 6 V20"/></g>
+    <g id="i-code" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 L3 12 L8 17"/><path d="M16 7 L21 12 L16 17"/></g>
+    <g id="i-pencil" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/><path d="M14 6 L18 10"/></g>
+    <g id="i-split" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 V12"/><path d="M12 12 L5 5"/><path d="M12 12 L19 5"/><path d="M5 9 V5 H9"/><path d="M19 9 V5 H15"/></g>
+    <g id="i-filter" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 5 H21 L14 13 V20 L10 18 V13 Z"/></g>
+    <g id="i-upload" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16 V4"/><path d="M7 9 L12 4 L17 9"/><path d="M4 20 H20"/></g>
+  </defs>
+
+  <rect width="1280" height="840" fill="#f8fafc"/>
+
+  <!-- Title and legend -->
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0f172a">workcraft</text>
+  <text x="40" y="78" font-size="15" fill="#64748b">How a project is built from it, and how every project makes it better</text>
+  <line x1="820" y1="46" x2="862" y2="46" stroke="#f97316" stroke-width="2" marker-end="url(#a-orange)"/>
+  <text x="872" y="51" font-size="13" fill="#334155">copied once (templates filled in)</text>
+  <line x1="820" y1="72" x2="862" y2="72" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-purple)"/>
+  <text x="872" y="77" font-size="13" fill="#334155">imported every session (never copied)</text>
+
+  <!-- workcraft repo -->
+  <rect x="40" y="110" width="360" height="420" rx="16" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="64" y="142" font-size="18" font-weight="700" fill="#3730a3">workcraft repo</text>
+  <text x="64" y="162" font-size="13" fill="#6366f1">personal · no private names</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="180" width="320" height="78" rx="12" fill="#fff" stroke="#e0e7ff"/>
+    <rect x="60" y="268" width="320" height="78" rx="12" fill="#fff" stroke="#e0e7ff"/>
+    <rect x="60" y="356" width="320" height="78" rx="12" fill="#fff" stroke="#e0e7ff"/>
+    <rect x="60" y="444" width="320" height="78" rx="12" fill="#fff" stroke="#e0e7ff"/>
+  </g>
+  <circle cx="96" cy="219" r="22" fill="#6366f1"/><use xlink:href="#i-layers" href="#i-layers" transform="translate(84 207)"/>
+  <text x="132" y="211" font-size="15" font-weight="700" fill="#1e1b4b">core/</text>
+  <text x="132" y="230" font-size="12.5" fill="#475569">Shared by every workflow: working</text>
+  <text x="132" y="246" font-size="12.5" fill="#475569">agreement, knowledge system, scripts</text>
+
+  <circle cx="96" cy="307" r="22" fill="#8b5cf6"/><use xlink:href="#i-branch" href="#i-branch" transform="translate(84 295)"/>
+  <text x="132" y="299" font-size="15" font-weight="700" fill="#1e1b4b">workflows/</text>
+  <text x="132" y="318" font-size="12.5" fill="#475569">One per kind of project:</text>
+  <text x="132" y="334" font-size="12.5" fill="#475569">team-forge-pr · solo-fork</text>
+
+  <circle cx="96" cy="395" r="22" fill="#ec4899"/><use xlink:href="#i-person" href="#i-person" transform="translate(84 383)"/>
+  <text x="132" y="387" font-size="15" font-weight="700" fill="#1e1b4b">profile/</text>
+  <text x="132" y="406" font-size="12.5" fill="#475569">My preferences, imported into</text>
+  <text x="132" y="422" font-size="12.5" fill="#475569">every project · my own skills</text>
+
+  <circle cx="96" cy="483" r="22" fill="#0ea5e9"/><use xlink:href="#i-shield" href="#i-shield" transform="translate(84 471)"/>
+  <text x="132" y="475" font-size="15" font-weight="700" fill="#1e1b4b">tools/</text>
+  <text x="132" y="494" font-size="12.5" fill="#475569">Leak check before every commit,</text>
+  <text x="132" y="510" font-size="12.5" fill="#475569">script tests, skill evals</text>
+
+  <!-- project.env and new-project.sh -->
+  <rect x="480" y="130" width="200" height="86" rx="12" fill="#fff" stroke="#fdba74" filter="url(#shadow)"/>
+  <circle cx="512" cy="173" r="20" fill="#f97316"/><use xlink:href="#i-key" href="#i-key" transform="translate(500 161)"/>
+  <text x="542" y="166" font-size="15" font-weight="700" fill="#7c2d12">project.env</text>
+  <text x="542" y="185" font-size="12.5" fill="#475569">one project's values,</text>
+  <text x="542" y="201" font-size="12.5" fill="#475569">kept private</text>
+  <line x1="580" y1="216" x2="580" y2="262" stroke="#475569" stroke-width="2" marker-end="url(#a-dark)"/>
+
+  <rect x="470" y="266" width="220" height="96" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="504" cy="314" r="20" fill="#f97316"/><use xlink:href="#i-terminal" href="#i-terminal" transform="translate(492 302)"/>
+  <text x="534" y="306" font-size="15" font-weight="700" fill="#7c2d12">new-project.sh</text>
+  <text x="534" y="325" font-size="12.5" fill="#475569">fills the templates,</text>
+  <text x="534" y="341" font-size="12.5" fill="#475569">never overwrites</text>
+
+  <path d="M380 219 C430 219 430 300 466 300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a-dark)"/>
+  <path d="M380 307 C425 307 425 326 466 326" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a-dark)"/>
+  <text x="406" y="206" font-size="12" fill="#475569">templates</text>
+
+  <!-- one project -->
+  <rect x="760" y="110" width="480" height="420" rx="16" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="784" y="142" font-size="18" font-weight="700" fill="#065f46">one project</text>
+  <text x="784" y="162" font-size="13" fill="#059669">private · lives next to the code</text>
+
+  <g filter="url(#shadow)">
+    <rect x="780" y="180" width="440" height="78" rx="12" fill="#fff" stroke="#d1fae5"/>
+    <rect x="780" y="276" width="440" height="138" rx="12" fill="#fff" stroke="#d1fae5"/>
+    <rect x="780" y="432" width="440" height="86" rx="12" fill="#fff" stroke="#d1fae5"/>
+  </g>
+  <circle cx="816" cy="219" r="22" fill="#10b981"/><use xlink:href="#i-lock" href="#i-lock" transform="translate(804 207)"/>
+  <text x="852" y="211" font-size="15" font-weight="700" fill="#064e3b">Overlay repo (private git)</text>
+  <text x="852" y="230" font-size="12.5" fill="#475569">ROLES · CLAUDE · WORKFLOW-NOTES · config</text>
+  <text x="852" y="246" font-size="12.5" fill="#475569">this project's own copy of the workflow</text>
+
+  <circle cx="816" cy="315" r="22" fill="#059669"/><use xlink:href="#i-folder" href="#i-folder" transform="translate(804 303)"/>
+  <text x="852" y="307" font-size="15" font-weight="700" fill="#064e3b">Workspace folder</text>
+  <text x="852" y="326" font-size="12.5" fill="#475569">where every role works, one worktree each</text>
+  <rect x="852" y="344" width="170" height="54" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="864" y="366" font-size="12" font-weight="700" fill="#065f46">README · ROLES · CLAUDE</text>
+  <text x="864" y="385" font-size="11.5" fill="#475569">symlinks to the overlay</text>
+  <rect x="1034" y="344" width="170" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="1046" y="366" font-size="12" font-weight="700" fill="#334155">product repo + worktrees</text>
+  <text x="1046" y="385" font-size="11.5" fill="#b91c1c">never touched by workcraft</text>
+
+  <circle cx="816" cy="475" r="22" fill="#0d9488"/><use xlink:href="#i-book" href="#i-book" transform="translate(804 463)"/>
+  <text x="852" y="467" font-size="15" font-weight="700" fill="#064e3b">Knowledge repo</text>
+  <text x="852" y="486" font-size="12.5" fill="#475569">WORK.md · areas · decisions</text>
+  <text x="852" y="502" font-size="12.5" fill="#475569">project skills, filled in from core</text>
+
+  <!-- copied once -->
+  <path d="M690 296 C730 296 730 219 776 219" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#a-orange)"/>
+  <path d="M690 336 C730 336 730 475 776 475" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#a-orange)"/>
+  <text x="694" y="204" font-size="12" fill="#c2410c">copied once</text>
+  <text x="694" y="502" font-size="12" fill="#c2410c">copied once</text>
+
+  <!-- imported every session -->
+  <path d="M380 395 C520 395 600 402 690 390 S 820 371 848 371" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-purple)"/>
+  <text x="478" y="420" font-size="12" fill="#6d28d9">imported every session:</text>
+  <text x="478" y="436" font-size="12" fill="#6d28d9">agreement (core) + profile</text>
+
+  <!-- improve loop -->
+  <rect x="40" y="560" width="1200" height="250" rx="16" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="64" y="594" font-size="17" font-weight="700" fill="#92400e">The improve loop: every project makes workcraft better</text>
+
+  <line x1="1130" y1="532" x2="1130" y2="626" stroke="#475569" stroke-width="2" marker-end="url(#a-dark)"/>
+  <text x="1140" y="552" font-size="12" fill="#475569">while working</text>
+  <line x1="220" y1="630" x2="220" y2="536" stroke="#6366f1" stroke-width="2.5" marker-end="url(#a-dark)"/>
+  <text x="232" y="552" font-size="12" font-weight="700" fill="#3730a3">approved rule comes back</text>
+
+  <g font-size="12" text-anchor="middle" fill="#475569">
+    <circle cx="1130" cy="660" r="28" fill="#10b981"/><use xlink:href="#i-code" href="#i-code" transform="translate(1118 648)"/>
+    <text x="1130" y="712" font-size="14" font-weight="700" fill="#1f2937">Work</text>
+    <text x="1130" y="730">use the workflow</text>
+    <text x="1130" y="746">in the project</text>
+
+    <circle cx="920" cy="660" r="28" fill="#f59e0b"/><use xlink:href="#i-pencil" href="#i-pencil" transform="translate(908 648)"/>
+    <text x="920" y="712" font-size="14" font-weight="700" fill="#1f2937">Note a finding</text>
+    <text x="920" y="730">one line in</text>
+    <text x="920" y="746">WORKFLOW-NOTES.md</text>
+
+    <circle cx="710" cy="660" r="28" fill="#f59e0b"/><use xlink:href="#i-split" href="#i-split" transform="translate(698 648)"/>
+    <text x="710" y="712" font-size="14" font-weight="700" fill="#1f2937">Sort it</text>
+    <text x="710" y="730">general: helps similar projects</text>
+    <text x="710" y="746">custom: this project only</text>
+
+    <circle cx="470" cy="660" r="28" fill="#f97316"/><use xlink:href="#i-filter" href="#i-filter" transform="translate(458 648)"/>
+    <text x="470" y="712" font-size="14" font-weight="700" fill="#1f2937">Harvest the general ones</text>
+    <text x="470" y="730">strip names, keep the reason,</text>
+    <text x="470" y="746">the owner approves</text>
+
+    <circle cx="220" cy="660" r="28" fill="#6366f1"/><use xlink:href="#i-upload" href="#i-upload" transform="translate(208 648)"/>
+    <text x="220" y="712" font-size="14" font-weight="700" fill="#1f2937">Into workcraft</text>
+    <text x="220" y="730">CHANGELOG, leak check,</text>
+    <text x="220" y="746">commit after review</text>
+  </g>
+
+  <g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="1152" cy="638" r="10" fill="#1f2937"/><text x="1152" y="642">1</text>
+    <circle cx="942" cy="638" r="10" fill="#1f2937"/><text x="942" y="642">2</text>
+    <circle cx="732" cy="638" r="10" fill="#1f2937"/><text x="732" y="642">3</text>
+    <circle cx="492" cy="638" r="10" fill="#1f2937"/><text x="492" y="642">4</text>
+    <circle cx="242" cy="638" r="10" fill="#1f2937"/><text x="242" y="642">5</text>
+  </g>
+
+  <g stroke="#b45309" stroke-width="2" marker-end="url(#a-dark)">
+    <line x1="1098" y1="660" x2="954" y2="660"/>
+    <line x1="888" y1="660" x2="744" y2="660"/>
+    <line x1="678" y1="660" x2="504" y2="660"/>
+    <line x1="438" y1="660" x2="254" y2="660"/>
+  </g>
+
+  <path d="M710 752 V764" stroke="#b45309" stroke-width="2"/>
+  <rect x="590" y="764" width="240" height="32" rx="8" fill="#fff" stroke="#fcd34d"/>
+  <text x="710" y="785" font-size="12" text-anchor="middle" fill="#92400e">custom → changes only this project's copy</text>
+</svg>

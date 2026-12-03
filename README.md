@@ -32,9 +32,12 @@ this loop.
 |---|---|---|---|
 | **Core** | [`core/`](core/README.md) | Anyone, any project | What every workflow shares: the working agreement, knowledge system, improve loop, scripts. No names, no project details |
 | **Workflows** | [`workflows/`](workflows/README.md) | One kind of project each | Roles, workspace docs and worktree skill: `team-forge-pr`, `solo-fork` |
-| **Profile** | [`profile/`](profile/PROFILE.md) | Me, in every project | My language, commit and report preferences |
+| **Profile** | [`profile/`](profile/PROFILE.md) | Me, in every project | My language, commit and report preferences; personal skills (`explain-fs-tw`) |
 | **Projects** | [`projects/`](projects/README.md) | One project each | Only the values that differ (`project.env`) and extra notes. Projects with private material keep their overlay in their own private repo |
 | **Tools** | [`tools/`](tools/) | This repo | Leak check (pre-commit), script tests, skill evals; see [`tools/README.md`](tools/README.md) |
+
+How to set it up and use it, step by step: [docs/GUIDE.md](docs/GUIDE.md)
+([fs-TW](docs/GUIDE.fs-TW.md)).
 
 Versions and what changed: [CHANGELOG.md](CHANGELOG.md).
 

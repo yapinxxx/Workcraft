@@ -1,0 +1,40 @@
+# Mandarin-only word	Taigi (MOE Hanji)	note
+# Read by tools/fs-tw-check.sh: column 1 is flagged in fs-TW text outside code. Keep column 1 to
+# words that are not also normal Taigi.
+沒有	無	"not have / did not"
+還沒	猶未	"not yet"
+什麼	啥物	
+怎麼	按怎	
+為什麼	是按怎 / 為啥物	
+這個	這个	
+那個	彼个	
+哪個	佗一个	
+我們	阮 / 咱	阮 excludes the listener, 咱 includes
+你們	恁	
+他們	𪜶	
+現在	這馬	
+東西	物件	"thing"
+今天	今仔日	
+明天	明仔載	
+昨天	昨昏	
+知道	知影	
+告訴	共…講	
+不會	袂	
+不是	毋是	
+不要	莫 / 毋免	
+不用	免	
+不能	袂當	
+可以	會當 / 會使	
+一樣	仝款	
+多少	偌濟	
+很多	足濟	
+一起	做伙	
+哪裡	佗位	
+這裡	遮	
+那裡	遐	
+這樣	按呢	
+那樣	按呢	
+找到	揣著	
+放在	囥佇	
+拿掉	提掉	
+還是	猶是 / 抑是	猶是 = still; 抑是 = or
