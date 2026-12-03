@@ -1,0 +1,45 @@
+# core
+
+Generic parts: usable by anyone, in any project. Nothing here names a company, product, host
+or person.
+
+| Path | What | Used how |
+|---|---|---|
+| [`agreement/AGREEMENT.md`](agreement/AGREEMENT.md) | Working rules for agents: when to ask, review gates, reporting, git | Imported by every workspace `CLAUDE.md` |
+| [`roles/`](roles/) | `ROLES.template.md` (six roles and their flow), `HANDOFF.template.md`, `role-skills.conf` | Copied into the workspace |
+| [`workspace/`](workspace/) | `README.template.md`, `CLAUDE.template.md` for a "one folder per role" workspace | Copied into the workspace |
+| [`knowledge/`](knowledge/) | Knowledge repo skeleton: `README`, `GOVERNANCE`, `WORK`, `CLEANUP`, `templates/` | Copied into a new knowledge repo |
+| [`skills/`](skills/) | `worktree`, `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` | Filled in and copied into the knowledge repo's `skills/` |
+| [`workflow-notes/`](workflow-notes/) | `WORKFLOW-NOTES.template.md`: findings about the workflow, tagged general or custom | Copied into the workspace |
+| [`scripts/`](scripts/) | `new-project.sh`, `role-skills.sh`, `link-config.sh` | Run from here |
+
+## Placeholders
+
+Set in `project.env` (see [`../projects/example/project.env`](../projects/example/project.env)).
+
+| Placeholder | Meaning | Example |
+|---|---|---|
+| `{{PROJECT}}` | Display name | `Acme` |
+| `{{SLUG}}` | Lowercase name, used in skill names | `acme` |
+| `{{WORKSPACE}}` | Absolute path of the workspace folder (holds the role folders) | `/home/me/src/Acme-Project` |
+| `{{MAIN_CHECKOUT}}` | Folder in the workspace that owns `.git` (reference copy of the main branch) | `Acme` |
+| `{{KNOWLEDGE}}` | Absolute path of the knowledge repo | `/home/me/src/Acme-Knowledge` |
+| `{{MAIN_BRANCH}}` | Integration branch | `main` |
+| `{{BRANCH_PREFIX}}` | Prefix of personal branches | `me_` → `me_Dev_<Feature>` |
+| `{{FORGE}}` | Where issues and PRs live | `GitHub` |
+| `{{ISSUE_REF}}` | How an issue is written | `acme/app#42` |
+| `{{VAULT}}` | Absolute path of the notes vault | `/home/me/Notes` |
+| `{{SKILLS_DIR}}` | Where agent skills are linked from, for this project | `/home/me/.claude/skills/acme` |
+| `{{COMMIT_LANG}}` | Language of knowledge-repo commits | `en-US` |
+| `{{TODAY}}` | Set by the script | `2026-01-31` |
+| `{{WORKCRAFT}}` | Set by the script: path of this repo | `/home/me/github-project/workcraft` |
+| `{{WORKCRAFT_VERSION}}` | Set by the script: `git describe --tags` of this repo | `v0.1.0` |
+
+## Naming conventions
+
+- Folders: Like-This (each word capitalised, acronyms kept).
+- Role folders in the workspace: `<Project>-Dev/<Feature>/`, `<Project>-Review/`,
+  `<Project>-Fix/`, `<Project>-Test/<Issue>-<Topic>/`, `<Project>-PR/<Feature>/`,
+  `<Project>-Manager/<Feature>/`.
+- An item key `<Issue>-<Topic>` (e.g. `42-Nightly-Report`) ties together the vault folder,
+  worktrees and branches of one piece of work, so closing it is a search.

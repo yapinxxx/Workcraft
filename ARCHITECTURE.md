@@ -1,0 +1,103 @@
+# Architecture
+
+The goal: work on a project can stop for weeks and start again without repeating an
+investigation or re-arguing a decision, even when the next session is a fresh agent.
+That needs each kind of information to have **one home**, and the agent to know where it is.
+
+## Four stores
+
+```mermaid
+flowchart LR
+    subgraph Code["Code workspace (one folder per role)"]
+        Repo[Product repo + worktrees]
+    end
+    Vault["Notes vault (PARA)<br/>work in progress"]
+    Know["Knowledge repo<br/>confirmed knowledge"]
+    Mem["Agent memory + skills<br/>derived copies"]
+    Forge["Forge (GitHub, Gitea…)<br/>status of issues and PRs"]
+
+    Vault -->|links to| Repo
+    Vault -->|closeout| Know
+    Know -->|resume| Mem
+    Know -. status checked against .-> Forge
+    Mem -->|names its source| Know
+```
+
+| Store | Holds | Lifetime | Authority for |
+|---|---|---|---|
+| **Product repo** | Code, tests, API spec, module README, user guide | As long as the product | What the code does |
+| **Forge** | Issues, PRs, reviews | As long as the project | Status (store only the number elsewhere) |
+| **Vault** (`1. Projects/<Feature>/`) | One folder per item: main note `<Feature>.md`, drafts, reports, evidence | While the item is active, then archived by one folder move | Work in progress |
+| **Knowledge repo** | `areas/` (a feature as it is now), `decisions/`, Backlog in `WORK.md` | Long-lived | Why things are the way they are |
+| **Agent memory / skills** | Rules and facts an agent needs in every session | Until wrong | Nothing: they are derived copies and name their source |
+
+Everything else links to the authority instead of copying it. When a record and the code
+disagree, the code wins and the record is corrected.
+
+**Links run one way:** vault → repos and knowledge. Repos never link into the vault, so
+archiving a vault folder breaks nothing. Knowledge content is never copied into a product repo,
+so internal notes never reach a release.
+
+## Lifecycle of one item
+
+| Stage | Who | Where | Skill |
+|---|---|---|---|
+| Start: read what is known, check it against the forge | Manager | knowledge repo → vault | `knowledge-resume` |
+| Work: develop → review → owner decides → fix → test → owner review → PR | Code roles | workspace worktrees | `worktree`, per-role skills |
+| Record decisions, causes, pitfalls as they happen | Any role | vault main note, `decisions/` | `knowledge-capture` |
+| Close out after merge: consolidate into `areas/`, backlog the rest, clean up | Manager | knowledge repo, `CLEANUP.md` | `knowledge-closeout` (Mode A) |
+| Weekly check: stale records, open follow-ups, one improvement | Owner + agent | knowledge repo | `knowledge-closeout` (Mode B) |
+
+The roles and their handoffs are in [core/roles/ROLES.template.md](core/roles/ROLES.template.md).
+
+## Why a workspace folder per role
+
+Each code role (developer, reviewer, fixer, tester, PR preparer) works in its own git
+worktree, so half-done work in one role never mixes with another, a review can never move a
+working branch (it is detached), and a PR worktree can be removed after merge without touching
+the developer's setup. The workspace folder itself is **not** a repo: its `README.md`,
+`ROLES.md` and `CLAUDE.md` describe the checkouts and are never committed into the product.
+
+## Three layers of configuration
+
+```
+core/      generic: anyone can use it            ─┐
+profile/   personal: imported into every project ─┼─► project workspace CLAUDE.md (imports)
+project    one project's values (project.env)    ─┘   + copied, filled-in templates
+```
+
+- **Imported, not copied:** `core/agreement/AGREEMENT.md` and `profile/PROFILE.md`. The
+  workspace `CLAUDE.md` loads them with `@~/github-project/workcraft/...`, so a rule changed
+  once reaches every project at the next session.
+- **Copied and filled in:** roles, workspace docs, the knowledge repo skeleton and its skills.
+  These belong to the project afterwards and may grow project-specific sections. When core
+  improves, compare with `diff` and port by hand.
+- **Private projects** (an employer's code) keep `project.env` and every filled-in file in
+  their own private places. Nothing flows from them back here except a rule rewritten in
+  general terms.
+
+## The improve loop
+
+```
+project work ──► WORKFLOW-NOTES.md   [general] / [custom]
+                      │
+      weekly check ───┼─► [custom]  → this project's copy only
+      or project end  └─► [general] → rewritten without project details → owner approves
+                                       → workcraft edit + CHANGELOG "Unreleased" → review → commit
+project end ──► retro by kind of project ──► retros/ ──► the next similar project starts better
+```
+
+The rewrite step is the safety point: a lesson from a private project enters as a general rule
+with its reason, never with its names. `tools/leak-check.sh` (pre-commit) catches what the
+rewrite missed.
+
+## Approvals, in one table
+
+| Free | Ask the owner first | Never |
+|---|---|---|
+| Read anything; edit and commit own files in the knowledge repo | Any change to code, config, dotfiles or machine state | Write secrets into any file |
+| Draft issue and PR texts | Commit in a product repo; push; force-push; rebase a pushed branch | Post to the forge without approval |
+| Create own throwaway branches and remove them | Delete files, branches, worktrees, containers | Publish work material outside the machines the owner controls |
+| | Run something that spends quota (extra agents, eval runs) | Add an AI co-author trailer |
+
+Details: [core/agreement/AGREEMENT.md](core/agreement/AGREEMENT.md).

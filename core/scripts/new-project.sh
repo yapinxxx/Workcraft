@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Start a project from workcraft: workspace docs + a new knowledge repo with its skills.
+#
+# Usage: new-project.sh <project.env> [--dry-run]
+#
+# Reads the values from <project.env> (see projects/example/project.env), fills every
+# {{PLACEHOLDER}} in the core templates, and writes:
+#   $WORKSPACE/  README.md ROLES.md CLAUDE.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md
+#   $KNOWLEDGE/  README.md GOVERNANCE.md WORK.md CLEANUP.md templates/ skills/<slug>-*  (git init)
+# Never overwrites: an existing file is reported and left alone.
+# Leaves the agreement and profile in this repo: the workspace CLAUDE.md imports them.
+
+set -euo pipefail
+Root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+Core="$Root/core"
+
+if [ $# -lt 1 ]; then
+    echo "Usage: $0 <project.env> [--dry-run]" >&2
+    exit 1
+fi
+Env="$1"; Dry="${2:-}"
+# shellcheck disable=SC1090
+set -a; source "$Env"; set +a
+TODAY="$(date +%F)"
+WORKCRAFT="$Root"
+WORKCRAFT_VERSION="$(git -C "$Root" describe --tags --always 2>/dev/null || echo unversioned)"
+: "${COMMIT_LANG:=en-US}"
+
+Vars=(PROJECT SLUG WORKSPACE MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
+for v in "${Vars[@]}"; do
+    if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
+done
+
+render() {  # render <src> <dst>
+    local src="$1" dst="$2" text
+    if [ -e "$dst" ]; then echo "exists  $dst (left alone)"; return; fi
+    text="$(cat "$src")"
+    for v in "${Vars[@]}"; do text="${text//\{\{$v\}\}/${!v}}"; done
+    if grep -q '{{[A-Z_]*}}' <<<"$text"; then
+        echo "unfilled placeholder in $src: $(grep -o '{{[A-Z_]*}}' <<<"$text" | sort -u | tr '\n' ' ')" >&2
+        exit 1
+    fi
+    if [ "$Dry" = --dry-run ]; then echo "would write $dst"; return; fi
+    mkdir -p "$(dirname "$dst")"
+    printf '%s\n' "$text" > "$dst"
+    [ -x "$src" ] && chmod +x "$dst"
+    echo "wrote   $dst"
+}
+
+# Workspace
+render "$Core/workspace/README.template.md"  "$WORKSPACE/README.md"
+render "$Core/workspace/CLAUDE.template.md"  "$WORKSPACE/CLAUDE.md"
+render "$Core/roles/ROLES.template.md"       "$WORKSPACE/ROLES.md"
+render "$Core/roles/HANDOFF.template.md"     "$WORKSPACE/HANDOFF.template.md"
+render "$Core/roles/role-skills.conf"        "$WORKSPACE/role-skills.conf"
+render "$Core/workflow-notes/WORKFLOW-NOTES.template.md" "$WORKSPACE/WORKFLOW-NOTES.md"
+
+# Knowledge repo
+render "$Core/knowledge/README.template.md"     "$KNOWLEDGE/README.md"
+render "$Core/knowledge/GOVERNANCE.template.md" "$KNOWLEDGE/GOVERNANCE.md"
+render "$Core/knowledge/WORK.template.md"       "$KNOWLEDGE/WORK.md"
+render "$Core/knowledge/CLEANUP.template.md"    "$KNOWLEDGE/CLEANUP.md"
+for t in "$Core"/knowledge/templates/*.md; do
+    render "$t" "$KNOWLEDGE/templates/$(basename "$t")"
+done
+(cd "$Core/skills" && find . -type f -not -path '*/__pycache__/*' -printf '%P\n') | while read -r Rel; do
+    Skill="${Rel%%/*}"
+    render "$Core/skills/$Rel" "$KNOWLEDGE/skills/$SLUG-$Skill/${Rel#*/}"
+done
+for d in areas decisions proposals; do
+    if [ "$Dry" != --dry-run ]; then mkdir -p "$KNOWLEDGE/$d"; touch "$KNOWLEDGE/$d/.gitkeep"; fi
+done
+if [ "$Dry" != --dry-run ] && [ ! -d "$KNOWLEDGE/.git" ]; then
+    git -C "$KNOWLEDGE" init -q -b main && echo "git init $KNOWLEDGE"
+fi
+
+cat <<EOF
+
+Next steps (manual, on purpose):
+  1. Clone the product repo:   git clone <url> "$WORKSPACE/$MAIN_CHECKOUT"
+  2. Link the project skills:  mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
+     (make sure the agent loads skills from $SKILLS_DIR, e.g. ~/.claude/skills/<name>/ or a plugin folder)
+  3. Vault folder for the first item: "$VAULT/1. Projects/<Feature>/<Feature>.md"
+  4. Review the knowledge repo, then commit:  git -C "$KNOWLEDGE" add -A && git -C "$KNOWLEDGE" commit -m "docs: start from workcraft"
+EOF
