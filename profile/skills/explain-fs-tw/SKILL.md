@@ -34,4 +34,5 @@ The owner reads en-US to practise it and fs-TW to be sure of the meaning. An fs-
 ## Check
 
 For a file, run `tools/fs-tw-check.sh <file>` from the workcraft repo: it flags the Mandarin-only
-words of the list outside code. Fix every hit or keep it only when it is part of a quoted name.
+words of the list outside code, and an en-US pronoun left before Hanji ("I已經" for 我已經).
+Fix every hit or keep it only when it is part of a quoted name.
