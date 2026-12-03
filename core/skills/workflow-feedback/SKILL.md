@@ -7,7 +7,9 @@ description: Record and route findings about the {{PROJECT}} workflow itself —
 
 The workflow this project uses came from workcraft (`{{WORKCRAFT}}`). Projects improve it:
 findings are noted while working, custom ones change only this project, general ones flow back
-to workcraft. Notes file: `{{WORKSPACE}}/WORKFLOW-NOTES.md`.
+to workcraft. Notes file: `{{OVERLAY}}/WORKFLOW-NOTES.md` (linked into the workspace). The
+overlay `{{OVERLAY}}` is this project's private repo for its workflow files; commit notes and
+custom changes there after the owner's review.
 
 ## 1. Note the finding (when it happens)
 
@@ -26,9 +28,9 @@ step is missing"), or a handoff failed because of the workflow, not the code.
 
 ## 2. Apply a custom finding
 
-Propose the exact edit to this workspace's copy (`ROLES.md`, `CLAUDE.md`, a skill under
-`{{KNOWLEDGE}}/skills/`), wait for the owner's yes, apply it, then set the line to
-`Status: applied (<file>)`. Workcraft is not touched.
+Propose the exact edit to this project's copy (`ROLES.md`, `CLAUDE.md` in `{{OVERLAY}}`, or a
+skill under `{{KNOWLEDGE}}/skills/`), wait for the owner's yes, apply it, then set the line to
+`Status: applied (<file>)`. Workcraft and the product repo are not touched.
 
 ## 3. Harvest general findings (weekly check, project end, or on request)
 

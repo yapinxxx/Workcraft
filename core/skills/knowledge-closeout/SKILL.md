@@ -45,7 +45,7 @@ retro: `{{SLUG}}-workflow-feedback`, sections 3 and 4.
    needs an agent): status lines to update; merged items to close out; recovery tests; Backlog
    triage; stale docs to re-verify; old `try/` branches; one efficiency experiment from the `EFF`
    lines; workflow findings to harvest (count of `[general]` lines in
-   `{{WORKSPACE}}/WORKFLOW-NOTES.md` that are `open` or `proposed`, see
+   `{{OVERLAY}}/WORKFLOW-NOTES.md` that are `open` or `proposed`, see
    `{{SLUG}}-workflow-feedback`). Wait for the owner's pick.
 3. Do the agreed parts only. Backlog triage stays a proposal (issue draft, keep, drop).
 4. Save, then report in a short table: updated, closed out, proposed issues, stale docs, left for

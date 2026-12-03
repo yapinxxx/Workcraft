@@ -12,6 +12,11 @@ project, never a name.
 
 ## Unreleased
 
+- core: overlay repo per project. `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
+  `project.env`, `.workcraft` (adopted version) and `config/` into a private overlay repo
+  (`OVERLAY=`) and symlinks them into the workspace; the product repo is never touched.
+  ARCHITECTURE explains how the files sit next to a project's own git.
+
 ## v0.1.0 — 2026-12-03
 
 First version.

@@ -58,6 +58,49 @@ working branch (it is detached), and a PR worktree can be removed after merge wi
 the developer's setup. The workspace folder itself is **not** a repo: its `README.md`,
 `ROLES.md` and `CLAUDE.md` describe the checkouts and are never committed into the product.
 
+## Living next to a project's own git
+
+The product repo belongs to the project (a team, upstream maintainers); the workflow files are
+mine. They never share commits: each kind of file has a repo with one owner, and they meet
+only through folder layout and symlinks.
+
+```
+~/github-project/workcraft/          ← mine, public-safe: the methodology
+            ▲ imported (@~/... in CLAUDE.md), never copied
+            │
+<Project>-Overlay/  (private git)    ← mine: this project's workflow files
+   README.md ROLES.md CLAUDE.md WORKFLOW-NOTES.md project.env .workcraft
+   config/ (.envrc, .vscode …)
+            │ symlinked into ▼
+<Project>-Project/                   ← workspace folder, NOT a repo
+   README.md → overlay   CLAUDE.md → overlay   ROLES.md → overlay
+   <Project>/            ← product repo (the project's git, untouched)
+   <Project>-Dev/<Feature>/  …         worktrees; personal config symlinked + excluded
+<Project>-Knowledge/  (private git)  ← mine: decisions, areas, backlog, the project's skills
+```
+
+- **Agent rules:** agents read `CLAUDE.md` from every parent folder of where they run, so a
+  session in any worktree reads the workspace `CLAUDE.md`, which imports the agreement and the
+  profile. The product repo needs no file.
+- **Skills:** project skills are linked from the knowledge repo into the agent's skill folder;
+  role skills are linked into each worktree and ignored by name in `.git/info/exclude`.
+- **Personal config** lives in `<Overlay>/config/` and is linked into each worktree by
+  `link-config.sh`, which skips any file the product repo tracks.
+- **History:** the overlay and the knowledge repo keep it for my files; the product repo for the
+  product. Nothing personal can reach a release.
+
+| The product repo is… | Workflow files go | Notes |
+|---|---|---|
+| Owned by a team or company | Overlay + knowledge repo only | Nothing in the product repo unless the team adopts it |
+| A fork of an open-source project | Overlay + knowledge repo only | Upstream never sees my workflow |
+| Fully mine | Either; agent files may live in the repo (`AGENTS.md`, `.claude/`) | Private parts still stay in overlay + knowledge |
+
+- **The team already has `AGENTS.md` / `CLAUDE.md`:** theirs is the authority for code rules;
+  the workspace `CLAUDE.md` adds the workflow on top. A conflict is a `[custom]` finding, and
+  the team's rule wins inside their repo.
+- **A personal file must be tracked on a branch** (a build script the dev setup needs): commit it
+  as a separate, additive file on personal branches only; the PR preparer drops it.
+
 ## Three layers of configuration
 
 ```

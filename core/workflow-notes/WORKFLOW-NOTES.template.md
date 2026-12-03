@@ -16,7 +16,7 @@ Started from workcraft {{WORKCRAFT_VERSION}} on {{TODAY}}.
 | Tag | Meaning | Goes to |
 |---|---|---|
 | `[general]` | Would help any similar project | workcraft, rewritten without project details |
-| `[custom]` | Fits only {{PROJECT}} | This workspace's own copy (`ROLES.md`, `CLAUDE.md`, a skill) |
+| `[custom]` | Fits only {{PROJECT}} | This project's copy in the overlay `{{OVERLAY}}` (`ROLES.md`, `CLAUDE.md`) or a knowledge-repo skill |
 
 | Status | Meaning |
 |---|---|

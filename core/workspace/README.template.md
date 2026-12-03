@@ -3,6 +3,9 @@
 Every checkout of {{PROJECT}} work on this machine, one folder per role. Roles and how work
 moves between them: [ROLES.md](ROLES.md). Rules for agent sessions: [CLAUDE.md](CLAUDE.md).
 This folder is not a repo; nothing here is committed into the product.
+`README.md`, `ROLES.md`, `CLAUDE.md`, `WORKFLOW-NOTES.md`, `HANDOFF.template.md` and
+`role-skills.conf` are symlinks into the private overlay repo `{{OVERLAY}}`: edit them here,
+commit them there. Personal worktree config lives in `{{OVERLAY}}/config/`.
 
 Created {{TODAY}} from workcraft (`core/workspace`).
 
@@ -42,6 +45,7 @@ Run from `{{MAIN_CHECKOUT}}/` (the `{{SLUG}}-worktree` skill has the full steps)
 - Start fixes: `git -C ../{{PROJECT}}-Fix switch -c {{BRANCH_PREFIX}}Fix_<Feature> {{BRANCH_PREFIX}}Dev_<Feature>`
 - New PR (after the owner's code review and OK): `git worktree add ../{{PROJECT}}-PR/<Feature> -b {{BRANCH_PREFIX}}PR_<Feature> origin/{{MAIN_BRANCH}}`
 - Role skills: `~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>`
+- Personal config: `~/github-project/workcraft/core/scripts/link-config.sh {{OVERLAY}}/config <worktree>`
 - Remove (ask first): `git worktree remove <path>` after checking for uncommitted work and that the branch is pushed or merged.
 
 ## Knowledge

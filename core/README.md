@@ -22,6 +22,7 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 | `{{PROJECT}}` | Display name | `Acme` |
 | `{{SLUG}}` | Lowercase name, used in skill names | `acme` |
 | `{{WORKSPACE}}` | Absolute path of the workspace folder (holds the role folders) | `/home/me/src/Acme-Project` |
+| `{{OVERLAY}}` | Absolute path of the project's private overlay repo (workspace files, notes, config) | `/home/me/src/Acme-Overlay` |
 | `{{MAIN_CHECKOUT}}` | Folder in the workspace that owns `.git` (reference copy of the main branch) | `Acme` |
 | `{{KNOWLEDGE}}` | Absolute path of the knowledge repo | `/home/me/src/Acme-Knowledge` |
 | `{{MAIN_BRANCH}}` | Integration branch | `main` |

@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Start a project from workcraft: workspace docs + a new knowledge repo with its skills.
+# Start a project from workcraft: an overlay repo for the workspace files, linked into the
+# workspace, and a knowledge repo with the project's skills.
 #
 # Usage: new-project.sh <project.env> [--dry-run]
 #
 # Reads the values from <project.env> (see projects/example/project.env), fills every
 # {{PLACEHOLDER}} in the core templates, and writes:
-#   $WORKSPACE/  README.md ROLES.md CLAUDE.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md
+#   $OVERLAY/    README.md ROLES.md CLAUDE.md HANDOFF.template.md role-skills.conf
+#                WORKFLOW-NOTES.md project.env .workcraft config/   (git init; private)
+#   $WORKSPACE/  symlinks to those workspace files (the workspace folder is not a repo)
 #   $KNOWLEDGE/  README.md GOVERNANCE.md WORK.md CLEANUP.md templates/ skills/<slug>-*  (git init)
-# Never overwrites: an existing file is reported and left alone.
+# The product repo is never touched. Never overwrites: an existing file is reported and left alone.
 # Leaves the agreement and profile in this repo: the workspace CLAUDE.md imports them.
 
 set -euo pipefail
@@ -26,7 +29,7 @@ WORKCRAFT="$Root"
 WORKCRAFT_VERSION="$(git -C "$Root" describe --tags --always 2>/dev/null || echo unversioned)"
 : "${COMMIT_LANG:=en-US}"
 
-Vars=(PROJECT SLUG WORKSPACE MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
+Vars=(PROJECT SLUG WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
 for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
@@ -47,13 +50,41 @@ render() {  # render <src> <dst>
     echo "wrote   $dst"
 }
 
-# Workspace
-render "$Core/workspace/README.template.md"  "$WORKSPACE/README.md"
-render "$Core/workspace/CLAUDE.template.md"  "$WORKSPACE/CLAUDE.md"
-render "$Core/roles/ROLES.template.md"       "$WORKSPACE/ROLES.md"
-render "$Core/roles/HANDOFF.template.md"     "$WORKSPACE/HANDOFF.template.md"
-render "$Core/roles/role-skills.conf"        "$WORKSPACE/role-skills.conf"
-render "$Core/workflow-notes/WORKFLOW-NOTES.template.md" "$WORKSPACE/WORKFLOW-NOTES.md"
+link() {  # link <file in overlay> <link in workspace>
+    local src="$1" dst="$2"
+    if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then echo "ok      $dst"; return; fi
+    if [ -e "$dst" ] || [ -L "$dst" ]; then echo "exists  $dst (not linked; move it into the overlay by hand)"; return; fi
+    if [ "$Dry" = --dry-run ]; then echo "would link $dst -> $src"; return; fi
+    mkdir -p "$(dirname "$dst")"
+    ln -s "$src" "$dst"
+    echo "linked  $dst -> $src"
+}
+
+# Overlay: this project's workflow files, under version control, outside the product repo
+render "$Core/workspace/README.template.md"  "$OVERLAY/README.md"
+render "$Core/workspace/CLAUDE.template.md"  "$OVERLAY/CLAUDE.md"
+render "$Core/roles/ROLES.template.md"       "$OVERLAY/ROLES.md"
+render "$Core/roles/HANDOFF.template.md"     "$OVERLAY/HANDOFF.template.md"
+render "$Core/roles/role-skills.conf"        "$OVERLAY/role-skills.conf"
+render "$Core/workflow-notes/WORKFLOW-NOTES.template.md" "$OVERLAY/WORKFLOW-NOTES.md"
+if [ "$Dry" != --dry-run ]; then
+    mkdir -p "$OVERLAY/config"
+    [ -e "$OVERLAY/config/.gitkeep" ] || touch "$OVERLAY/config/.gitkeep"
+    [ -e "$OVERLAY/project.env" ] || { cp "$Env" "$OVERLAY/project.env"; echo "wrote   $OVERLAY/project.env"; }
+    if [ ! -e "$OVERLAY/.workcraft" ]; then
+        printf 'version=%s
+source=%s
+adopted=%s
+' "$WORKCRAFT_VERSION" "$WORKCRAFT" "$TODAY" > "$OVERLAY/.workcraft"
+        echo "wrote   $OVERLAY/.workcraft"
+    fi
+    [ -d "$OVERLAY/.git" ] || { git -C "$OVERLAY" init -q -b main && echo "git init $OVERLAY"; }
+fi
+
+# Workspace: links only
+for f in README.md CLAUDE.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
+    link "$OVERLAY/$f" "$WORKSPACE/$f"
+done
 
 # Knowledge repo
 render "$Core/knowledge/README.template.md"     "$KNOWLEDGE/README.md"
@@ -81,5 +112,9 @@ Next steps (manual, on purpose):
   2. Link the project skills:  mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
      (make sure the agent loads skills from $SKILLS_DIR, e.g. ~/.claude/skills/<name>/ or a plugin folder)
   3. Vault folder for the first item: "$VAULT/1. Projects/<Feature>/<Feature>.md"
-  4. Review the knowledge repo, then commit:  git -C "$KNOWLEDGE" add -A && git -C "$KNOWLEDGE" commit -m "docs: start from workcraft"
+  4. Personal config for worktrees (.envrc, .vscode …): put it in "$OVERLAY/config/", then per worktree
+     $Root/core/scripts/link-config.sh "$OVERLAY/config" <worktree>
+  5. Review, then commit both repos (record the version):
+     git -C "$OVERLAY"   add -A && git -C "$OVERLAY"   commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
+     git -C "$KNOWLEDGE" add -A && git -C "$KNOWLEDGE" commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
 EOF
