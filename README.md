@@ -1,8 +1,14 @@
 # workcraft
 
+**en-US** · [fs-TW](docs/README.fs-TW.md)
+
 How I set up and run a software project with AI coding agents: the roles, the workspace layout,
 the knowledge system, and the working rules agents follow. Any project can start from it, and
 every project I start follows it.
+
+**Knowledge-System** is the standalone companion kit for project decisions, handoffs, and notes.
+Workcraft's project setup uses the templates and skills bundled here.
+[Knowledge-System on GitHub](https://github.com/yapinxxx/Knowledge-System).
 
 ## Why this repo exists
 
