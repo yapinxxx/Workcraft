@@ -9,19 +9,21 @@ managers live.
 
 ## Proposal
 
-A third workflow, `workflows/notes-vault/`, for documents, not code.
+A standalone `notes-vault` workflow manages the portfolio and its project notes. Each product
+can continue to use its existing code workflow.
 
 ### Two levels of manager
 
 ```mermaid
 flowchart TD
-    Y(("Owner")) -->|"requests"| VM["Vault manager<br/>(vault root, the default)"]
-    VM -->|"product work, usually as a subagent"| PM["Project manager<br/>(one per product)"]
+    Y(("Owner")) -->|"requests"| VM["Vault manager<br/>(1. Projects/Vault-Manager/)"]
+    VM -->|"product handoff"| PM["Project manager<br/>(one per product)"]
     PM -->|"one status line per issue"| N["&lt;Product&gt;-Manager.md"]
     N -->|"read for the daily target"| VM
 ```
 
-- **Vault manager:** the default role at the vault root and in any folder without a manager.
+- **Vault manager:** its dedicated workspace is `1. Projects/Vault-Manager/`, alongside the
+  project manager folders. The vault root remains the default entry point for the same role.
   Keeps the whole picture: intake (sort each request into a product, an area or the backlog),
   a daily target of 3–5 actions, a weekly plan, report drafts (never posted), forge intake on
   request, month-end archiving, opening new products with the owner's OK, the weekly check. Owns
@@ -38,31 +40,36 @@ flowchart TD
 - **Issue folders have no role.** They only sort the product's information: `<Issue>.md` (Topic
   with Kind, Code side and Done; Links; State; Todo; Decisions; Progress), documents per language,
   `evidence/`.
-- **Kind sets "done":** development (the PR is merged), testing (every assigned item tested and
-  reported), investigation (the finding is handed over or confirmed), documents (the document PR
-  is merged and the page filled).
+- **Kind sets "done":** development (the code workflow's delivery check passes), testing (every
+  assigned item tested and reported), investigation (the finding is handed over or confirmed),
+  and documents (the owner accepts the page and any required publication step is complete).
 - **Priority and respect:** the vault manager has priority for what is shared; inside a product
   it respects the project manager. When they disagree, neither overrules: both views go to the
   owner.
 
 ### Which role a session gets
 
-The folder a session starts in decides it: the nearest `.claude/CLAUDE.md` at or above that
-folder (parent role files load at every depth). A product folder → its project manager; only the
-vault root → the vault manager.
+Start at the vault root or in `1. Projects/Vault-Manager/` for the vault manager. Start in
+`1. Projects/<Product>-Manager/` for the assigned project's manager. Shared instructions
+describe the vault-wide rules. Each manager entry point assigns its role within those rules.
+Provide `CLAUDE.md` for Claude Code and `AGENTS.md` for
+Codex. Check role selection from both the manager's home and a nested issue folder before
+documenting deeper start locations. If a client does not load the intended instructions in
+a nested folder, start from the role's home and name the issue in the brief.
 
 ### Setup: a private overlay outside the vault
 
-- Role files, skills, templates, settings and the workflow notes live in a private overlay repo
-  next to the vault, linked into the vault's `.claude/`. Sessions started anywhere in the vault
-  get rules.
-- Only the vault-root `settings.local.json` applies in every subfolder, so deny rules and hooks
-  live there: deny deleting files, pushing, and editing the code workspace.
-- Agent memory is keyed by git repo, so it is already one shared folder for the whole vault.
-- Session records are kept per start folder; a SessionEnd hook moves each record to its role's
-  home (the product folder or the vault root), so lazy starts in subfolders don't scatter them.
-- Safety: git history is the safety net. A strict edit guard was more than a notes vault needs;
-  block only deletes, pushes and the code workspace.
+- Role files, skills, templates, settings and workflow notes live in a private overlay repo
+  next to the vault. Provide the shared entry point at the vault root and the role entry
+  points in the manager folders under `1. Projects/`. Link skills into the agent's supported
+  discovery location.
+- Configure the vault's tool restrictions at the scope each client applies throughout the
+  vault. Test nested folders for coverage of deletions, pushes, and edits to product checkouts.
+- Keep shared state in the notes. Treat agent memory and session storage as client-specific.
+  A client-specific closeout hook may record the session ID and link in the role's home after
+  its behavior is verified. Keep the client's own session files in place.
+- Use Git history for recovery. Record whether a boundary is enforced by tool permissions,
+  by the filesystem, or by role instructions so the owner can tell what each check proves.
 
 ### Skills
 
@@ -73,9 +80,12 @@ library's inbox, see proposal C).
 
 ## Files in workcraft
 
-`workflows/notes-vault/`: `README.md`, `CLAUDE.template.md` (shared rules + vault manager),
-`templates/project-manager.md`, `templates/issue-note.md`, `skills/vault-{resume,capture,closeout}`,
-`tools/gather-session.sh`, `settings.template.json`. `workflows/README.md` lists it.
+`workflows/notes-vault/` owns the vault setup guide, role entry points, note templates, and
+`vault-resume`, `vault-capture`, and `vault-closeout`. Give it a vault-specific bootstrap
+path with a dry run and a repeatable setup that preserves existing notes and entry points.
+The existing `new-project.sh` requires a code checkout name, a forge, and a knowledge repo.
+Keep those requirements for the code workflows and give the vault setup only the inputs it
+uses. A vault may link an existing knowledge library when Proposal C is available.
 
 ## Not adopted
 
@@ -86,7 +96,13 @@ library's inbox, see proposal C).
   and cross-product view.
 - Worktrees for parallel manager sessions: a vault has no code, and the notes app sees one copy.
 
-## Not yet tested
+## Pilot acceptance
 
-- A full week with both levels; the per-product PARA folders (Areas, Resources, Archives named
-  after the product), introduced gradually.
+- In a disposable vault, preview and run setup twice. Verify that notes and existing entry
+  points are preserved and that setup works without a product checkout or a forge.
+- Check the vault root, the dedicated vault manager folder, a project manager folder, and
+  a nested issue folder. Codex has loaded the intended role at all four locations in one
+  existing vault. Repeat for Claude Code and verify the write restrictions separately.
+- For one full week, route intake, update both project status notes, and run the weekly check.
+  Confirm that shared tasks stay visible and that the vault manager can build the weekly
+  plan from the project managers' notes. The full-week trial remains open.
