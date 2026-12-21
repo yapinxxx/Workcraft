@@ -59,16 +59,17 @@ core/scripts/new-project.sh projects/<name>/project.env
 
 The script creates, without overwriting anything that exists:
 
-- **the workspace** (`$WORKSPACE`): `README.md`, `ROLES.md`, `CLAUDE.md`, `HANDOFF.template.md`,
+- **the workspace** (`$WORKSPACE`): `README.md`, `ROLES.md`, `CLAUDE.md`, `AGENTS.md`, `HANDOFF.template.md`,
   `WORKFLOW-NOTES.md` (findings about the workflow, the input of the improve loop).
-  `CLAUDE.md` imports the agreement and the profile from this repo, so a rule changed here
-  reaches every project.
+  `CLAUDE.md` and `AGENTS.md` point their respective agents to the shared agreement and profile.
 - **the knowledge repo** (`$KNOWLEDGE`, a new git repo): `README.md`, `GOVERNANCE.md`,
-  `WORK.md`, `CLEANUP.md`, `templates/`, and the skills (four from core, the worktree skill from
+  `AGENTS.md`, `WORK.md`, `CLEANUP.md`, `templates/`, and the skills (four from core, the worktree skill from
   the chosen workflow) with the project's values filled in.
 
 Then it prints the remaining manual steps: clone the code into the workspace, link the skills,
 and create the vault folder.
+
+For Codex skill links and existing workspaces, see [Use Codex](docs/GUIDE.md#use-codex).
 
 ## Placeholders
 

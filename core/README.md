@@ -6,7 +6,7 @@ host or person. What differs between workflows (roles, workspace docs, the workt
 
 | Path | What | Used how |
 |---|---|---|
-| [`agreement/AGREEMENT.md`](agreement/AGREEMENT.md) | Working rules for agents: when to ask, review gates, reporting, git | Imported by every workspace `CLAUDE.md` |
+| [`agreement/AGREEMENT.md`](agreement/AGREEMENT.md) | Working rules for agents: when to ask, review gates, reporting, git | Referenced by workspace `CLAUDE.md` and `AGENTS.md` |
 | [`workspace/`](workspace/) | `WORKFLOW-NOTES.template.md` (findings about the workflow, tagged general or custom), `HANDOFF.template.md` (one task assignment) | Copied into the overlay |
 | [`knowledge/`](knowledge/) | Knowledge repo skeleton: `README`, `GOVERNANCE`, `WORK`, `CLEANUP`, `templates/` | Copied into a new knowledge repo |
 | [`skills/`](skills/) | `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` (each workflow adds its own `worktree`) | Filled in and copied into the knowledge repo's `skills/` |

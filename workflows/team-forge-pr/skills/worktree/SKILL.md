@@ -34,7 +34,8 @@ git -C {{MAIN_CHECKOUT}} worktree list --porcelain | awk '/^worktree/{print $2}'
    Existing branch: drop `-b`, pass the branch name.
 3. Rename the admin dir to the folder path with `/` → `-` (below).
 4. Personal config, if the project has some: `~/github-project/workcraft/core/scripts/link-config.sh <config-dir> <worktree>`.
-5. Role skills: `~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>`.
+5. For Claude Code role skills, run `"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> <role>`.
+   For Codex, append `codex "{{KNOWLEDGE}}"` to link the role and project skills.
 
 ## Prepare a PR ({{PROJECT}}-PR/<Feature>)
 
@@ -81,8 +82,8 @@ git -C {{MAIN_CHECKOUT}} worktree list --porcelain | awk '/^worktree/{print $2}'
 2. `git -C {{MAIN_CHECKOUT}} worktree move <old> <new>`.
 3. Rename the admin dir (below), then `git -C {{MAIN_CHECKOUT}} worktree repair <every moved path>`;
    `git worktree list` shows no `prunable`.
-4. Verify HEAD and `status --porcelain` match the snapshot; update agent data keyed by the old
-   path (e.g. `~/.claude/projects/<path with / and _ → ->`).
+4. Verify HEAD and `status --porcelain` match the snapshot. Open a new session at the
+   new path and confirm the project's instructions and skills are available.
 
 ### Rename the admin dir
 
