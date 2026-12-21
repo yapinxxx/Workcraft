@@ -13,6 +13,101 @@ which travel inside each skill.
 Run `tools/test/run.sh` before every commit that touches `core/`, `workflows/` or `tools/`, and
 before tagging. Run the evals before tagging when a skill changed, and after a model change.
 
+## Commit messages
+
+Enable the [template](commit-template.txt) and [message check](hooks/commit-msg) from a
+Workcraft checkout that contains both files. The hook directory also enables the leak
+checks. Set up your private deny-list first. Git shares local settings across worktrees.
+
+```bash
+git config --local commit.template tools/commit-template.txt
+git config --local core.hooksPath tools/hooks
+```
+
+The leak check reads `WORKCRAFT_DENY`, then `workcraft.denyFile`, then
+`~/.config/workcraft/deny-words`. For a custom location, use the same absolute path
+in `WORKCRAFT_DENY` when running `new-project.sh` so it updates that list.
+
+Use `git commit` to open the template. Replace the subject and write a bullet under
+each heading. The hook checks editor messages and messages supplied by `-m` or `-F`.
+
+```text
+feat(skills): keep project skills available when Codex roles change
+
+**Why**
+- A reviewer needs the project's knowledge skills even after switching to a different role in the same worktree.
+
+**How**
+- Link project skills from the knowledge repository so role changes can remove only links from the role skill directory.
+- Keep Claude Code as the default for existing two-argument calls.
+
+**Verification**
+- On an isolated checkout, switching from review to none and back changed the skill count from 8 to 5 to 8.
+- Git reported a clean checkout after each switch.
+```
+
+- Use a lowercase `type(scope): summary`. Mark a breaking change with `!` before the colon.
+- Start with the concrete problem. For a defect, add **Root cause** after **Why**.
+- Explain the decision in **How**. Add **Impact** after it for migration or compatibility details.
+- End with **Verification**. Give the check and outcome, including skipped checks.
+  If untested, give the reason and remaining check.
+- Keep one bullet per source line. Reviewers check that each commit explains one decision
+  and that the evidence supports it. Split independent changes before review.
+
+Git-generated merges, reverts and autosquash messages have exceptions. This is a local
+check. Git's `--no-verify` option can bypass it. To check a saved message directly,
+run `tools/hooks/commit-msg <message-file>`.
+
+## Pull requests
+
+Prepare the squash message locally with Git, Bash and Python 3. The
+[PR template](../.github/pull_request_template.md) is a plain Markdown file.
+The first line of your draft becomes the title. Leave one blank line before the body.
+
+### Draft and check offline
+
+Run from the Workcraft checkout. This creates a draft in the worktree's Git
+metadata, outside the files you stage. Running it again opens the existing draft.
+
+```bash
+draft=$(git rev-parse --git-path WORKCRAFT_PR.md)
+if [ ! -e "$draft" ]; then
+    printf 'type(scope): summarize the change\n\n' > "$draft"
+    cat .github/pull_request_template.md >> "$draft"
+fi
+printf 'Draft: %s\n' "$draft"
+```
+
+Open the printed path in your editor.
+Replace the title and every comment. Describe the problem in **Why**, the design
+decision in **How**, and the checks and outcomes in **Verification**. Add **Root cause**
+after **Why** for a defect. Remove **Impact** if there are no migration or compatibility
+details. The example under [Commit messages](#commit-messages) is a complete draft.
+
+```bash
+draft=$(git rev-parse --git-path WORKCRAFT_PR.md)
+python3 -I tools/check-commit-message.py --pr-file "$draft"
+tools/hooks/commit-msg "$draft"
+bash tools/test/run.sh
+git diff --check
+git diff --cached --check
+```
+
+The PR check prints a success message or explains the first error. Recheck after
+editing. Review the diff and test evidence yourself. To inspect the branch after
+committing, use `git log --oneline main..HEAD` and `git diff main...HEAD`.
+Run `git hook run pre-push` to check the local history and owner policy mark
+without contacting a remote. The leak check needs your private deny-list.
+
+### Publish when ready
+
+Use the first line as the PR title and the text from line three onward as its
+description. Confirm the same text in the squash dialog. [PR #1](https://github.com/yapinxxx/Workcraft/pull/1)
+illustrates how to explain role switching with observed skill counts.
+
+For an already published PR, the optional JSON input accepts
+`gh pr view 1 --json title,body | python3 -I tools/check-commit-message.py --pr`.
+
 ## Script tests (`test/`)
 
 `run.sh [test_name ...]` runs each `test_*.sh` with `HOME` set to a fresh temp dir, so the
@@ -21,6 +116,8 @@ bash, git and python3; uses `shellcheck` when installed.
 
 | Test | Covers |
 |---|---|
+| `test_pr_message` | Offline squash drafts, title and body checks, template prompts and optional JSON input |
+| `test_commit_message` | Editor and command-line messages, role of optional headings, Git-generated messages and leak checks |
 | `test_new_project` | Both workflows bootstrap; links; no placeholder left; rerun and existing files are left alone; dry run writes nothing; bad input refused |
 | `test_role_skills` | Linking, switching and clearing a role; git status stays clean; tracked skills untouched; workspace conf wins; fallback conf |
 | `test_link_config` | Linking, backup of a different copy, tracked files skipped, rerun |

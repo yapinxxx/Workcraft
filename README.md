@@ -92,6 +92,8 @@ The list and meaning of every placeholder is in [core/README.md](core/README.md#
 
 ## Rules for this repo
 
+- **Commits.** [Set up the commit template and message check](tools/README.md#commit-messages). Explain why the change matters, how it works, and what you verified.
+
 - **Core stays generic.** No company, product, host, colleague or issue names. Examples use
   made-up values (`Acme`, `#42`). A rule learned in one project is written here in general
   terms, and its project-specific story stays in that project's knowledge repo.

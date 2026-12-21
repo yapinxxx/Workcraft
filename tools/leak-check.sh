@@ -22,7 +22,8 @@
 set -euo pipefail
 Mode="${1:---staged}"
 Here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-Deny="${WORKCRAFT_DENY:-$HOME/.config/workcraft/deny-words}"
+ConfiguredDeny="$(git config --path --get workcraft.denyFile || true)"
+Deny="${WORKCRAFT_DENY:-${ConfiguredDeny:-$HOME/.config/workcraft/deny-words}}"
 cd "$(git rev-parse --show-toplevel)"
 
 if [ ! -r "$Deny" ]; then

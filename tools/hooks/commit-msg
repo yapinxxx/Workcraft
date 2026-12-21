@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [ -f "$(git rev-parse --git-path MERGE_HEAD)" ]; then
+    exit 0
+fi
+Tools="$(cd "$(dirname "$0")/.." && pwd)"
+# Verbose commits append a diff below Git's scissors line.
+sed '/^.[[:space:]]------------------------ >8 ------------------------$/,$d' "$1" |
+    git stripspace --strip-comments |
+    python3 -I "$Tools/check-commit-message.py"
