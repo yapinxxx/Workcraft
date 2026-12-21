@@ -13,6 +13,51 @@ which travel inside each skill.
 Run `tools/test/run.sh` before every commit that touches `core/`, `workflows/` or `tools/`, and
 before tagging. Run the evals before tagging when a skill changed, and after a model change.
 
+## Commit messages
+
+Enable the [template](commit-template.txt) and [message check](hooks/commit-msg) from a
+Workcraft checkout that contains both files. The hook directory also enables the leak
+checks. Set up your private deny-list first. Git shares local settings across worktrees.
+
+```bash
+git config --local commit.template tools/commit-template.txt
+git config --local core.hooksPath tools/hooks
+```
+
+The leak check reads `WORKCRAFT_DENY`, then `workcraft.denyFile`, then
+`~/.config/workcraft/deny-words`. For a custom location, use the same absolute path
+in `WORKCRAFT_DENY` when running `new-project.sh` so it updates that list.
+
+Use `git commit` to open the template. Replace the subject and write a bullet under
+each heading. The hook checks editor messages and messages supplied by `-m` or `-F`.
+
+```text
+feat(skills): keep project skills available when Codex roles change
+
+**Why**
+- A reviewer needs the project's knowledge skills even after switching to a different role in the same worktree.
+
+**How**
+- Link project skills from the knowledge repository so role changes can remove only links from the role skill directory.
+- Keep Claude Code as the default for existing two-argument calls.
+
+**Verification**
+- On an isolated checkout, switching from review to none and back changed the skill count from 8 to 5 to 8.
+- Git reported a clean checkout after each switch.
+```
+
+- Use a lowercase `type(scope): summary`. Mark a breaking change with `!` before the colon.
+- Start with the concrete problem. For a defect, add **Root cause** after **Why**.
+- Explain the decision in **How**. Add **Impact** after it for migration or compatibility details.
+- End with **Verification**. Give the check and outcome, including skipped checks.
+  If untested, give the reason and remaining check.
+- Keep one bullet per source line. Reviewers check that each commit explains one decision
+  and that the evidence supports it. Split independent changes before review.
+
+Git-generated merges, reverts and autosquash messages have exceptions. This is a local
+check. Git's `--no-verify` option can bypass it. To check a saved message directly,
+run `tools/hooks/commit-msg <message-file>`.
+
 ## Script tests (`test/`)
 
 `run.sh [test_name ...]` runs each `test_*.sh` with `HOME` set to a fresh temp dir, so the
@@ -21,6 +66,7 @@ bash, git and python3; uses `shellcheck` when installed.
 
 | Test | Covers |
 |---|---|
+| `test_commit_message` | Editor and command-line messages, role of optional headings, Git-generated messages and leak checks |
 | `test_new_project` | Both workflows bootstrap; links; no placeholder left; rerun and existing files are left alone; dry run writes nothing; bad input refused |
 | `test_role_skills` | Linking, switching and clearing a role; git status stays clean; tracked skills untouched; workspace conf wins; fallback conf |
 | `test_link_config` | Linking, backup of a different copy, tracked files skipped, rerun |

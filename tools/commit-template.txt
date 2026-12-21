@@ -1,0 +1,13 @@
+type(scope): summarize the change
+
+**Why**
+# - What happens today, and who is affected?
+
+**How**
+# - What changed, and why this approach?
+
+**Verification**
+# - Which check ran, and what happened? If untested, explain why.
+
+# Optional: **Root cause** after Why, **Impact** after How.
+# Give each heading a concrete bullet. Keep each bullet on one source line.
