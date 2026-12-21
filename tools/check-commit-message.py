@@ -1,4 +1,6 @@
-"""Validate Workcraft commit messages after Git strips editor comments."""
+"""Validate a Git commit message or a pull request intended for squash merging."""
+import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -9,18 +11,13 @@ SUBJECT = re.compile(r"[a-z][a-z0-9-]*\([a-z0-9][a-z0-9._/-]*\)!?: \S.*")
 
 
 def reject(reason):
-    sys.exit(f"commit-msg: {reason}\nSee tools/commit-template.txt and tools/README.md.")
+    raise ValueError(reason)
 
 
 def check_message(lines):
     if not lines:
         reject("write a subject and a body")
     subject = lines[0]
-    if re.match(r"^(fixup|squash|amend)! \S", subject):
-        return
-    if subject.startswith('Revert "') and any(line.startswith("This reverts commit ") for line in lines):
-        return
-
     template = Path(__file__).with_name("commit-template.txt").read_text().splitlines()
     if subject == template[0] or not SUBJECT.fullmatch(subject):
         reject("use a scoped subject such as feat(skills): retain project links")
@@ -61,4 +58,53 @@ def check_message(lines):
             reject(f"add a bullet under **{name}**")
 
 
-check_message(sys.stdin.read().splitlines())
+def check_commit(lines):
+    subject = lines[0] if lines else ""
+    if re.match(r"^(fixup|squash|amend)! \S", subject):
+        return
+    if subject.startswith('Revert "') and any(line.startswith("This reverts commit ") for line in lines):
+        return
+    check_message(lines)
+
+
+def check_pr(payload):
+    if isinstance(payload, dict) and "pull_request" in payload:
+        payload = payload["pull_request"]
+    if not isinstance(payload, dict):
+        reject("expected a pull request JSON object")
+    title = payload.get("title")
+    body = payload.get("body")
+    if not isinstance(title, str) or len(title.splitlines()) != 1 or title != title.strip():
+        reject("provide a single-line PR title")
+    if not isinstance(body, str) or not body.strip():
+        reject("write a PR body with Why, How and Verification")
+    if "<!--" in body:
+        reject("replace the template comments with concrete bullets or remove unused sections")
+    check_message([title, "", *body.splitlines()])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--pr-file", type=Path, help="check a local title, blank line and Markdown body")
+    inputs.add_argument("--pr", action="store_true", help="read PR JSON on stdin")
+    args = parser.parse_args()
+    try:
+        if args.pr_file:
+            lines = args.pr_file.read_text(encoding="utf-8").splitlines()
+            if len(lines) < 2 or lines[1]:
+                reject("leave a blank line between the PR title and body")
+            check_pr({"title": lines[0], "body": "\n".join(lines[2:])})
+            print("PR draft passed the squash message check.")
+        elif args.pr:
+            check_pr(json.load(sys.stdin))
+        else:
+            check_commit(sys.stdin.read().splitlines())
+    except (ValueError, OSError) as error:
+        source = "PR content" if args.pr or args.pr_file else "commit-msg"
+        template = ".github/pull_request_template.md" if args.pr or args.pr_file else "tools/commit-template.txt"
+        sys.exit(f"{source}: {error}\nSee {template} and tools/README.md.")
+
+
+if __name__ == "__main__":
+    main()

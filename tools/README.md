@@ -58,6 +58,56 @@ Git-generated merges, reverts and autosquash messages have exceptions. This is a
 check. Git's `--no-verify` option can bypass it. To check a saved message directly,
 run `tools/hooks/commit-msg <message-file>`.
 
+## Pull requests
+
+Prepare the squash message locally with Git, Bash and Python 3. The
+[PR template](../.github/pull_request_template.md) is a plain Markdown file.
+The first line of your draft becomes the title. Leave one blank line before the body.
+
+### Draft and check offline
+
+Run from the Workcraft checkout. This creates a draft in the worktree's Git
+metadata, outside the files you stage. Running it again opens the existing draft.
+
+```bash
+draft=$(git rev-parse --git-path WORKCRAFT_PR.md)
+if [ ! -e "$draft" ]; then
+    printf 'type(scope): summarize the change\n\n' > "$draft"
+    cat .github/pull_request_template.md >> "$draft"
+fi
+printf 'Draft: %s\n' "$draft"
+```
+
+Open the printed path in your editor.
+Replace the title and every comment. Describe the problem in **Why**, the design
+decision in **How**, and the checks and outcomes in **Verification**. Add **Root cause**
+after **Why** for a defect. Remove **Impact** if there are no migration or compatibility
+details. The example under [Commit messages](#commit-messages) is a complete draft.
+
+```bash
+draft=$(git rev-parse --git-path WORKCRAFT_PR.md)
+python3 -I tools/check-commit-message.py --pr-file "$draft"
+tools/hooks/commit-msg "$draft"
+bash tools/test/run.sh
+git diff --check
+git diff --cached --check
+```
+
+The PR check prints a success message or explains the first error. Recheck after
+editing. Review the diff and test evidence yourself. To inspect the branch after
+committing, use `git log --oneline main..HEAD` and `git diff main...HEAD`.
+Run `git hook run pre-push` to check the local history and owner policy mark
+without contacting a remote. The leak check needs your private deny-list.
+
+### Publish when ready
+
+Use the first line as the PR title and the text from line three onward as its
+description. Confirm the same text in the squash dialog. [PR #1](https://github.com/yapinxxx/Workcraft/pull/1)
+illustrates how to explain role switching with observed skill counts.
+
+For an already published PR, the optional JSON input accepts
+`gh pr view 1 --json title,body | python3 -I tools/check-commit-message.py --pr`.
+
 ## Script tests (`test/`)
 
 `run.sh [test_name ...]` runs each `test_*.sh` with `HOME` set to a fresh temp dir, so the
@@ -66,6 +116,7 @@ bash, git and python3; uses `shellcheck` when installed.
 
 | Test | Covers |
 |---|---|
+| `test_pr_message` | Offline squash drafts, title and body checks, template prompts and optional JSON input |
 | `test_commit_message` | Editor and command-line messages, role of optional headings, Git-generated messages and leak checks |
 | `test_new_project` | Both workflows bootstrap; links; no placeholder left; rerun and existing files are left alone; dry run writes nothing; bad input refused |
 | `test_role_skills` | Linking, switching and clearing a role; git status stays clean; tracked skills untouched; workspace conf wins; fallback conf |
