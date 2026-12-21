@@ -6,13 +6,13 @@
 #
 # Reads the values from <project.env> (see projects/example/project.env), takes the templates of
 # workflows/$WORKFLOW plus core/, fills every {{PLACEHOLDER}}, and writes:
-#   $OVERLAY/    README.md ROLES.md CLAUDE.md HANDOFF.template.md role-skills.conf
+#   $OVERLAY/    README.md ROLES.md CLAUDE.md AGENTS.md HANDOFF.template.md role-skills.conf
 #                WORKFLOW-NOTES.md project.env .workcraft config/   (git init; private)
 #   $WORKSPACE/  symlinks to those workspace files (the workspace folder is not a repo)
-#   $KNOWLEDGE/  README.md GOVERNANCE.md WORK.md CLEANUP.md templates/ skills/<slug>-*  (git init)
+#   $KNOWLEDGE/  README.md AGENTS.md GOVERNANCE.md WORK.md CLEANUP.md templates/ skills/<slug>-* (git init)
 # The product repo is never touched. Never overwrites: an existing file is reported and left alone.
 # Adds the project's identifiers to the private leak-check deny-list (not for files inside workcraft).
-# Leaves the agreement and profile in this repo: the workspace CLAUDE.md imports them.
+# Leaves the agreement and profile in this repo for both agent entry points to reference.
 
 set -euo pipefail
 Root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -43,7 +43,7 @@ done
 
 render() {  # render <src> <dst>
     local src="$1" dst="$2" text
-    if [ -e "$dst" ]; then echo "exists  $dst (left alone)"; return; fi
+    if [ -e "$dst" ] || [ -L "$dst" ]; then echo "exists  $dst (left alone)"; return; fi
     text="$(cat "$src")"
     for v in "${Vars[@]}"; do text="${text//\{\{$v\}\}/${!v}}"; done
     if grep -q '{{[A-Z_]*}}' <<<"$text"; then
@@ -70,6 +70,7 @@ link() {  # link <file in overlay> <link in workspace>
 # Overlay: this project's workflow files, under version control, outside the product repo
 render "$Wf/WORKSPACE-README.template.md"    "$OVERLAY/README.md"
 render "$Wf/CLAUDE.template.md"              "$OVERLAY/CLAUDE.md"
+render "$Core/workspace/AGENTS.template.md"  "$OVERLAY/AGENTS.md"
 render "$Wf/ROLES.template.md"               "$OVERLAY/ROLES.md"
 render "$Wf/role-skills.conf"                "$OVERLAY/role-skills.conf"
 render "$Core/workspace/HANDOFF.template.md" "$OVERLAY/HANDOFF.template.md"
@@ -89,12 +90,13 @@ adopted=%s
 fi
 
 # Workspace: links only
-for f in README.md CLAUDE.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
+for f in README.md CLAUDE.md AGENTS.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
     link "$OVERLAY/$f" "$WORKSPACE/$f"
 done
 
 # Knowledge repo
 render "$Core/knowledge/README.template.md"     "$KNOWLEDGE/README.md"
+render "$Core/knowledge/AGENTS.template.md"     "$KNOWLEDGE/AGENTS.md"
 render "$Core/knowledge/GOVERNANCE.template.md" "$KNOWLEDGE/GOVERNANCE.md"
 render "$Core/knowledge/WORK.template.md"       "$KNOWLEDGE/WORK.md"
 render "$Core/knowledge/CLEANUP.template.md"    "$KNOWLEDGE/CLEANUP.md"
@@ -146,8 +148,10 @@ cat <<EOF
 
 Next steps (manual, on purpose):
   1. Clone the product repo:   git clone <url> "$WORKSPACE/$MAIN_CHECKOUT"
-  2. Link the project skills:  mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
-     (make sure the agent loads skills from $SKILLS_DIR, e.g. ~/.claude/skills/<name>/ or a plugin folder)
+  2. Link the project skills for the agent you use:
+     Claude Code: mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
+     Codex: "$Root/core/scripts/role-skills.sh" "$WORKSPACE" none codex "$KNOWLEDGE"
+     For Codex sessions in a worktree, use its path and role in place of "$WORKSPACE" and none.
   3. Vault folder for the first item: "$VAULT/1. Projects/<Feature>/<Feature>.md"
   4. Personal config for worktrees (.envrc, .vscode …): put it in "$OVERLAY/config/", then per worktree
      $Root/core/scripts/link-config.sh "$OVERLAY/config" <worktree>

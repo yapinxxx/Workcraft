@@ -82,6 +82,27 @@ Deny-list 一逝一个 regex：頭家、產品、主機佮同事的名。伊囥�
 
 產品的 repo 永遠袂去動著。伊的 git 歷史袂有個人的檔案。
 
+### 用 Codex
+
+欲共 Codex ê 指示檔加落去本底就有 ê 專案，用本底 ê `project.env` 行 `new-project.sh`。
+先加 `--dry-run` 看會建立啥物。Workspace 若本底就有 `AGENTS.md`，家己共新指示合入去。
+
+佇 Workcraft checkout 內底，用 `project.env` ê 路徑來行。
+
+```bash
+core/scripts/role-skills.sh "$WORKSPACE" none codex "$KNOWLEDGE"
+core/scripts/role-skills.sh "$WORKTREE" "$ROLE" codex "$KNOWLEDGE"
+```
+
+頭一逝共專案 skill 連入去 workspace 根目錄。第二逝共專案佮角色 ê skill 連入去揀好 ê
+worktree。`WORKTREE` 填彼个路徑，`ROLE` 照 workspace ê `role-skills.conf` 揀。共用 ê 角色
+skill 若囥佇 `~/github-project/agent-skills` 以外 ê 所在，就設定 `ROLE_SKILLS_SRC`。
+Git worktree ê 連結用本機設定排除。
+用 `$<slug>-knowledge-resume` 確認 session 揣會著彼个 skill。
+
+若直接佇產品 worktree 開 Codex，共 workspace ê `AGENTS.md` 完整路徑、角色佮交接資料交予伊。
+Codex 會對產品 checkout 揣產品 ê 指示，閣照你交代 ê 路徑讀 Workcraft ê 指示。
+
 ## 4. 逐工的工課
 
 | 時機 | 你做啥物 | 啥物共你鬥相共 |

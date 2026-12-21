@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Link one role's skills into a worktree, kept out of the product repo.
 #
-# Usage: role-skills.sh <worktree> <role>
+# Usage: role-skills.sh <worktree> <role> [claude|codex] [<knowledge-repo>]
 #
 # - Roles and their skills come from role-skills.conf: the worktree's workspace copy
 #   (<workspace>/role-skills.conf) if present, else $ROLE_SKILLS_CONF, else the team-forge-pr one.
@@ -10,29 +10,48 @@
 #   skills tracked by the repo are never touched).
 # - Ignores each link by name in the repo's shared .git/info/exclude, so nothing shows up in
 #   git status. A plain folder (the Manager's) gets links only.
-# - Role `none` removes the links.
+# - Role `none` removes the role links. Optional project skills are shared across roles.
 
 set -euo pipefail
 Here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 Src="${ROLE_SKILLS_SRC:-$HOME/github-project/agent-skills}"
 
-if [ $# -ne 2 ]; then
-    echo "Usage: $0 <worktree> <role>" >&2
+if [ $# -lt 2 ] || [ $# -gt 4 ]; then
+    echo "Usage: $0 <worktree> <role> [claude|codex] [<knowledge-repo>]" >&2
     exit 1
 fi
 Wt="$(cd "$1" && pwd)"
 Role="$2"
+case "${3:-claude}" in
+    claude) AgentDir=.claude ;;
+    codex) AgentDir=.agents ;;
+    *) echo "Agent must be claude or codex" >&2; exit 1 ;;
+esac
+Knowledge=""
+if [ $# -eq 4 ]; then
+    Knowledge="$(cd "$4" && pwd -P)/skills"
+    if [ ! -d "$Knowledge" ]; then
+        echo "Missing project skills directory: $Knowledge" >&2
+        exit 1
+    fi
+fi
 
 Conf="$(dirname "$Wt")/role-skills.conf"
 [ -f "$Conf" ] || Conf="$(dirname "$(dirname "$Wt")")/role-skills.conf"
 [ -f "$Conf" ] || Conf="${ROLE_SKILLS_CONF:-$Here/../../workflows/team-forge-pr/role-skills.conf}"
 
-Line="$(grep -E "^$Role( |$)" "$Conf" || true)"
+Line="$(awk -v role="$Role" '$1 == role && $1 !~ /^#/ { print; exit }' "$Conf")"
 if [ -z "$Line" ]; then
     echo "Unknown role: $Role (roles in $Conf: $(grep -Ev '^(#|$)' "$Conf" | awk '{print $1}' | tr '\n' ' '))" >&2
     exit 1
 fi
 read -r _ Skills <<<"$Line"
+for s in $Skills; do
+    if [ ! -d "$Src/skills/$s" ]; then
+        echo "missing $s (not in $Src/skills)" >&2
+        exit 1
+    fi
+done
 
 InGit=yes
 git -C "$Wt" rev-parse --show-toplevel >/dev/null 2>&1 || InGit=no
@@ -44,31 +63,58 @@ else
     add_exclude() { :; }
 fi
 
-mkdir -p "$Wt/.claude/skills"
-find "$Wt/.claude/skills" -maxdepth 1 -type l -lname "$Src/*" -print -delete | sed 's|^|removed |'
+tracked() {
+    [ "$InGit" = yes ] && git -C "$Wt" ls-files --error-unmatch -- "$1" >/dev/null 2>&1
+}
 
-for s in $Skills; do
-    if [ ! -d "$Src/skills/$s" ]; then
-        echo "missing $s (not in $Src/skills)" >&2
+link_local() {
+    local source="$1" path="$2" dest="$Wt/$2"
+    if tracked "$path"; then
+        echo "skip    $path (tracked by git)" >&2
+    elif [ -L "$dest" ] && [ "$(readlink "$dest")" = "$source" ]; then
+        add_exclude "/$path"
+    elif [ -e "$dest" ] || [ -L "$dest" ]; then
+        echo "skip    $path (already exists)" >&2
+    else
+        add_exclude "/$path"
+        ln -s "$source" "$dest"
+        echo "linked  $path"
+    fi
+}
+
+for dir in "$Wt/$AgentDir" "$Wt/$AgentDir/skills"; do
+    if [ -L "$dir" ]; then
+        echo "Refusing to write through symlinked directory: $dir" >&2
         exit 1
     fi
-    if [ -e "$Wt/.claude/skills/$s" ] && [ ! -L "$Wt/.claude/skills/$s" ]; then
-        echo "skip    $s (a real skill with this name already exists here)" >&2
-        continue
-    fi
-    ln -sfn "$Src/skills/$s" "$Wt/.claude/skills/$s"
-    add_exclude "/.claude/skills/$s"    # no trailing slash: a symlink is not a directory to git
-    echo "linked  $s"
+done
+mkdir -p "$Wt/$AgentDir/skills"
+for link in "$Wt/$AgentDir/skills/"*; do
+    [ -L "$link" ] || continue
+    [[ "$(readlink "$link")" == "$Src"/skills/* ]] || continue
+    tracked "$AgentDir/skills/${link##*/}" && continue
+    rm "$link"
+    echo "removed $link"
+done
+for s in $Skills; do
+    link_local "$Src/skills/$s" "$AgentDir/skills/$s"
 done
 
 # Some skills read shared checklists at ../../references/*.md
+Refs="$AgentDir/references"
 if [ -n "$Skills" ] && [ -d "$Src/references" ]; then
-    ln -sfn "$Src/references" "$Wt/.claude/references"
-    add_exclude "/.claude/references"
-elif [ -L "$Wt/.claude/references" ]; then
-    rm "$Wt/.claude/references"
+    link_local "$Src/references" "$Refs"
+elif [ -L "$Wt/$Refs" ] && [ "$(readlink "$Wt/$Refs")" = "$Src/references" ] && ! tracked "$Refs"; then
+    rm "$Wt/$Refs"
+fi
+
+if [ -n "$Knowledge" ]; then
+    for skill in "$Knowledge/"*; do
+        [ -f "$skill/SKILL.md" ] || continue
+        link_local "$skill" "$AgentDir/skills/${skill##*/}"
+    done
 fi
 
 # Should print nothing: the links must never appear as changes.
-if [ $InGit = yes ]; then git -C "$Wt" status --short -- .claude; fi
+if [ "$InGit" = yes ]; then git -C "$Wt" status --short -- "$AgentDir"; fi
 exit 0

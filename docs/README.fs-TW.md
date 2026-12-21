@@ -47,10 +47,12 @@ core/scripts/new-project.sh projects/<name>/project.env
 
 腳本會建立下跤的檔案，已經有的檔案袂蓋掉。
 
-- **Workspace**（`$WORKSPACE`）有 `README.md`、`ROLES.md`、`CLAUDE.md`、`HANDOFF.template.md` 佮 `WORKFLOW-NOTES.md`。逐條 workflow finding 記佇 `WORKFLOW-NOTES.md`，後來會用來改進 workflow。`CLAUDE.md` 對這个 repo import agreement 佮 profile，遮改一擺，逐个專案攏讀會著。
-- **Knowledge repo**（`$KNOWLEDGE`）是一个新的 Git repo，有 `README.md`、`GOVERNANCE.md`、`WORK.md`、`CLEANUP.md`、`templates/`，閣有 core 的四个 skill 佮你揀的 workflow 的 worktree skill。腳本會共專案的值填入去。
+- **Workspace**（`$WORKSPACE`）有 `README.md`、`ROLES.md`、`CLAUDE.md`、`AGENTS.md`、`HANDOFF.template.md` 佮 `WORKFLOW-NOTES.md`。`CLAUDE.md` 佮 `AGENTS.md` 共各自 ê agent 指去仝一份 agreement 佮 profile。
+- **Knowledge repo**（`$KNOWLEDGE`）是一个新的 Git repo，有 `README.md`、`GOVERNANCE.md`、`AGENTS.md`、`WORK.md`、`CLEANUP.md`、`templates/`，閣有 core 的四个 skill 佮你揀的 workflow 的 worktree skill。腳本會共專案的值填入去。
 
 腳本會印出猶愛手動做的步驟。共程式碼 clone 入去 workspace、連專案的 skill，閣建立 vault 資料夾。
+
+欲予 Codex 揣著 skill，抑是欲更新本底就有 ê workspace，請看[用 Codex](GUIDE.fs-TW.md#用-codex)。
 
 ## Placeholder
 

@@ -27,7 +27,7 @@ LINK = re.compile(r'(?<!!)\[[^\]]*\]\((<[^>]+>|[^)\s]+)\)|!\[[^\]]*\]\((<[^>]+>|
 REF = re.compile(r'([\w.-]+/[\w.-]+)?#(\d{1,6})\b')
 SKIP_DIRS = {".git", "skills", "archive", "templates"}
 # Index and rule files at the repo root: they rarely change, and WORK.md's statuses are checked in the forge.
-SKIP_ROOT_FILES = {"README.md", "CLEANUP.md", "WORK.md"}
+SKIP_ROOT_FILES = {"AGENTS.md", "README.md", "CLEANUP.md", "WORK.md"}
 # Where this project's skills are linked from (filled in by new-project.sh; env var overrides).
 SKILL_LINKS = os.path.expanduser(os.environ.get("KNOWLEDGE_SKILL_LINKS", "{{SKILLS_DIR}}"))
 

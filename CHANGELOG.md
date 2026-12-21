@@ -20,6 +20,8 @@ project, never a name.
 
 ## Unreleased
 
+- Added Codex workspace and knowledge instructions plus project and role skill links for Codex sessions.
+
 **Breaking** (allowed below 1.0): new layout with `workflows/`, and `project.env` needs
 `WORKFLOW=` and `OVERLAY=`.
 

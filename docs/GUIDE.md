@@ -97,6 +97,31 @@ Personal skills (optional, once per machine): `ln -s ~/github-project/workcraft/
 
 The product repo is never touched. Its git history stays clean of personal files.
 
+### Use Codex
+
+Run `new-project.sh` with the existing `project.env` to add the Codex entry points to an
+existing project. Preview it with `--dry-run` first. If you already have a workspace
+`AGENTS.md`, merge in the generated guidance by hand.
+
+From your Workcraft checkout, with the paths from `project.env`:
+
+```bash
+core/scripts/role-skills.sh "$WORKSPACE" none codex "$KNOWLEDGE"
+core/scripts/role-skills.sh "$WORKTREE" "$ROLE" codex "$KNOWLEDGE"
+```
+
+The first command installs the project skills for a session opened at the workspace root.
+The second installs the project and role skills for a session opened in the selected
+worktree. Set `WORKTREE` to its path and `ROLE` to a role from the workspace's
+`role-skills.conf`. Set `ROLE_SKILLS_SRC` if you keep shared role skills somewhere other
+than `~/github-project/agent-skills`. Links in a Git worktree
+are excluded locally. Use `$<slug>-knowledge-resume` to confirm the session can see the skill.
+
+When you open Codex directly in a product worktree, tell it to read the workspace
+`AGENTS.md` using its full path and give it the assigned role and handoff. Codex discovers
+project instructions within the product checkout, so this adds the Workcraft context alongside
+the product's own instructions.
+
 ## 4. Daily work
 
 | When | What you do | Who helps |

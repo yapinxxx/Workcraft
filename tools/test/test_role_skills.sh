@@ -28,4 +28,20 @@ check "fallback conf has pr role" bash "$RS" "$Lone" pr
 # A plain folder (no git) gets links only.
 mkdir -p "$Ws/Manager"
 check "plain folder works" bash "$RS" "$Ws/Manager" review
+
+# Codex in a linked worktree uses its own skill directory and the common Git exclude file.
+CodexWt="$Ws/codex"
+Knowledge="$HOME/knowledge"
+mkdir -p "$Knowledge/skills/acme-knowledge-resume"
+echo resume > "$Knowledge/skills/acme-knowledge-resume/SKILL.md"
+git -C "$Wt" worktree add --detach "$CodexWt"
+check "Codex role and knowledge skills link" bash "$RS" "$CodexWt" review codex "$Knowledge"
+check "Codex role skill linked" test -L "$CodexWt/.agents/skills/code-review-and-quality"
+check "Codex project skill linked" test -L "$CodexWt/.agents/skills/acme-knowledge-resume"
+check_not "Codex does not create Claude settings" test -e "$CodexWt/.claude"
+eq "Codex worktree stays clean" "" "$(git -C "$CodexWt" status --short)"
+check "Codex can switch roles" bash "$RS" "$CodexWt" fix codex "$Knowledge"
+check_not "Codex removes previous role skill" test -L "$CodexWt/.agents/skills/code-review-and-quality"
+check "Codex project skill survives role switch" test -L "$CodexWt/.agents/skills/acme-knowledge-resume"
+check_not "unsupported agent refused" bash "$RS" "$CodexWt" review other
 done_test
