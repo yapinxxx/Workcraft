@@ -70,7 +70,7 @@ link() {  # link <file in overlay> <link in workspace>
 # Overlay: this project's workflow files, under version control, outside the product repo
 render "$Wf/WORKSPACE-README.template.md"    "$OVERLAY/README.md"
 render "$Wf/CLAUDE.template.md"              "$OVERLAY/CLAUDE.md"
-render "$Core/workspace/AGENTS.template.md"  "$OVERLAY/AGENTS.md"
+render "$Wf/AGENTS.template.md"              "$OVERLAY/AGENTS.md"
 render "$Wf/ROLES.template.md"               "$OVERLAY/ROLES.md"
 render "$Wf/role-skills.conf"                "$OVERLAY/role-skills.conf"
 render "$Core/workspace/HANDOFF.template.md" "$OVERLAY/HANDOFF.template.md"
@@ -152,7 +152,7 @@ Next steps (manual, on purpose):
      Claude Code: mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
      Codex: "$Root/core/scripts/role-skills.sh" "$WORKSPACE" none codex "$KNOWLEDGE"
      For Codex sessions in a worktree, use its path and role in place of "$WORKSPACE" and none.
-  3. Vault folder for the first item: "$VAULT/1. Projects/<Feature>/<Feature>.md"
+  3. Follow ROLES.md for the first assignment. Keep Manager reports outside the product repo.
   4. Personal config for worktrees (.envrc, .vscode …): put it in "$OVERLAY/config/", then per worktree
      $Root/core/scripts/link-config.sh "$OVERLAY/config" <worktree>
   5. Review, then commit both repos (record the version):

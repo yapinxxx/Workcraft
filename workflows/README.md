@@ -18,6 +18,7 @@ lives in [`../core/`](../core/README.md). A project picks one with `WORKFLOW=` i
 | `ROLES.template.md` | `ROLES.md` in the overlay |
 | `WORKSPACE-README.template.md` | `README.md` in the overlay |
 | `CLAUDE.template.md` | `CLAUDE.md` in the overlay (imports the agreement and profile) |
+| `AGENTS.template.md` | `AGENTS.md` in the overlay, for Codex; its `## Rules` must match `CLAUDE.template.md` |
 | `role-skills.conf` | `role-skills.conf` in the overlay |
 | `skills/<name>/` | `<slug>-<name>` in the knowledge repo's `skills/` |
 
