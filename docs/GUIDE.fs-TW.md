@@ -34,7 +34,7 @@ flowchart LR
     prod --- ws
     core -. "逐擺 session 攏 import" .-> ws
     prof -. "逐擺 session 攏 import" .-> ws
-    ov -- "[general] finding" --> harvest(["harvest：<br/>提掉名、主人答應"])
+    ov -- "[general] finding" --> harvest(["harvest：<br/>提掉名、owner 答應"])
     harvest -- "答應的規則" --> core
     harvest -- "答應的規則" --> wf
     tools -. "逐个 commit 攏檢查" .-> WC
