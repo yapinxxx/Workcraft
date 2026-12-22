@@ -6,7 +6,7 @@
 
 **Knowledge-System** 是會當獨立使用的 kit，予人記錄專案的決策、交接佮筆記。Workcraft 建立專案的時，會用遮附的 templates 佮 skills。[Knowledge-System ê GitHub repo](https://github.com/yapinxxx/Knowledge-System)。
 
-## 為啥物有這个 repo
+## 是按怎有這个 repo
 
 1. 這套 workflow 是我對逐个做過的專案慢慢整理出來的。
 2. 逐條規則背後的原因攏對我的經驗來。別人會當讀著遮的規則，毋過彼寡經驗袂當抄。
@@ -35,7 +35,7 @@
 
 - 欲知影按怎設定佮使用，請看[使用指南（fs-TW）](GUIDE.fs-TW.md)抑是[使用指南（en-US）](GUIDE.md)。
 - 欲看版本佮改過啥物，請看 [CHANGELOG.md](../CHANGELOG.md)。
-- 欲知影逐部分按怎接做伙佮為啥物按呢做，請看 [ARCHITECTURE.md](../ARCHITECTURE.md)。
+- 欲知影逐部分按怎接做伙佮是按怎按呢做，請看 [ARCHITECTURE.md](../ARCHITECTURE.md)。
 
 ## 開始一个新專案
 
@@ -63,7 +63,7 @@ Template 用 `{{NAME}}` 做 placeholder。`new-project.sh` 會用 `project.env` 
 - **做工課的時**，`<slug>-workflow-feedback` skill 共逐條 finding 記佇專案的 `WORKFLOW-NOTES.md`，標 `[general]` 抑是 `[custom]`。Custom 的干焦改彼个 workspace。
 - **逐禮拜檢查佮專案收尾的時**，共 general finding 內底的專案細節提掉，閣提出改法。答應了就佇遮改，佇 `CHANGELOG.md` 的 *Unreleased* 記一逝，review 了才 commit。
 - **專案收尾的時**，佇 `retros/<YYYY-MM>-<kind-of-project>.md` 寫一篇 retro。
-- **Leak check** 會用 repo 外口的私人 deny-list（`~/.config/workcraft/deny-words`）來檢查逐筆 commit。Clone 了設定一擺 `git config core.hooksPath tools/hooks`。Pre-push hook 會檢查規个 Git 歷史。Repo 的主人愛先檢查頭家對個人專案的規定，用 `git config workcraft.policy-checked <date>` 記落來，hook 才會予 push。
+- **Leak check** 會用 repo 外口的私人 deny-list（`~/.config/workcraft/deny-words`）來檢查逐筆 commit。Clone 了設定一擺 `git config core.hooksPath tools/hooks`。Pre-push hook 會檢查規个 Git 歷史。Repo 的 owner 愛先檢查頭家對個人專案的規定，用 `git config workcraft.policy-checked <date>` 記落來，hook 才會予 push。
 
 ## 這个 repo 的規則
 

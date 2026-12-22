@@ -151,7 +151,7 @@
     <circle cx="470" cy="660" r="28" fill="#f97316"/><use xlink:href="#i-filter" href="#i-filter" transform="translate(458 648)"/>
     <text x="470" y="712" font-size="14" font-weight="700" fill="#1f2937">Harvest general 的</text>
     <text x="470" y="730">提掉名、留原因、</text>
-    <text x="470" y="746">主人答應</text>
+    <text x="470" y="746">owner 答應</text>
 
     <circle cx="220" cy="660" r="28" fill="#6366f1"/><use xlink:href="#i-upload" href="#i-upload" transform="translate(208 648)"/>
     <text x="220" y="712" font-size="14" font-weight="700" fill="#1f2937">入去 workcraft</text>
