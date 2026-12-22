@@ -20,6 +20,29 @@ echo z > "$R/d.md"
 check_not "missing deny-list blocks" env WORKCRAFT_DENY="$HOME/none" bash -c "cd '$R' && git add -A && git commit -qm x"; undo
 printf '# only comments\n' > "$HOME/empty"
 check_not "empty deny-list blocks" env WORKCRAFT_DENY="$HOME/empty" bash "$R/tools/leak-check.sh" --all
+# An empty list adds no exemptions. A dot in a public name is literal.
+export WORKCRAFT_ALLOW="$HOME/allow"
+printf '# no entries\n' > "$WORKCRAFT_ALLOW"
+echo zorbcorp > "$R/blocked.md"; check_not "comments alone grant nothing" commit; undo
+printf 'zorbcorp.tools' > "$WORKCRAFT_ALLOW"
+echo zorbcorpXtools > "$R/blocked.md"; check_not "a literal dot cannot match X" commit; undo
+echo zorbcorp.tools > "$R/literal.md"; check "literal name without final newline passes" commit
+git -C "$R" rm -q literal.md && git -C "$R" commit -qm "remove literal fixture"
+# Allow-list for deny hits: frees only the exact phrase, case-insensitive, also in file names.
+export WORKCRAFT_ALLOW="$HOME/allow"
+printf '# public\nzorbcorp/tools\nzorbcorp.tools\n' > "$WORKCRAFT_ALLOW"
+echo "see zorbcorp/tools" > "$R/k.md";            check     "allowed phrase passes" commit
+echo "see ZorbCorp/Tools" > "$R/l.md";            check     "allowed phrase passes in any case" commit
+echo "zorbcorp/tools and zorbcorp" > "$R/m.md";   check_not "denied word next to an allowed phrase blocked" commit; undo
+echo "zorbcorp" > "$R/n.md";                      check_not "allow-list does not free the word itself" commit; undo
+echo x > "$R/zorbcorp-tools.md";                  check_not "file name not on the allow-list blocked" commit; undo
+printf 'zorbcorp/tools\nzorbcorp-tools\nzorbcorp.tools\n' > "$WORKCRAFT_ALLOW"
+echo x > "$R/zorbcorp-tools.md";                  check     "allowed phrase in a file name passes" commit
+check     "--all honours the allow-list" bash -c "cd '$R' && tools/leak-check.sh --all"
+check "--history accepts only listed phrases" bash -c "cd '$R' && tools/leak-check.sh --history"
+git -C "$R" rm -q k.md l.md zorbcorp-tools.md && git -C "$R" commit -qm "remove allow cases"
+unset WORKCRAFT_ALLOW
+
 # Built-in patterns, whatever the deny-list says.
 # Values are assembled at runtime so this file itself passes the leak check.
 D=.; At=@; Hm=/home
