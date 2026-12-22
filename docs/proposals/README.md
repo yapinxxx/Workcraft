@@ -1,23 +1,78 @@
-# Proposals: managers and the knowledge library (draft)
+# Workcraft architecture proposals
 
-Three proposed changes grew out of a team project with a notes vault. The drafts can be
-reviewed separately. The rollout below keeps the existing workflows usable while the new
-handoffs are tested. Adopting the manager handoff or the knowledge library requires migration
-and a MINOR release before 1.0.
+Review the architecture, examples and acceptance checks for five
+proposals. The diagrams describe the intended behavior. Implementation, live pilots
+and migration belong in follow-up changes.
 
-| | Proposal | Breaking | Touches |
-|---|---|---|---|
-| A | [The manager leaves the code side](manager-leaves-the-code-side.md) | yes | `workflows/team-forge-pr/`, `core/workspace/`, `ARCHITECTURE.md` |
-| B | [A notes-vault workflow](notes-vault-workflow.md) | no (new) | new `workflows/notes-vault/` |
-| C | [The knowledge repo as a library](knowledge-library.md) | yes | `core/knowledge/`, `core/skills/knowledge-*`, Knowledge-System `kit/` |
+| Proposal | Owns | Breaking change |
+| --- | --- | --- |
+| [Manager and Outbox](manager-leaves-the-code-side.md) | Code-side reports and handoff recovery | Yes |
+| [Notes vault](notes-vault-workflow.md) | One Project Manager per project, intake and active issues | New workflow |
+| [Knowledge library](knowledge-library.md) | Evidence review and durable decisions | Yes |
+| [Leeway](leeway.md) | Disposable assistance, project settings and regeneration | Yes |
+| [Agent adapters](agent-adapters.md) | Shared actions and client-specific instructions | Yes |
 
-Reading order: A, then B (it hosts the manager A moves out), then C (it uses both).
+## One place to review progress
+
+Choose one Manager home per project, outside the project repository. A vault lets
+the owner review reports alongside planning notes. A standalone document folder
+works when the owner uses another document tool. The owner can read the latest
+summary without opening a worktree. Both setups read the Coordinator’s Outbox.
+The example below uses the vault. In a standalone setup the owner goes directly
+to the Project Manager.
+
+## Follow one request
+
+```mermaid
+flowchart TD
+    U["Owner"] --> V["Vault Manager"]
+    V --> M["Project Manager in vault"]
+    M -->|"Approved brief and item ID"| R["Code roles in worktrees"]
+    R -->|"Revision, findings and evidence"| C["Coordinator"]
+    C -->|"Only writer"| O["Outbox"]
+    O -->|"Manager reads status"| M
+    M -->|"Reason for decision"| I["Knowledge Inbox"]
+    R -->|"Technical constraint"| I
+    I --> L["Librarian"]
+    L --> K["Project Knowledge"]
+    K -->|"Confirmed workflow rules"| H["Leeway"]
+    A["Agent adapters"] --> H
+    H -.->|"Optional assistance"| R
+```
+
+For example, the Manager in the vault requests a keyboard check for item K-17.
+The tester reports a revision and a failed case. The Coordinator records both in
+the Outbox under K-17. The Manager reads the report and asks the owner whether the
+check should become a release requirement. The Librarian verifies the decision
+against the technical evidence. The Manager keeps the issue open until the owner
+confirms completion and approves its destination outside Projects.
+
+If the Outbox is unavailable, the Manager records the last verified revision and
+the missing evidence. A workspace session cannot take over the Manager role.
+Leeway can be rebuilt independently of this handoff.
+
+## Compatibility checks for incoming changes
+
+Use these checks when bringing in an older branch. A clean Git merge alone cannot
+show whether the instructions still describe the intended workflow.
+
+- Start a new issue. Confirm there is just one Manager home outside the project repo.
+- Follow one revision from the code roles to the Coordinator’s Outbox. Verify that
+  the Manager can read the report and that only the Coordinator updates the Outbox.
+- Recover a decision from Project Knowledge. Keep the current issue status with the Manager.
+- Regenerate Leeway on a copy without personal Dotfiles. Keep explicit settings,
+  recover confirmed project rules and use defaults for unspecified options.
+- Verify that a successful check requests owner review. Only the owner confirms
+  completion and approves where to file the issue.
+
+Record any mismatch in the review and adapt or omit the conflicting instructions.
+For a device migration, keep the source branches until both devices agree on the revisions.
 
 ## Four kinds of work to learn from
 
 | Kind of work | What it exercises | Evidence to collect |
 |---|---|---|
-| Workcraft maintenance | Maintain the framework with a Project Manager at the workspace root and separate Maintainer and Reviewer worktrees. | Follow one framework change from a brief through implementation, review, and integration. |
+| Workcraft maintenance | Maintain the framework with a Project Manager in the vault and separate Maintainer and Reviewer worktrees. | Follow one framework change from a brief through implementation, review, and integration. |
 | Knowledge-System maintenance | Maintain the reusable kit and adopt a pinned revision in a separate project knowledge repo. | Verify the generated records, skill discovery, and a capture and closeout cycle. Record what an upgrade needs to preserve. |
 | Code project | Deliver a change with the existing [team-forge-pr or solo-fork workflow](../../workflows/README.md). | Follow one real assignment through the worktree, review, delivery, and handoff. |
 | Notes vault | Manage portfolio intake and active notes through the proposed `notes-vault` workflow. | Follow a request from the Vault Manager to a Project Manager, then check the result during the weekly review. |
@@ -30,17 +85,20 @@ work, compare their evidence before proposing a shared rule.
 1. Pilot **The manager leaves the code side** in one project that already has a manager home.
    Run one approved code-changing assignment and have the Coordinator collect its handoffs
    in the dedicated Outbox worktree. Verify recovery before removing the old Manager folder.
-2. Pilot **A notes-vault workflow** as a standalone workflow. A vault can host the manager while
+2. Pilot **A notes-vault workflow** as a standalone workflow. The vault hosts the manager while
    the product still uses `team-forge-pr` or `solo-fork` for its code. Check a full week of
    intake, project status, and weekly closeout before shipping the vault setup.
 3. Pilot **The knowledge repo as a library** on a copy of an existing knowledge repo. Initialize
    the librarian with the manager's location, file a decision from both contributors, rerun the
    librarian, and compare the new index and status archive with the originals.
 
-The role split already has a small local Workcraft example: a Project Manager at the workspace
-root, a separate Git checkout, and Maintainer and Reviewer worktrees. That verifies the folder
-layout. The manager-started code assignment, week-long vault trial, and first real librarian run
-still need evidence. Each proposal lists its acceptance checks.
+4. Pilot **Leeway** on a copy with and without project settings and personal Dotfiles.
+   Verify the same Manager can still read the Outbox after deleting the helper.
+5. Pilot **agent adapters** with the same assignment in each supported client. Compare
+   the selected rules, allowed actions and evidence against the brief.
+
+Workcraft’s previous workspace-root Manager is a migration case. Verify the vault
+handoff before retiring any legacy entry point. These pilots still need evidence.
 
 The harvest rule still applies before a change enters `core/`. Rewrite it, leak-check it,
 run the crossing check, get a no-context review, allow seven days of cooling-off, then check

@@ -42,7 +42,7 @@ flowchart LR
 - **Librarian setup.** When initializing a project knowledge repo from the Knowledge-System
   kit, identify the sole Manager folder outside the project repo. Limit reads to explicitly
   authorized sources. Keep local paths out of the shared kit. Preserve confirmed
-  project rules and import evidence for Leeway regeneration.
+  project rules and import evidence for [Leeway](leeway.md) regeneration.
 - **The librarian** is a session started in the library repo (its own role file). It runs at the
   weekly check and at closeout. It checks code entries against git and the forge, and manager
   entries against the cited, authorized source. It moves each resolved entry to `inbox/done/`

@@ -64,7 +64,7 @@ a nested folder, start from the role's home and name the issue in the brief.
 ### Setup in the vault
 
 - Keep the Manager entry point and its issue notes in the vault. The workspace and
-  Leeway may supply shortcuts. Removing either shortcut must leave the
+  [Leeway](leeway.md) may supply shortcuts. Removing either shortcut must leave the
   same Manager accessible. Only the Coordinator writes the Outbox. The Project Manager
   reads it and records current status, the next action and blockers in the vault.
 - Keep confirmed project rules in Project Knowledge. Generate temporary skills and

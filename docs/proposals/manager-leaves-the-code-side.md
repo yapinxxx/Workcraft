@@ -21,7 +21,7 @@ the owner controls where it lives, who can read it and how it is organized.
 
 The workspace root can point to the Coordinator.
 The developer, reviewer, fixer, tester and PR preparer use task worktrees. The
-Coordinator uses the shared Outbox worktree. Leeway can supply tools,
+Coordinator uses the shared Outbox worktree. [Leeway](leeway.md) can supply tools,
 but the Manager must be able to read the Outbox without it.
 
 ```mermaid
