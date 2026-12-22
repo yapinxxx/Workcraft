@@ -1,4 +1,4 @@
-# C. The knowledge repo as a library
+# The knowledge repo as a library
 
 ## Problem
 
@@ -29,7 +29,7 @@ flowchart LR
 - **Three layers, each writes only its own place:**
     - manager's home: the project manager owns all work status;
     - library: lasting facts, technical and managerial at the same level;
-    - code roles: worktrees and the Outbox (proposal A).
+    - code roles: worktrees and the Outbox ([the Manager handoff](manager-leaves-the-code-side.md)).
 - **Shared inbox.** Code sessions and the project manager are equal contributors and write only
   into `inbox/`, one file per fact, named `<YYYY-MM-DD>-<code|manager>-<slug>.md`, with front
   matter: `from`, `key`, `issue`, `date`, `kind` (decision, problem, pitfall, constraint,

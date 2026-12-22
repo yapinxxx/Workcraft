@@ -1,10 +1,10 @@
-# B. A notes-vault workflow
+# A notes-vault workflow
 
 ## Problem
 
 Workcraft's workflows assume a code project: a main checkout, worktrees, a knowledge repo. A
 one-owner portfolio run from a PARA notes vault (several products, daily targets, reports,
-intake) fits neither `team-forge-pr` nor `solo-fork`, yet after proposal A it is where the
+intake) fits neither `team-forge-pr` nor `solo-fork`, yet after [the Manager handoff](manager-leaves-the-code-side.md) it is where the
 managers live.
 
 ## Proposal
@@ -76,7 +76,7 @@ a nested folder, start from the role's home and name the issue in the brief.
 `vault-resume` (read the index, the product notes, the backlog, each item's Outbox `STATUS.md`
 and the knowledge library), `vault-capture` (record as things happen), `vault-closeout`
 (results written, start folder clean; at an item's Done, lasting reasons go to the knowledge
-library's inbox, see proposal C).
+library's inbox, see [the library proposal](knowledge-library.md)).
 
 ## Files in workcraft
 

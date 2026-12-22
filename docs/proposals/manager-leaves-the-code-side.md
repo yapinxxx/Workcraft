@@ -1,4 +1,4 @@
-# A. The manager leaves the code side
+# The manager leaves the code side
 
 ## Problem
 

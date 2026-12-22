@@ -7,9 +7,9 @@ and a MINOR release before 1.0.
 
 | | Proposal | Breaking | Touches |
 |---|---|---|---|
-| A | [The manager leaves the code side](A-manager-leaves-the-code-side.md) | yes | `workflows/team-forge-pr/`, `core/workspace/`, `ARCHITECTURE.md` |
-| B | [A notes-vault workflow](B-notes-vault-workflow.md) | no (new) | new `workflows/notes-vault/` |
-| C | [The knowledge repo as a library](C-knowledge-library.md) | yes | `core/knowledge/`, `core/skills/knowledge-*`, Knowledge-System `kit/` |
+| A | [The manager leaves the code side](manager-leaves-the-code-side.md) | yes | `workflows/team-forge-pr/`, `core/workspace/`, `ARCHITECTURE.md` |
+| B | [A notes-vault workflow](notes-vault-workflow.md) | no (new) | new `workflows/notes-vault/` |
+| C | [The knowledge repo as a library](knowledge-library.md) | yes | `core/knowledge/`, `core/skills/knowledge-*`, Knowledge-System `kit/` |
 
 Reading order: A, then B (it hosts the manager A moves out), then C (it uses both).
 
