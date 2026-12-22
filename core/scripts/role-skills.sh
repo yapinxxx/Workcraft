@@ -9,7 +9,7 @@
 # - Removes links left by a previous role first (only symlinks into $ROLE_SKILLS_SRC; real
 #   skills tracked by the repo are never touched).
 # - Ignores each link by name in the repo's shared .git/info/exclude, so nothing shows up in
-#   git status. A plain folder (the Manager's) gets links only.
+#   git status. A plain folder gets links only.
 # - Role `none` removes the role links. Optional project skills are shared across roles.
 
 set -euo pipefail

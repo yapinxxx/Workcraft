@@ -42,10 +42,10 @@ One key `<Issue>-<Topic>` ties an item together, e.g. `42-Nightly-Report`: the v
 | Stage | When | Job |
 |---|---|---|
 | Capture | During work, at every handoff | One line in the vault main note or WORK.md Backlog, with its source |
-| Organize | An item starts | The Manager creates the vault folder and main note; one line in WORK.md Active |
+| Organize | An item starts | The Manager or owner identifies the external issue record |
 | Keep current | Each step: fix → review → PR → merge | Update state and next step |
 | Triage | Weekly, or per release | Each Backlog line: issue, keep, or drop |
-| Close out | PR merged, issue closed | Lasting knowledge → `areas/` (and agent memory); clean up; archive the vault folder |
+| Close out | Owner confirms completion | Keep lessons in `areas/` and request approval before filing the issue |
 | Retire | A doc is no longer true | Mark it superseded or delete it (ask) |
 
 {{FORGE}} owns the **status** of anything with an issue; this repo owns the **thinking** (why,

@@ -10,9 +10,9 @@ small and frequent; consolidation happens later in `{{SLUG}}-knowledge-closeout`
 
 Two places, by kind:
 
-- **Work in progress** → the item's vault folder `{{VAULT}}/1. Projects/<Feature>/`: its main note
-  `<Feature>.md` and drafts beside it. Archiving must be one folder move, so nothing for an
-  active item lives anywhere else.
+- **Work in progress** → the external issue record. References to a vault note below
+  mean the document chosen by the Manager or owner. In team-forge-pr, only the
+  Manager updates it. Code roles submit evidence through the Coordinator.
 - **Confirmed knowledge** → this repo: `{{KNOWLEDGE}}/`.
 
 ## What to capture, and where
@@ -51,8 +51,8 @@ Example:
 
 ## After writing
 
-- No vault folder yet → tell the Manager (or owner), create `1. Projects/<Feature>/<Feature>.md`,
-  add the key to `WORK.md` Active.
+- If the issue record is missing, ask the Manager or owner for the assignment.
+  Keep the evidence with the handoff until the issue is identified.
 - Vault files are not committed here. Changes in this repo are saved as in
   [Saving knowledge changes](../{{SLUG}}-knowledge-resume/SKILL.md#saving-knowledge-changes).
 - Links run one way: vault → repos. Never link from a product repo into the vault.

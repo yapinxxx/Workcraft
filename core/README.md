@@ -40,7 +40,7 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 
 - Folders: Like-This (each word capitalised, acronyms kept).
 - Role folders in the workspace: `<Project>-Dev/<Feature>/`, `<Project>-Review/`,
-  `<Project>-Fix/`, `<Project>-Test/<Issue>-<Topic>/`, `<Project>-PR/<Feature>/`,
-  `<Project>-Manager/<Feature>/`.
+  `<Project>-Fix/`, `<Project>-Test/<Issue>-<Topic>/`, `<Project>-PR/<Feature>/`.
+- In team-forge-pr, the Manager uses one external document folder per project.
 - An item key `<Issue>-<Topic>` (e.g. `42-Nightly-Report`) ties together the vault folder,
   worktrees and branches of one piece of work, so closing it is a search.
