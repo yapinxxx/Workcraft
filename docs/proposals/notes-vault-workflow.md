@@ -4,13 +4,15 @@
 
 Workcraft's workflows assume a code project: a main checkout, worktrees, a knowledge repo. A
 one-owner portfolio run from a PARA notes vault (several products, daily targets, reports,
-intake) fits neither `team-forge-pr` nor `solo-fork`, yet after [the Manager handoff](manager-leaves-the-code-side.md) it is where the
-managers live.
+intake) fits neither `team-forge-pr` nor `solo-fork`, yet once the manager leaves the code side
+([proposal](manager-leaves-the-code-side.md)) it is where the managers live.
 
 ## Proposal
 
 A standalone `notes-vault` workflow manages the portfolio and its project notes. Each product
-can continue to use its existing code workflow.
+can continue to use its existing code workflow. This proposal describes the vault
+option. A project with a separate document folder for its Manager keeps that single
+home. Link to the existing report instead of creating another Manager in the vault.
 
 ### Two levels of manager
 
@@ -40,9 +42,11 @@ flowchart TD
 - **Issue folders have no role.** They only sort the product's information: `<Issue>.md` (Topic
   with Kind, Code side and Done; Links; State; Todo; Decisions; Progress), documents per language,
   `evidence/`.
-- **Kind sets "done":** development (the code workflow's delivery check passes), testing (every
+- **Evidence for owner review** — development (the code workflow's delivery check passes), testing (every
   assigned item tested and reported), investigation (the finding is handed over or confirmed),
   and documents (the owner accepts the page and any required publication step is complete).
+  Only the owner confirms completion. Propose a filing destination outside Projects.
+  After approval, move the issue, update links and remove it from active lists.
 - **Priority and respect:** the vault manager has priority for what is shared; inside a product
   it respects the project manager. When they disagree, neither overrules: both views go to the
   owner.
@@ -57,12 +61,14 @@ Codex. Check role selection from both the manager's home and a nested issue fold
 documenting deeper start locations. If a client does not load the intended instructions in
 a nested folder, start from the role's home and name the issue in the brief.
 
-### Setup: a private overlay outside the vault
+### Setup in the vault
 
-- Role files, skills, templates, settings and workflow notes live in a private overlay repo
-  next to the vault. Provide the shared entry point at the vault root and the role entry
-  points in the manager folders under `1. Projects/`. Link skills into the agent's supported
-  discovery location.
+- Keep the Manager entry point and its issue notes in the vault. The workspace and
+  Leeway may supply shortcuts. Removing either shortcut must leave the
+  same Manager accessible. Only the Coordinator writes the Outbox. The Project Manager
+  reads it and records current status, the next action and blockers in the vault.
+- Keep confirmed project rules in Project Knowledge. Generate temporary skills and
+  optional client links in Leeway. Import personal preferences only when requested.
 - Configure the vault's tool restrictions at the scope each client applies throughout the
   vault. Test nested folders for coverage of deletions, pushes, and edits to product checkouts.
 - Keep shared state in the notes. Treat agent memory and session storage as client-specific.
@@ -76,7 +82,7 @@ a nested folder, start from the role's home and name the issue in the brief.
 `vault-resume` (read the index, the product notes, the backlog, each item's Outbox `STATUS.md`
 and the knowledge library), `vault-capture` (record as things happen), `vault-closeout`
 (results written, start folder clean; at an item's Done, lasting reasons go to the knowledge
-library's inbox, see [the library proposal](knowledge-library.md)).
+library's inbox, see [The knowledge repo as a library](knowledge-library.md)).
 
 ## Files in workcraft
 
@@ -85,7 +91,7 @@ library's inbox, see [the library proposal](knowledge-library.md)).
 path with a dry run and a repeatable setup that preserves existing notes and entry points.
 The existing `new-project.sh` requires a code checkout name, a forge, and a knowledge repo.
 Keep those requirements for the code workflows and give the vault setup only the inputs it
-uses. A vault may link an existing knowledge library when Proposal C is available.
+uses. A vault may link an existing knowledge library when [the library design](knowledge-library.md) is available.
 
 ## Not adopted
 

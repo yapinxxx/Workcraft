@@ -19,7 +19,7 @@ story, and no work status.
 ```mermaid
 flowchart LR
     C["Code sessions"] -->|"one file per fact"| I["inbox/"]
-    M["Project manager<br/>(vault or project workspace)"] -->|"one file per fact"| I
+    M["Project manager<br/>(external document folder)"] -->|"one file per fact"| I
     I -->|"checks, files"| L["Librarian"]
     L --> A["areas/ · decisions/ · WORK.md index"]
     L -->|"filed entry + where it went"| D["inbox/done/"]
@@ -29,7 +29,7 @@ flowchart LR
 - **Three layers, each writes only its own place:**
     - manager's home: the project manager owns all work status;
     - library: lasting facts, technical and managerial at the same level;
-    - code roles: worktrees and the Outbox ([the Manager handoff](manager-leaves-the-code-side.md)).
+    - code roles: worktrees and the Outbox ([The manager leaves the code side](manager-leaves-the-code-side.md)).
 - **Shared inbox.** Code sessions and the project manager are equal contributors and write only
   into `inbox/`, one file per fact, named `<YYYY-MM-DD>-<code|manager>-<slug>.md`, with front
   matter: `from`, `key`, `issue`, `date`, `kind` (decision, problem, pitfall, constraint,
@@ -40,9 +40,9 @@ flowchart LR
   entry or decision record and describe what changed. Cite sources the librarian is
   authorized to read.
 - **Librarian setup.** When initializing a project knowledge repo from the Knowledge-System
-  kit, tell the librarian where the project manager works, whether that is a vault folder or
-  the project workspace root. Record the manager's home and any authorized read-only source
-  locations in the project's local setup. Keep project paths out of the shared kit.
+  kit, identify the sole Manager folder outside the project repo. Limit reads to explicitly
+  authorized sources. Keep local paths out of the shared kit. Preserve confirmed
+  project rules and import evidence for Leeway regeneration.
 - **The librarian** is a session started in the library repo (its own role file). It runs at the
   weekly check and at closeout. It checks code entries against git and the forge, and manager
   entries against the cited, authorized source. It moves each resolved entry to `inbox/done/`
@@ -81,7 +81,7 @@ flowchart LR
 - `core/skills/knowledge-capture`: writes only inbox entries.
 - `core/skills/knowledge-resume`: all roles read the index and pending inbox entries. A code
   role gets current context from its approved request and Outbox `STATUS.md`. The manager
-  also reads the project status in its own workspace. Report stale library records to the
+  also reads the project status in the Manager folder. Report stale library records to the
   librarian.
 - `core/skills/knowledge-closeout`: the librarian's skill; inbox filing in both modes; the optional
   closeout source; the check script lists pending inbox entries with age.
@@ -105,8 +105,8 @@ flowchart LR
 
 - On a copy of an existing knowledge repo, inventory the live status and store it in an archive
   before switching `WORK.md` to the index. Confirm the manager can recover every open item.
-- Initialize the librarian with a manager home in a project workspace and then in a vault.
-  Confirm it can read the authorized sources in each setup.
+- Initialize the librarian with the chosen Manager folder. Verify that lost access
+  leaves a pending item and never selects a workspace Manager.
 - File a decision with one code entry and one manager entry. Confirm the record cites both
   entries and that the archived entries point back to the record. Repeat with a missing or
   disputed source and confirm it stays pending.
