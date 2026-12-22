@@ -48,6 +48,8 @@ project, never a name.
   daily work, the improve loop, updating); an architecture diagram in the guides and as
   standalone illustrated SVGs in en-US and fs-TW; the `explain-fs-tw` profile skill with a
   Mandarin → Taigi word list.
+- **en-US original for translations.** The profile requires an en-US original beside every
+  zh-TW or fs-TW file, written first as the source for the translation.
 
 ## v0.1.0 — 2026-12-03
 
