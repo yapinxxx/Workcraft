@@ -140,6 +140,8 @@ case "$(cd "$(dirname "$Env")" && pwd)/" in
                 echo "$re" >> "$Deny"; Added+=("$id")
             done
             echo "deny-list $Deny: added ${Added[*]:-nothing new}"
+            echo "  public names among them (e.g. workcraft itself, your forge account)? allow the exact phrase in"
+            echo "  ${WORKCRAFT_ALLOW:-$HOME/.config/workcraft/allow-words}"
         fi
         ;;
 esac
