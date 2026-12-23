@@ -30,6 +30,9 @@ The owner reads en-US to practise it and fs-TW to be sure of the meaning. An fs-
 - Typical shapes: 「猶未做」 not 「還沒做」; 「我共你講」 not 「我告訴你」; 「欲改無？」 for a yes/no
   question; 「若是…就…」 for conditions; 「予人拒絕」 for passive.
 - Language names as codes: en-US, zh-TW, fs-TW — also inside fs-TW text.
+- Keep "owner" in English for the person responsible for a project or workflow.
+  Reserve 頭家 for an employer. Use 是按怎 for "why" and translate the surrounding
+  sentence naturally.
 
 ## Check
 

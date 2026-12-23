@@ -34,7 +34,7 @@ flowchart LR
     prod --- ws
     core -. "逐擺 session 攏 import" .-> ws
     prof -. "逐擺 session 攏 import" .-> ws
-    ov -- "[general] finding" --> harvest(["harvest：<br/>提掉名、主人答應"])
+    ov -- "[general] finding" --> harvest(["harvest：<br/>提掉名、owner 答應"])
     harvest -- "答應的規則" --> core
     harvest -- "答應的規則" --> wf
     tools -. "逐个 commit 攏檢查" .-> WC
@@ -62,6 +62,8 @@ tools/test/run.sh                                      # all tests should pass
 ```
 
 Deny-list 一逝一个 regex：頭家、產品、主機佮同事的名。伊囥佇 repo 外口，因為這份清單本身就是私人的。無這份清單，逐个 commit 攏會予人拒絕。`new-project.sh` 會共逐个新專案的名加入去。
+
+先擋，才予你知影是公開的物件過。`~/.config/workcraft/allow-words`（嘛是私人的，無嘛會使）囥會當通過 deny-list 的詞，比如這个 repo 家己的名，抑是你 forge 的帳號。一逝寫一个詞。大細寫攏會過，標點愛仝款。`acme/tools` 予彼个 slug 過，毋過單獨的 `acme` 猶是會擋。
 
 仝一个 hooks 資料夾閣有一个 pre-push hook：伊會檢查規个歷史，你若猶未檢查頭家對個人 repo 的規定、閣家己用 `git config workcraft.policy-checked <YYYY-MM-DD>` 記落來，伊就毋予 push。干焦 push 去個人的私人 remote，永遠莫 push 去頭家的伺服器。
 

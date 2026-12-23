@@ -37,6 +37,10 @@ project, never a name.
   private deny-list; `leak-check.sh` adds built-in patterns (private IPs, internal hosts,
   e-mail addresses, home paths) and a `--history` mode; a pre-push hook needs a clean history
   and the owner's `workcraft.policy-checked` mark.
+- **Allow-list for deny hits.** `leak-check.sh` reads a private `~/.config/workcraft/allow-words`
+  (`$WORKCRAFT_ALLOW`): each allowed phrase is masked before the deny-list is checked, so a
+  public name (workcraft itself, a forge account) can pass while the deny-list stays strict.
+  `new-project.sh` points to it after adding names.
 - **Tools.** Script tests (`tools/test/run.sh`, each in a temp HOME) and a template/skill lint;
   skill evals in `claude plugin eval` format against a seeded example fixture
   (`tools/evals/run.sh`, dry run unless `--yes`, cleans up after itself); `fs-tw-check.sh`.
@@ -44,6 +48,8 @@ project, never a name.
   daily work, the improve loop, updating); an architecture diagram in the guides and as
   standalone illustrated SVGs in en-US and fs-TW; the `explain-fs-tw` profile skill with a
   Mandarin → Taigi word list.
+- **en-US original for translations.** The profile requires an en-US original beside every
+  zh-TW or fs-TW file, written first as the source for the translation.
 
 ## v0.1.0 — 2026-12-03
 

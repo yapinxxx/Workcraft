@@ -6,7 +6,7 @@ cd "$R" || exit 1
 git config user.name tester
 git config user.email tester@example.invalid
 mkdir -p tools
-cp "$Repo/tools/leak-check.sh" "$Repo/tools/leak-patterns" "$Repo/tools/leak-allow" tools/
+cp "$Repo/tools/deny-path.sh" "$Repo/tools/leak-check.sh" "$Repo/tools/leak-patterns" "$Repo/tools/leak-allow" tools/
 git config core.hooksPath "$Repo/tools/hooks"
 git config commit.template "$Repo/tools/commit-template.txt"
 git config workcraft.denyFile "$HOME/deny"

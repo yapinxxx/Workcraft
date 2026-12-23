@@ -69,6 +69,11 @@ The deny-list holds one regex per line: employer, product, host and colleague na
 outside the repo because the list itself is private. Without it every commit is refused.
 `new-project.sh` adds each new project's names to it.
 
+Deny first, then allow what you know is public. `~/.config/workcraft/allow-words` (also
+private, optional) holds phrases that may pass the deny-list, for example this repo's own name or
+your forge account. Put one literal phrase per line. Matching ignores case and treats punctuation literally. The entry `acme/tools` lets that slug through but
+still blocks a lone `acme`.
+
 The same hooks folder holds a pre-push hook: it checks the whole history and refuses to push
 until you have checked your employer's policy on personal repos and recorded it yourself with
 `git config workcraft.policy-checked <YYYY-MM-DD>`. Push only to a personal private remote,

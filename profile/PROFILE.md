@@ -11,6 +11,9 @@ project's own rules. Preferences only: nothing private, nothing from an employer
 - **zh-TW** (Mandarin, Traditional characters) only when asked, and then only for that artefact;
   the next reply and document go back to en-US. Exception: forge comments and issue drafts for
   zh-TW-speaking colleagues are zh-TW.
+- **Write the en-US original first** for each zh-TW or fs-TW document. Keep it beside
+  the translation with a matching name so the owner can compare the wording and meaning.
+  Translate from the English document and keep both editions aligned.
 - **fs-TW** (Taiwanese Hokkien, Taigi) — "fstw" from the owner means this, never Mandarin.
   - "explain in fstw" after an en-US reply: the same paragraphs, headings, bullets and order,
     sentence for sentence where possible, so the two can be compared. Text meant for pasting

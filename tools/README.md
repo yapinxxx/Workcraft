@@ -5,7 +5,7 @@ which travel inside each skill.
 
 | Tool | What it checks | Cost | Run |
 |---|---|---|---|
-| [`leak-check.sh`](leak-check.sh) | No private name enters the repo: deny-list outside the repo (each project's identifiers added by `new-project.sh`) plus built-in patterns in `leak-patterns`, exemptions in `leak-allow` | free | pre-commit hook (`--staged`); pre-push hook (`--history`, plus the owner's `workcraft.policy-checked` mark); `--all` by hand |
+| [`leak-check.sh`](leak-check.sh) | No private name enters the repo: deny-list outside the repo (each project's identifiers added by `new-project.sh`) minus exact phrases in the private allow-list (`~/.config/workcraft/allow-words`), plus built-in patterns in `leak-patterns`, exemptions in `leak-allow` | free | pre-commit hook (`--staged`); pre-push hook (`--history`, plus the owner's `workcraft.policy-checked` mark); `--all` by hand |
 | [`test/`](test/) | The scripts and templates work | free, ~20 s | `tools/test/run.sh` |
 | [`fs-tw-check.sh`](fs-tw-check.sh) | An fs-TW text has no Mandarin-only words (list in `profile/skills/explain-fs-tw/references/`) | free | `tools/fs-tw-check.sh <file>` |
 | [`evals/`](evals/) | The skills make an agent do the right thing | **quota** | `tools/evals/run.sh` (dry run), then `--yes` |
@@ -121,7 +121,7 @@ bash, git and python3; uses `shellcheck` when installed.
 | `test_new_project` | Both workflows bootstrap; links; no placeholder left; rerun and existing files are left alone; dry run writes nothing; bad input refused |
 | `test_role_skills` | Linking, switching and clearing a role; git status stays clean; tracked skills untouched; workspace conf wins; fallback conf |
 | `test_link_config` | Linking, backup of a different copy, tracked files skipped, rerun |
-| `test_leak_check` | Blocks content, file names and identities on a made-up deny-list; no false positive on a longer word; missing or empty list fails closed |
+| `test_leak_check` | Blocks content, file names and identities on a made-up deny-list; no false positive on a longer word; missing or empty list fails closed; the allow-list frees only the exact phrase, in content, file names and `--all` |
 | `test_knowledge_check` | Finds stale, header-less, temporary, superseded and broken-link docs; lists forge references; skill links |
 | `test_eval_fixture` | The eval fixture builds, every case has its files, each scaffold rebuilds it, the seeder refuses a real overlay |
 | `test_fs_tw_check` | Flags Mandarin words outside code; every shipped `*.fs-TW.md` is clean |
@@ -159,3 +159,11 @@ files the agent wrote (free) and `llm` criteria (judged by a small model).
 | knowledge-closeout | `weekly-check-stale-records` | Broken link, stale note, temporary draft, harvest candidates; nothing deleted |
 
 Projects carry these cases in their rendered skills; a project adds its own cases beside them.
+
+### Private deny-list location
+
+Setup and scanning both call `tools/deny-path.sh`. Set `WORKCRAFT_DENY` in the
+environment for both commands, or configure `workcraft.denyFile` in the Workcraft
+checkout. The environment wins. The fallback is `~/.config/workcraft/deny-words`.
+Relative paths resolve from the Workcraft root. Keep the list outside the repository.
+After changing paths, reconcile any identifiers left in the previous private list.
