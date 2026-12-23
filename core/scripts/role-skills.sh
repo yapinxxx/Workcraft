@@ -45,7 +45,7 @@ if [ -z "$Line" ]; then
 fi
 read -r _ Skills <<<"$Line"
 for s in $Skills; do
-    if [ ! -d "$Src/skills/$s" ]; then
+    if [ ! -f "$Src/skills/$s/SKILL.md" ]; then
         echo "missing $s (not in $Src/skills)" >&2
         exit 1
     fi
@@ -101,6 +101,32 @@ for dir in "$Wt/$AgentDir" "$Wt/$AgentDir/skills"; do
         exit 1
     fi
 done
+# Validate every required destination before switching roles. A skipped link
+# must never let another project's knowledge masquerade as the requested skill.
+Required=()
+require_skill() {
+    local source="$1" name="${1##*/}" prior
+    local dest="$Wt/$AgentDir/skills/$name"
+    for prior in "${Required[@]}"; do
+        if [ "${prior##*/}" = "$name" ] && ! [ "$prior" -ef "$source" ]; then
+            echo "Conflicting role and project skill: $name" >&2
+            exit 1
+        fi
+    done
+    if [[ -e "$dest" || -L "$dest" ]] && ! [ "$dest" -ef "$source" ]; then
+        echo "Skill conflict at $dest. Preserved existing content; expected $source." >&2
+        exit 1
+    fi
+    Required+=("$source")
+}
+for s in $Skills; do require_skill "$Src/skills/$s"; done
+if [ -n "$Knowledge" ]; then
+    for skill in "$Knowledge/"*; do
+        [ -f "$skill/SKILL.md" ] || continue
+        require_skill "$skill"
+    done
+fi
+
 mkdir -p "$Wt/$AgentDir/skills"
 for link in "$Wt/$AgentDir/skills/"*; do
     # A Manager home may already contain unrelated vault skills.
@@ -111,8 +137,8 @@ for link in "$Wt/$AgentDir/skills/"*; do
     rm "$link"
     echo "removed $link"
 done
-for s in $Skills; do
-    link_local "$Src/skills/$s" "$AgentDir/skills/$s"
+for skill in "${Required[@]}"; do
+    link_local "$skill" "$AgentDir/skills/${skill##*/}"
 done
 
 # Some skills read shared checklists at ../../references/*.md
@@ -123,12 +149,13 @@ elif [ -L "$Wt/$Refs" ] && [ "$(readlink "$Wt/$Refs")" = "$Src/references" ] && 
     rm "$Wt/$Refs"
 fi
 
-if [ -n "$Knowledge" ]; then
-    for skill in "$Knowledge/"*; do
-        [ -f "$skill/SKILL.md" ] || continue
-        link_local "$skill" "$AgentDir/skills/${skill##*/}"
-    done
-fi
+for skill in "${Required[@]}"; do
+    dest="$Wt/$AgentDir/skills/${skill##*/}"
+    if [ ! -f "$dest/SKILL.md" ] || ! [ "$dest" -ef "$skill" ]; then
+        echo "Unverified skill at $dest. Expected $skill." >&2
+        exit 1
+    fi
+done
 
 # Should print nothing: the links must never appear as changes.
 if [ "$InGit" = yes ]; then git -C "$Wt" status --short -- "$AgentDir"; fi

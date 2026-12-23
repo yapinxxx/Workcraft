@@ -55,4 +55,22 @@ unlink "$Mgr/.agents/skills/context-engineering"
 check "regenerate Manager without overlay" "$Setup" "$Env" manager codex
 check "regenerated Manager link" test -f "$Mgr/.agents/skills/context-engineering/SKILL.md"
 check_not "missing skill source" env ROLE_SKILLS_SRC="$HOME/absent" "$Setup" "$Env" manager codex
+for client in codex claude; do
+    dir=.agents
+    [ "$client" = codex ] || dir=.claude
+    conflict="$Mgr/$dir/skills/acme-knowledge-resume"
+    unlink "$conflict"
+    mkdir -p "$conflict"
+    echo local > "$conflict/SKILL.md"
+    check_not "$client rejects conflicting project skill" "$Setup" "$Env" manager "$client"
+    eq "$client keeps local content" local "$(cat "$conflict/SKILL.md")"
+    mv "$conflict" "$HOME/saved-$client"
+    check "$client recovers after owner resolves conflict" "$Setup" "$Env" manager "$client"
+    check "$client uses the project's actual source" test "$conflict" -ef "$HOME/src/Acme-Knowledge/skills/acme-knowledge-resume"
+done
+broken="$Mgr/.agents/skills/context-engineering"
+unlink "$broken"
+ln -s "$HOME/missing" "$broken"
+check_not "broken role link blocks activation" "$Setup" "$Env" manager codex
+eq "broken link left for owner review" "$HOME/missing" "$(readlink "$broken")"
 done_test

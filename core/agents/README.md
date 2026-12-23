@@ -59,3 +59,8 @@ After approving it, incorporate the block locally and rerun. Check for device pa
 before sharing an entry. Git excludes apply only to newly generated entries and
 local links. Never commit a machine-specific path. Confirm role and skill discovery
 in each client before relying on nested issue sessions.
+
+Activation checks the source of each required role and project skill. A conflicting
+folder, a broken link or two different sources for one name stops setup. Review
+the reported paths, preserve local edits and resolve the conflict before retrying.
+A successful link check verifies files on disk. Test discovery in the client separately.
