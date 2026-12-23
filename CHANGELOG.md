@@ -56,7 +56,11 @@ project, never a name.
   asks for them to be read: add the lines of `core/agents/claude.imports.md` by hand, with
   `{{WORKCRAFT}}` replaced by the path of your checkout.
 - **Script paths follow the checkout.** Rendered roles, README and worktree skills name the real
-  Workcraft folder instead of `~/github-project/workcraft`.
+  Workcraft folder instead of `~/github-project/workcraft`. For an existing team project,
+  run setup with `--dry-run`. If flagged, open the named worktree skill and replace only
+  the old link-config.sh executable with the quoted path shown. Preserve the arguments
+  and local edits. Repeat the dry run and use `--check-paths` if available. Review older
+  README and ROLES commands against the templates separately. Setup never rewrites them.
 - **solo-fork without an upstream.** The templates say which parts to skip.
 
 ## v0.1.0 — 2026-12-03

@@ -41,6 +41,16 @@ Vars=(PROJECT SLUG WORKFLOW WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANC
 for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
+# Earlier team skills used an unquoted, checkout-specific link-config command.
+# Offer a targeted repair without rewriting project-owned skills.
+if [ "$WORKFLOW" = team-forge-pr ]; then
+    Skill="$KNOWLEDGE/skills/$SLUG-worktree/SKILL.md"
+    if [ -f "$Skill" ] && grep -Eq '^4[.] Personal config,.*`~/.+/core/scripts/link-config[.]sh ' "$Skill"; then
+        echo "Review $Skill before setup. Keep local edits." >&2
+        printf 'Replace only the old link-config.sh executable with "%s/core/scripts/link-config.sh" and retry.\n' "$Root" >&2
+        exit 1
+    fi
+fi
 
 if [ "$WORKFLOW" = team-forge-pr ]; then
     MANAGER_HOME="$(python3 -I "$Core/scripts/placement.py" --manager-home)"
