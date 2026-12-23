@@ -12,6 +12,8 @@ host or person. What differs between workflows (roles, workspace docs, the workt
 | [`skills/`](skills/) | `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` (each workflow adds its own `worktree`) | Filled in and copied into the knowledge repo's `skills/` |
 | [`scripts/`](scripts/) | `new-project.sh`, `role-skills.sh`, `link-config.sh` | Run from here |
 
+See [role placement and client adapters](agents/README.md) for team and Vault setup.
+
 ## Placeholders
 
 Set in `project.env` (see [`../projects/example/project.env`](../projects/example/project.env)).

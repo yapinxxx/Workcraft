@@ -13,3 +13,49 @@ Run `bash tools/test/run.sh test_lint test_new_project test_role_skills`.
 Compare generated entries and test a fresh client session separately before
 claiming support. Existing workspace entries are preserved. Generate into a
 temporary workspace to review an upgrade and carry local edits forward.
+
+## Choose a home before linking a role
+
+Use a trusted, private shell settings file. Keep it outside disposable workspaces.
+The project selects each role's home. Dotfiles may supply absolute device paths.
+Keep the confirmed decision in Project Knowledge so deleting Leeway loses no rule.
+
+For a team, set `MANAGER_HOME` to one folder outside the code workspace, overlay
+and knowledge repo. Bootstrap asks on an interactive terminal when unset and stops
+before writing in unattended mode. Save the choice in your own settings. Bootstrap
+prints a separate activation command so you can inspect the target before linking.
+Use a local checkout of the role skills in `ROLE_SKILLS_SRC` with a `skills/` folder.
+
+```bash
+bash core/scripts/new-project.sh "$HOME/team.env" --dry-run
+bash core/scripts/new-project.sh "$HOME/team.env"
+bash core/scripts/configure-role.sh "$HOME/team.env" manager codex
+bash core/scripts/configure-role.sh "$HOME/team.env" manager claude
+bash core/scripts/configure-role.sh "$HOME/team.env" review codex "$HOME/src/Review"
+```
+
+For an existing vault, use the role command directly with a separate settings file.
+This selects the Vault Manager inside the vault. It does not bootstrap a vault or
+create a product checkout.
+
+```bash
+WORKFLOW=notes-vault
+PROJECT=Notes
+SLUG=notes
+VAULT="$HOME/Notes"
+```
+
+Set `MANAGER_HOME` inside that vault to override its root. For other roles, set
+`DEV_HOME`, `WEB_DEV_HOME`, `COORDINATOR_HOME`, `REVIEW_HOME`, `FIX_HOME`,
+`TEST_HOME` or `PR_HOME` to override the command's worktree argument.
+Code roles still use their workspace entry and local checkout instructions. A
+location changes neither permissions nor branch ownership. Manager and Coordinator
+skills come from `management.conf`. Other roles use the workspace map or workflow
+defaults. An explicit `ROLE_SKILLS_CONF` selects a trusted custom map.
+
+Start in the selected home. Manager setup creates a local client entry and links
+its skills. Existing custom entries are preserved. Exit 2 prints a block for review.
+After approving it, incorporate the block locally and rerun. Check for device paths
+before sharing an entry. Git excludes apply only to newly generated entries and
+local links. Never commit a machine-specific path. Confirm role and skill discovery
+in each client before relying on nested issue sessions.

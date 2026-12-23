@@ -108,3 +108,8 @@ Each worktree links only its role's skills, so a session loads what that job nee
 `~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>`
 (mapping in `role-skills.conf`, copied next to this file). Links are ignored by name in the
 repo's `info/exclude`, so they never reach the product repo.
+
+For project-selected locations use `core/scripts/configure-role.sh` in Workcraft.
+The Manager keeps planning, context and critical review skills in its own home.
+The Coordinator uses the assigned Outbox location. Configure both roles from
+the private project settings. See `{{WORKCRAFT}}/core/agents/README.md`.

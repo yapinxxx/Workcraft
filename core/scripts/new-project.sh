@@ -41,6 +41,11 @@ for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
 
+if [ "$WORKFLOW" = team-forge-pr ]; then
+    MANAGER_HOME="$(python3 -I "$Core/scripts/placement.py" --manager-home)"
+    echo "Manager home: $MANAGER_HOME"
+fi
+
 render() {  # render <src> <dst>
     local src="$1" dst="$2" text
     if [ -e "$dst" ] || [ -L "$dst" ]; then echo "exists  $dst (left alone)"; return; fi
@@ -157,10 +162,15 @@ Next steps (manual, on purpose):
      Claude Code: mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
      Codex: "$Root/core/scripts/role-skills.sh" "$WORKSPACE" none codex "$KNOWLEDGE"
      For Codex sessions in a worktree, use its path and role in place of "$WORKSPACE" and none.
-  3. Follow ROLES.md for the first assignment. Keep Manager reports outside the product repo.
+  3. Follow ROLES.md for the first assignment. Run configure-role.sh with the private project settings.
   4. Personal config for worktrees (.envrc, .vscode …): put it in "$OVERLAY/config/", then per worktree
      $Root/core/scripts/link-config.sh "$OVERLAY/config" <worktree>
   5. Review, then commit both repos (record the version):
      git -C "$OVERLAY"   add -A && git -C "$OVERLAY"   commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
      git -C "$KNOWLEDGE" add -A && git -C "$KNOWLEDGE" commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
 EOF
+
+if [ "$WORKFLOW" = team-forge-pr ]; then
+    echo "For Claude Code, replace codex with claude."
+    printf 'Manager setup: MANAGER_HOME=%q %q %q manager codex\n' "$MANAGER_HOME" "$Core/scripts/configure-role.sh" "$Env"
+fi

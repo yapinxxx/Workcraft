@@ -37,6 +37,7 @@ Conf="$(dirname "$Wt")/role-skills.conf"
 [ -f "$Conf" ] || Conf="$(dirname "$(dirname "$Wt")")/role-skills.conf"
 [ -f "$Conf" ] || Conf="${ROLE_SKILLS_CONF:-$Here/../../workflows/team-forge-pr/role-skills.conf}"
 
+Conf="${WORKCRAFT_ROLE_MAP:-$Conf}"
 Line="$(awk -v role="$Role" '$1 == role && $1 !~ /^#/ { print; exit }' "$Conf")"
 if [ -z "$Line" ]; then
     echo "Unknown role: $Role (roles in $Conf: $(grep -Ev '^(#|$)' "$Conf" | awk '{print $1}' | tr '\n' ' '))" >&2
@@ -53,9 +54,14 @@ done
 InGit=yes
 git -C "$Wt" rev-parse --show-toplevel >/dev/null 2>&1 || InGit=no
 if [ $InGit = yes ]; then
+    Prefix="$(git -C "$Wt" rev-parse --show-prefix)"
     Exclude="$(git -C "$Wt" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
     mkdir -p "$(dirname "$Exclude")"; touch "$Exclude"
-    add_exclude() { grep -qxF "$1" "$Exclude" || echo "$1" >> "$Exclude"; }
+    add_exclude() {
+        local path="/$Prefix${1#/}"
+        path="$(sed 's/[][?*\\]/\\&/g' <<<"$path")"
+        grep -qxF "$path" "$Exclude" || echo "$path" >> "$Exclude"
+    }
 else
     add_exclude() { :; }
 fi
@@ -79,6 +85,16 @@ link_local() {
     fi
 }
 
+# Generated Manager instructions contain device paths. Keep newly created entries local.
+if [ -n "${WORKCRAFT_NEW_ENTRY:-}" ] && [ "$InGit" = yes ]; then
+    if tracked "$WORKCRAFT_NEW_ENTRY"; then
+        echo "Refusing to recreate a tracked entry: $WORKCRAFT_NEW_ENTRY" >&2
+        exit 1
+    fi
+    add_exclude "/$WORKCRAFT_NEW_ENTRY"
+    git -C "$Wt" check-ignore -q -- "$WORKCRAFT_NEW_ENTRY" || exit 1
+fi
+
 for dir in "$Wt/$AgentDir" "$Wt/$AgentDir/skills"; do
     if [ -L "$dir" ]; then
         echo "Refusing to write through symlinked directory: $dir" >&2
@@ -87,6 +103,8 @@ for dir in "$Wt/$AgentDir" "$Wt/$AgentDir/skills"; do
 done
 mkdir -p "$Wt/$AgentDir/skills"
 for link in "$Wt/$AgentDir/skills/"*; do
+    # A Manager home may already contain unrelated vault skills.
+    [ "$Role" != manager ] || break
     [ -L "$link" ] || continue
     [[ "$(readlink "$link")" == "$Src"/skills/* ]] || continue
     tracked "$AgentDir/skills/${link##*/}" && continue
