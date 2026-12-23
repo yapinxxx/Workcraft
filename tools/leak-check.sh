@@ -8,7 +8,8 @@
 #   --history (the pre-push hook) checks every line and file name ever added in any commit,
 #             every commit message, author and committer, and every tag message.
 #
-# Deny-list: $WORKCRAFT_DENY (default ~/.config/workcraft/deny-words), OUTSIDE this repo
+# Deny-list: WORKCRAFT_DENY, then workcraft.denyFile, then ~/.config/workcraft/deny-words.
+# Keep it outside this repo
 # because the list itself names what must not appear. One extended regex per line,
 # case-insensitive; '#' starts a comment. Example lines:
 #   acme-corp
@@ -28,8 +29,7 @@
 set -euo pipefail
 Mode="${1:---staged}"
 Here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ConfiguredDeny="$(git config --path --get workcraft.denyFile || true)"
-Deny="${WORKCRAFT_DENY:-${ConfiguredDeny:-$HOME/.config/workcraft/deny-words}}"
+Deny="$(bash "$Here/deny-path.sh")"
 cd "$(git rev-parse --show-toplevel)"
 
 if [ ! -r "$Deny" ]; then

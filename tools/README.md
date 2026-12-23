@@ -159,3 +159,11 @@ files the agent wrote (free) and `llm` criteria (judged by a small model).
 | knowledge-closeout | `weekly-check-stale-records` | Broken link, stale note, temporary draft, harvest candidates; nothing deleted |
 
 Projects carry these cases in their rendered skills; a project adds its own cases beside them.
+
+### Private deny-list location
+
+Setup and scanning both call `tools/deny-path.sh`. Set `WORKCRAFT_DENY` in the
+environment for both commands, or configure `workcraft.denyFile` in the Workcraft
+checkout. The environment wins. The fallback is `~/.config/workcraft/deny-words`.
+Relative paths resolve from the Workcraft root. Keep the list outside the repository.
+After changing paths, reconcile any identifiers left in the previous private list.

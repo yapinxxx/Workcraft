@@ -2,7 +2,7 @@
 . "$(dirname "$0")/lib.sh"
 R="$HOME/r"; repo "$R"
 mkdir -p "$R/tools/hooks"
-cp "$Repo/tools/leak-check.sh" "$Repo/tools/leak-patterns" "$Repo/tools/leak-allow" "$R/tools/"; cp "$Repo/tools/hooks/pre-commit" "$Repo/tools/hooks/pre-push" "$R/tools/hooks/"
+cp "$Repo/tools/deny-path.sh" "$Repo/tools/leak-check.sh" "$Repo/tools/leak-patterns" "$Repo/tools/leak-allow" "$R/tools/"; cp "$Repo/tools/hooks/pre-commit" "$Repo/tools/hooks/pre-push" "$R/tools/hooks/"
 git -C "$R" config core.hooksPath tools/hooks
 git -C "$R" config user.name tester; git -C "$R" config user.email tester@example.invalid
 export WORKCRAFT_DENY="$HOME/deny"
@@ -64,7 +64,7 @@ check_not "push blocked without the policy mark" git -C "$R" push -q origin main
 git -C "$R" config workcraft.policy-checked 2026-01-01
 check_not "push blocked while history has a leak" git -C "$R" push -q origin main
 C="$HOME/clean"; repo "$C"; mkdir -p "$C/tools/hooks"
-cp "$R/tools/leak-check.sh" "$R/tools/leak-patterns" "$R/tools/leak-allow" "$C/tools/"; cp "$R"/tools/hooks/* "$C/tools/hooks/"
+cp "$R/tools/deny-path.sh" "$R/tools/leak-check.sh" "$R/tools/leak-patterns" "$R/tools/leak-allow" "$C/tools/"; cp "$R"/tools/hooks/* "$C/tools/hooks/"
 git -C "$C" config core.hooksPath tools/hooks; git -C "$C" config user.name tester; git -C "$C" config user.email tester@example.invalid
 git -C "$C" add -A && git -C "$C" commit -qm tools; git -C "$C" config workcraft.policy-checked 2026-01-01
 git init -q --bare "$HOME/remote2.git"; git -C "$C" remote add origin "$HOME/remote2.git"

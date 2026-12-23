@@ -26,6 +26,7 @@ Env="$1"; Dry="${2:-}"
 # shellcheck disable=SC1090
 set -a; source "$Env"; set +a
 TODAY="$(date +%F)"
+Deny="$(bash "$Root/tools/deny-path.sh")"
 WORKCRAFT="$Root"
 WORKCRAFT_VERSION="$(git -C "$Root" describe --tags --always 2>/dev/null || echo unversioned)"
 : "${COMMIT_LANG:=en-US}"
@@ -120,7 +121,6 @@ fi
 # Leak check: this project's identifiers go into the private deny-list, so none of them can
 # enter workcraft. Skipped for project files kept inside workcraft (the example, or a project
 # whose names are not private).
-Deny="${WORKCRAFT_DENY:-$HOME/.config/workcraft/deny-words}"
 case "$(cd "$(dirname "$Env")" && pwd)/" in
     "$Root"/*) echo "deny-list unchanged ($Env is inside workcraft)" ;;
     *)
