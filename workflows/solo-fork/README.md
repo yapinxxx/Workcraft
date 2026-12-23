@@ -1,7 +1,8 @@
 # solo-fork
 
 **Fits:** one person working on a fork of someone else's project — features kept on the fork,
-upstream changes pulled in regularly, contributions upstream only when chosen.
+upstream changes pulled in regularly, contributions upstream only when chosen. It also fits a
+repo of your own with no upstream: skip the parts about upstream.
 
 **Roles:** coordinator (the owner), developer (main line), isolated developer (one worktree per
 issue), code reviewer (detached), fixer, tester (detached at a pinned commit), upstream reference.

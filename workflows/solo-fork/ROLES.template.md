@@ -1,7 +1,7 @@
 # {{PROJECT}} roles
 
 As of {{TODAY}}. Workflow: **solo-fork** (workcraft) — one owner working on a fork of an
-upstream project. Each role works in its own checkout in this workspace, so one role's
+upstream project, or on a repo of their own. Each role works in its own checkout in this workspace, so one role's
 half-done work never mixes with another's. A role is a job, not a person: the owner or an agent
 session can take several roles, but only one writing agent per worktree at a time.
 
@@ -15,7 +15,7 @@ session can take several roles, but only one writing agent per worktree at a tim
 | Code reviewer | Reviews a range and reports findings; changes no code | `{{PROJECT}}-Review/` (or a fresh `{{PROJECT}}-Review-<topic>/`) | detached at the reviewed commit | A findings list |
 | Fixer | Fixes the findings the owner approved | `{{PROJECT}}-Fix/` | `{{BRANCH_PREFIX}}review-fixes` | Fix commits, tests run |
 | Tester | Checks a build against the feature contract | `{{PROJECT}}-Test/` | detached at the assigned commit | Pass/fail report with commands and results |
-| Reference | Read-only clone of upstream, for comparison | `{{PROJECT}}-Upstream/` | upstream's default branch | — |
+| Reference (only with an upstream) | Read-only clone of upstream, for comparison | `{{PROJECT}}-Upstream/` | upstream's default branch | — |
 
 All worktrees except the reference are linked to `{{MAIN_CHECKOUT}}/`:
 `git -C {{MAIN_CHECKOUT}} worktree add ../<folder> <branch>`.
@@ -34,7 +34,7 @@ All worktrees except the reference are linked to `{{MAIN_CHECKOUT}}/`:
 ## Developer and isolated developer
 
 - The developer works on the fork's main line `{{MAIN_BRANCH}}` in `{{MAIN_CHECKOUT}}/`, and
-  keeps the fork in sync with upstream (`git fetch upstream`, then rebase or merge as the
+  keeps a fork in sync with its upstream (`git fetch upstream`, then rebase or merge as the
   project's guide says; rebasing a pushed line needs the owner's OK).
 - An isolated issue gets its own worktree and branch, from the line it belongs to, touching
   only what the issue needs. When it is reviewed and integrated, its worktree is removed (ask).
@@ -67,6 +67,8 @@ All worktrees except the reference are linked to `{{MAIN_CHECKOUT}}/`:
 - Reports pass or fail with "How to reproduce" steps; does not fix what fails.
 
 ## Upstream
+
+Skip this section when the project has no upstream.
 
 - Nothing is sent upstream automatically. Contributing a change upstream is the owner's
   decision; when it happens, prepare it like a PR: a clean branch from upstream's default

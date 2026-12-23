@@ -45,6 +45,8 @@ git -C {{MAIN_CHECKOUT}} worktree list --porcelain | awk '/^worktree/{print $2}'
 
 ## Sync the fork with upstream
 
+Skip this when the project has no upstream.
+
 1. `git -C {{MAIN_CHECKOUT}} fetch upstream`
 2. Follow the fork's own sync guide or script. Rebasing `{{MAIN_BRANCH}}` rewrites a pushed line:
    ask first, then `git push --force-with-lease` only when told.
@@ -58,6 +60,8 @@ Only after review and the required tests passed, and the owner said so:
 3. Then remove the issue worktree (below). Keep its task records.
 
 ## Optional: contribute upstream
+
+Skip this when the project has no upstream.
 
 The owner decides. Then: a clean branch from `upstream/<default>`, only the commits that belong
 upstream (no personal setup), the upstream project's conventions, owner review before pushing to

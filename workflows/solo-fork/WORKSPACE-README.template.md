@@ -13,8 +13,8 @@ Created {{TODAY}} from workcraft, workflow `solo-fork`.
 
 | Repo | Folder | Remotes |
 |---|---|---|
-| My fork on {{FORGE}} | `{{MAIN_CHECKOUT}}/` (owns the linked worktrees) | `origin` = my fork, `upstream` = the original project |
-| Upstream reference | `{{PROJECT}}-Upstream/` | separate clone, read-only |
+| My repo on {{FORGE}} | `{{MAIN_CHECKOUT}}/` (owns the linked worktrees) | `origin` = my repo, `upstream` = the original project (if there is one) |
+| Upstream reference (only with an upstream) | `{{PROJECT}}-Upstream/` | separate clone, read-only |
 
 ## Worktrees
 
@@ -37,7 +37,7 @@ test records name full commit SHAs; a later edit means the affected checks are r
 
 Run from `{{MAIN_CHECKOUT}}/` (the `{{SLUG}}-worktree` skill has the full steps):
 
-- Sync with upstream: `git fetch upstream`, then follow the fork's sync guide (ask before
+- Sync with upstream, if there is one: `git fetch upstream`, then follow the fork's sync guide (ask before
   rewriting a pushed line).
 - New issue: `git worktree add ../{{PROJECT}}-<issue> -b {{BRANCH_PREFIX}}<issue> {{MAIN_BRANCH}}`
 - Review: `git worktree add --detach ../{{PROJECT}}-Review-<topic> <head-sha>`
