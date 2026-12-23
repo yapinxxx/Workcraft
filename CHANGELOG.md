@@ -50,6 +50,10 @@ project, never a name.
   Mandarin → Taigi word list.
 - **en-US original for translations.** The profile requires an en-US original beside every
   zh-TW or fs-TW file, written first as the source for the translation.
+- **Rules load by themselves again.** The generated workspace `CLAUDE.md` imports the README,
+  roles, agreement and profile. A `CLAUDE.md` generated since the shared client templates only
+  asks for them to be read: add the lines of `core/agents/claude.imports.md` by hand, with
+  `{{WORKCRAFT}}` replaced by the path of your checkout.
 - **Script paths follow the checkout.** Rendered roles, README and worktree skills name the real
   Workcraft folder instead of `~/github-project/workcraft`.
 

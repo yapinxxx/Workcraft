@@ -21,6 +21,12 @@ for wf in team-forge-pr solo-fork; do
         "$(sed -n '/^## Shared actions/,$p' "$Ws/AGENTS.md")" \
         "$(sed -n '/^## Shared actions/,$p' "$Ws/CLAUDE.md")"
     check "$wf: Claude adapter" grep -q '.claude/skills' "$Ws/CLAUDE.md"
+    for f in README.md ROLES.md "$Repo/core/agreement/AGREEMENT.md" "$Repo/profile/PROFILE.md"; do
+        check "$wf: Claude imports ${f##*/}" grep -qE "^- .*: @$f\$" "$Ws/CLAUDE.md"
+    done
+    eq "$wf: every import resolves" "4" "$(sed -n 's/^- .*: @//p' "$Ws/CLAUDE.md" |
+        (cd "$Ov" && while read -r f; do [ ! -f "$f" ] || echo "$f"; done) | wc -l)"
+    check_not "$wf: Codex entry has no import syntax" grep -qE '(^|[[:space:]])@[~/A-Z]' "$Ws/AGENTS.md"
     check "$wf: role script path is this checkout" grep -qF "$Repo/core/scripts/role-skills.sh" "$Ws/ROLES.md"
     check "$wf: Codex adapter" grep -q '.agents/skills' "$Ws/AGENTS.md"
     if [ "$wf" = team-forge-pr ]; then

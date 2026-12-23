@@ -97,7 +97,8 @@ Personal skills (optional, once per machine): `ln -s ~/github-project/workcraft/
    and never overwrites a file that exists (it says `exists` and leaves it).
 4. **Do the printed manual steps:** clone the code into the workspace, link the project
    skills, create the first vault folder, put personal config (`.envrc`, `.vscode`) into
-   `overlay/config/`.
+   `overlay/config/`. Open Claude Code once in the workspace and approve the external files;
+   until then the shared rules are not loaded.
 5. **Review and commit** the overlay and the knowledge repo: `docs: start from workcraft <version>`.
 
 The product repo is never touched. Its git history stays clean of personal files.

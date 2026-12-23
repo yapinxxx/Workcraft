@@ -78,7 +78,10 @@ link() {  # link <file in overlay> <link in workspace>
 render "$Wf/WORKSPACE-README.template.md"    "$OVERLAY/README.md"
 while read -r client entry _; do
     [[ -n "$client" && "$client" != '#' ]] || continue
-    render "$Core/agents/workspace.template.md" "$OVERLAY/$entry" \
+    # Only clients with an import syntax have an imports file; the others read the listed files.
+    Imports=()
+    [ ! -f "$Core/agents/$client.imports.md" ] || Imports=("$Core/agents/$client.imports.md")
+    render "$Core/agents/workspace.template.md" "$OVERLAY/$entry" "${Imports[@]}" \
         "$Core/agents/$client.md" "$Core/agents/ACTIONS.md" "$Wf/RULES.template.md"
     link "$OVERLAY/$entry" "$WORKSPACE/$entry"
 done < "$Core/agents/clients.conf"
@@ -162,6 +165,7 @@ Next steps (manual, on purpose):
   1. Clone the product repo:   git clone <url> "$WORKSPACE/$MAIN_CHECKOUT"
   2. Link the project skills for the agent you use:
      Claude Code: mkdir -p "$SKILLS_DIR" && for s in "$KNOWLEDGE"/skills/*; do ln -sfn "\$s" "$SKILLS_DIR/"; done
+     Then open Claude Code once in "$WORKSPACE" and approve the external files, or the rules stay unloaded.
      Codex: "$Root/core/scripts/role-skills.sh" "$WORKSPACE" none codex "$KNOWLEDGE"
      For Codex sessions in a worktree, use its path and role in place of "$WORKSPACE" and none.
   3. Follow ROLES.md for the first assignment. Run configure-role.sh with the private project settings.
