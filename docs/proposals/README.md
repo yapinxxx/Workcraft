@@ -77,6 +77,10 @@ Leeway can be rebuilt independently of this handoff.
 Use these checks when bringing in an older branch. A clean Git merge alone cannot
 show whether the instructions still describe the intended workflow.
 
+- Register a fictional private identifier from outside the Workcraft checkout.
+  With a custom Git deny-list, verify the scanner rejects that identifier and
+  accepts a clean file. Repeat with an environment override. Check that neither
+  private list appears in the tracked files.
 - Start a new issue. Confirm the selected Manager home matches the workflow and is unique.
 - Follow one revision from the code roles to the Coordinator’s Outbox. Verify that
   the Manager can read the report and that only the Coordinator updates the Outbox.

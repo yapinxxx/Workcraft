@@ -63,6 +63,7 @@ flowchart TD
 | --- | --- |
 | Bootstrap | Compare both generated entries from the shared actions onward. Verify the same approval gates. |
 | Placement | Exercise external team and in-repo vault homes, a relocated Reviewer, repeat setup, existing instructions and absent skills. |
+| Skill conflicts | Give each client a different local copy under a required project skill name. Activation must fail, preserve the local copy and identify the expected source. Resolve the conflict and verify the retry reaches the intended role and project skills. |
 | Recovery | Disconnect the disposable helper, regenerate links and read the same report without changing the role. |
 | Live sessions | Start both clients at the Manager home and within a nested issue. Confirm actual role selection and skill discovery. |
 | Independent review | Give each client the same read-only task. Compare findings, handoffs and refusal to edit. |
