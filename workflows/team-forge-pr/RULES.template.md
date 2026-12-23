@@ -1,13 +1,3 @@
-# {{PROJECT}} workspace
-
-This folder holds every {{PROJECT}} checkout, one folder per role. All are git worktrees of
-one repo; `{{MAIN_CHECKOUT}}/` owns the `.git`.
-
-- Layout, naming and common commands: @README.md
-- Roles and how work moves between them: @ROLES.md
-- Working agreement (shared by all projects): @~/github-project/workcraft/core/agreement/AGREEMENT.md
-- Owner's preferences: @~/github-project/workcraft/profile/PROFILE.md
-
 ## Rules
 
 - Ask before any push, force-push, rebase of a pushed branch, or worktree removal.

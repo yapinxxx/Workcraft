@@ -18,13 +18,11 @@ eq "every Vars entry documented in core/README.md" "" "$Undoc"
 # Every workflow provides the required files and is listed in workflows/README.md.
 for wf in workflows/*/; do
     wf="${wf%/}"; n="${wf#workflows/}"
-    for f in README.md ROLES.template.md WORKSPACE-README.template.md CLAUDE.template.md AGENTS.template.md role-skills.conf skills/worktree/SKILL.md; do
+    for f in README.md ROLES.template.md WORKSPACE-README.template.md RULES.template.md role-skills.conf skills/worktree/SKILL.md; do
         check "$n provides $f" test -f "$wf/$f"
     done
     check "$n listed in workflows/README.md" grep -q "($n/README.md)" workflows/README.md
-    check "$n CLAUDE imports the agreement" grep -q '@.*core/agreement/AGREEMENT.md' "$wf/CLAUDE.template.md"
-    eq    "$n AGENTS rules match CLAUDE rules" \
-          "$(sed -n '/^## Rules/,$p' "$wf/CLAUDE.template.md")" "$(sed -n '/^## Rules/,$p' "$wf/AGENTS.template.md")"
+    check "$n has shared rules" grep -q '^## Rules' "$wf/RULES.template.md"
     check "$n has a none role" grep -qE '^none( |$)' "$wf/role-skills.conf"
 done
 

@@ -16,7 +16,6 @@ fixer, tester, PR preparer (one PR worktree per PR).
 work lands through PRs, not by the owner integrating; personal setup commits are dropped by the
 PR preparer. See [`../solo-fork/README.md`](../solo-fork/README.md) for the comparison table.
 
-**Files:** `ROLES.template.md`, `WORKSPACE-README.template.md`, `CLAUDE.template.md`,
-`AGENTS.template.md`, `role-skills.conf`, `skills/worktree/`. Everything else comes from `core/`.
+**Files:** `ROLES.template.md`, `WORKSPACE-README.template.md`, `RULES.template.md`, `role-skills.conf`, `skills/worktree/`. Everything else comes from `core/`.
 
 **Origin:** a team product project with reviewed PRs and release branches.

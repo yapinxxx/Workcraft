@@ -22,11 +22,8 @@ if [ $# -lt 2 ] || [ $# -gt 4 ]; then
 fi
 Wt="$(cd "$1" && pwd)"
 Role="$2"
-case "${3:-claude}" in
-    claude) AgentDir=.claude ;;
-    codex) AgentDir=.agents ;;
-    *) echo "Agent must be claude or codex" >&2; exit 1 ;;
-esac
+AgentDir="$(awk -v client="${3:-claude}" '$1 == client && $1 !~ /^#/ {print $3; exit}' "$Here/../agents/clients.conf")"
+if [ -z "$AgentDir" ]; then echo "Unknown agent: $3" >&2; exit 1; fi
 Knowledge=""
 if [ $# -eq 4 ]; then
     Knowledge="$(cd "$4" && pwd -P)/skills"

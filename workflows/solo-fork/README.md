@@ -16,8 +16,7 @@ issue), code reviewer (detached), fixer, tester (detached at a pinned commit), u
 | Sync | Regular `upstream` sync of the fork | Rebase onto the team's main |
 | Testing | Pinned commits; shared devices one tester at a time | Per-issue test worktrees |
 
-**Files:** `ROLES.template.md`, `WORKSPACE-README.template.md`, `CLAUDE.template.md`,
-`AGENTS.template.md`, `role-skills.conf`, `skills/worktree/`. Everything else comes from `core/`.
+**Files:** `ROLES.template.md`, `WORKSPACE-README.template.md`, `RULES.template.md`, `role-skills.conf`, `skills/worktree/`. Everything else comes from `core/`.
 
 **Origin:** a personal fork of an open-source input-method project, run with agents in
 parallel worktrees (2026-11).

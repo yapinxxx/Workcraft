@@ -24,7 +24,7 @@ built on stale records sends the next session down the wrong path, so status alw
    2. The approved issue brief and handoff. In team-forge-pr, the Manager reads
       the external issue record. Code roles work from the brief and Outbox evidence.
    3. `decisions/` entries linked from them.
-   4. Only then code: the module `README.md` / `CLAUDE.md`, then the files in the area map.
+   4. Only then code: the module `README.md` / the active client entry file, then the files in the area map.
 3. **Verify the state** (read-only):
    - Look up every PR or issue number in {{FORGE}}; note merged / open / closed and dates.
    - For branches named in the records, fetch only what you need, with a time limit, in the

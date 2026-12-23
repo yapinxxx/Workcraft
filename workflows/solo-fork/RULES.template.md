@@ -1,13 +1,3 @@
-# {{PROJECT}} workspace (solo-fork)
-
-This folder holds every {{PROJECT}} checkout, one folder per role. All except the upstream
-reference are git worktrees of `{{MAIN_CHECKOUT}}/`.
-
-- Layout and common commands: @README.md
-- Roles and how work moves between them: @ROLES.md
-- Working agreement (shared by all projects): @~/github-project/workcraft/core/agreement/AGREEMENT.md
-- Owner's preferences: @~/github-project/workcraft/profile/PROFILE.md
-
 ## Rules
 
 - Branch names and commits in `ROLES.md` / `README.md` are snapshots: check

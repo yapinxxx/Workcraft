@@ -17,6 +17,11 @@ for wf in team-forge-pr solo-fork; do
     check "$wf: core skills rendered"    test -f "$Kn/skills/acme-workflow-feedback/SKILL.md"
     check "$wf: knowledge instructions rendered" test -f "$Kn/AGENTS.md"
     check "$wf: Codex gets the role rules" grep -q "The reviewer changes no code" "$Ws/AGENTS.md"
+    eq "$wf: shared actions and rules match" \
+        "$(sed -n '/^## Shared actions/,$p' "$Ws/AGENTS.md")" \
+        "$(sed -n '/^## Shared actions/,$p' "$Ws/CLAUDE.md")"
+    check "$wf: Claude adapter" grep -q '.claude/skills' "$Ws/CLAUDE.md"
+    check "$wf: Codex adapter" grep -q '.agents/skills' "$Ws/AGENTS.md"
     if [ "$wf" = team-forge-pr ]; then
         for client in CLAUDE AGENTS; do
             check "$client names a single external Manager" grep -qF 'one external Manager folder' "$Ws/$client.md"

@@ -44,7 +44,8 @@ done
 render() {  # render <src> <dst>
     local src="$1" dst="$2" text
     if [ -e "$dst" ] || [ -L "$dst" ]; then echo "exists  $dst (left alone)"; return; fi
-    text="$(cat "$src")"
+    shift 2
+    text="$(awk 'FNR == 1 && NR > 1 { print "" } { print }' "$src" "$@")"
     for v in "${Vars[@]}"; do text="${text//\{\{$v\}\}/${!v}}"; done
     if grep -q '{{[A-Z_]*}}' <<<"$text"; then
         echo "unfilled placeholder in $src: $(grep -o '{{[A-Z_]*}}' <<<"$text" | sort -u | tr '\n' ' ')" >&2
@@ -69,8 +70,12 @@ link() {  # link <file in overlay> <link in workspace>
 
 # Overlay: this project's workflow files, under version control, outside the product repo
 render "$Wf/WORKSPACE-README.template.md"    "$OVERLAY/README.md"
-render "$Wf/CLAUDE.template.md"              "$OVERLAY/CLAUDE.md"
-render "$Wf/AGENTS.template.md"              "$OVERLAY/AGENTS.md"
+while read -r client entry _; do
+    [[ -n "$client" && "$client" != '#' ]] || continue
+    render "$Core/agents/workspace.template.md" "$OVERLAY/$entry" \
+        "$Core/agents/$client.md" "$Core/agents/ACTIONS.md" "$Wf/RULES.template.md"
+    link "$OVERLAY/$entry" "$WORKSPACE/$entry"
+done < "$Core/agents/clients.conf"
 render "$Wf/ROLES.template.md"               "$OVERLAY/ROLES.md"
 render "$Wf/role-skills.conf"                "$OVERLAY/role-skills.conf"
 render "$Core/workspace/HANDOFF.template.md" "$OVERLAY/HANDOFF.template.md"
@@ -90,7 +95,7 @@ adopted=%s
 fi
 
 # Workspace: links only
-for f in README.md CLAUDE.md AGENTS.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
+for f in README.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
     link "$OVERLAY/$f" "$WORKSPACE/$f"
 done
 
