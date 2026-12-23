@@ -14,6 +14,17 @@ host or person. What differs between workflows (roles, workspace docs, the workt
 
 See [role placement and client adapters](agents/README.md) for team and Vault setup.
 
+## Changing a Manager home
+
+After successful Manager activation, both clients share a private local record
+under `~/.local/state/workcraft/managers/`, keyed by workflow, workspace or
+vault root, and project slug. A different home stops activation before the
+destination is created. Review both paths with the owner. For an approved
+change, set `WORKCRAFT_CONFIRM_MANAGER_FROM` to the exact previous path for
+one activation. Never persist that override. The owner decides separately
+how to handle existing notes and old entries. The record is a warning aid.
+A new device or changed project identity needs a fresh location check.
+
 ## Placeholders
 
 Set in `project.env` (see [`../projects/example/project.env`](../projects/example/project.env)).
