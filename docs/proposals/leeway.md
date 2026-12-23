@@ -86,13 +86,15 @@ device paths are generated into Leeway, so the shared part works in any folder.
 3. **Ask before searching:** if a value is still missing, or a saved path no longer exists, ask
    whether to search. Say which values are needed and which folders would be read. Search only
    those folders, and only after a yes. Look at names, not at file contents.
-4. **Ask before saving:** show what was found and where it would be saved. The user confirms or
-   corrects it first. Save to the fixed file when the user has one, otherwise to
-   `private/device.env`. The next setup finds the values without asking.
-5. **Solve it together:** if the search finds nothing, or the user says no, go through the
-   missing values one by one. Explain what each is for, then let the user type a path, choose
-   a new folder or skip an optional value. If a required value is still missing, stop and
-   leave everything unchanged.
+4. **Confirm the selection:** show the candidate paths and destination file. Let the user
+   correct or reject each choice. Keep confirmed values in memory only.
+5. **Resolve the remaining values:** explain each missing setting. Let the user enter a
+   path, choose a folder or skip an optional value. If the user cancels or a required
+   value is unresolved, discard the pending values without creating or changing files.
+6. **Save once:** show the complete selection and destination, including manual choices.
+   Ask for approval before writing. On refusal, discard the pending values. On approval,
+   save the selected paths to the existing fixed file or, if absent, to
+   `private/device.env`. Leave the other file untouched.
 
 For example, a new device has no path for the vault. The agent asks to look at the folder names
 in `~/Documents` and finds two vaults. It shows both, the user picks one, and only that path is
@@ -141,8 +143,10 @@ the existing layout and would require a MINOR release before 1.0.
    operation, decision lookup and Manager-to-Outbox access without Leeway.
 4. Rebuild on a different path three times: with the fixed file, with only
    `private/device.env`, and with neither. In the last case, check that nothing is searched
-   before a yes, nothing is saved before the second yes, and an unsolved required value
-   changes nothing. Repeat with a saved path that no longer exists. Check the cases above, verify both agent entry points and confirm that a repeat
+   without permission. Confirm one path, leave another required path unresolved and
+   cancel. Verify neither settings file was created or changed. Repeat with all values
+   resolved but final approval refused. On approval check that only the chosen file
+   changes. Repeat with a stale path. Verify both agent entry points and confirm a repeat
    run produces no duplicate links or skills. Check that shared files contain no
    device paths or private identifiers.
 5. Interrupt a refresh and verify that the previous working files can be restored.
