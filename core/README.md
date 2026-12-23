@@ -50,9 +50,9 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 ## Before resuming a copied project
 
 Run `bash core/scripts/new-project.sh /path/to/project.env --check-paths` with
-the destination settings. This read-only check compares path occurrences in
-generated skill manifests with the current templates. A custom template edit
-can also change the expected count. Review the named fields and preserve local
+the destination settings. This read-only check looks for the rendered worktree description
+and labeled inline path references in generated skills. A custom change to a
+label or command can also trigger review. Review the named fields and preserve local
 changes. Update the affected references and rerun. Normal bootstrap stops before
 writing when existing skills need review. This check cannot validate arbitrary
 custom paths or prove that a running client follows its instructions.

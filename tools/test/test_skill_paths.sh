@@ -21,5 +21,26 @@ for workflow in team-forge-pr solo-fork; do
     check_not "$workflow no setup writes" test -e "$B/src/Acme-Overlay"
     sed -i "s|$A/|$B/|g" "$B"/src/Acme-Knowledge/skills/*/SKILL.md
     check "$workflow paths corrected" env HOME="$B" bash "$Setup" "$Env" --check-paths
+    skill="$B/src/Acme-Knowledge/skills/acme-worktree/SKILL.md"
+    workspace="$B/src/Acme-Project"
+    echo "Owner note: \`$workspace\`" >> "$skill"
+    check "$workflow valid note" env HOME="$B" bash "$Setup" "$Env" --check-paths
+    echo '
+```text
+Paths are relative to `/example`.
+```' >> "$skill"
+    check "$workflow ignores fenced example" env HOME="$B" bash "$Setup" "$Env" --check-paths
+    cp "$skill" "$HOME/good"
+    for target in "$workspace/old" /stale/device; do
+        for field in '^description:' '^Paths are relative'; do
+            sed "/$field/s|$workspace|$target|" "$HOME/good" > "$skill"
+            echo '## Owner notes' >> "$skill"
+            grep "$field" "$HOME/good" >> "$skill"
+            cp "$skill" "$HOME/stale"
+            check_not "$workflow rejects $field $target" env HOME="$B" bash "$Setup" "$Env" --check-paths
+            check_not "$workflow blocks bootstrap" env HOME="$B" bash "$Setup" "$Env"
+            check "$workflow keeps owner note" cmp "$skill" "$HOME/stale"
+        done
+    done
 done
 done_test
