@@ -18,11 +18,12 @@ mkdir -p "$Wt/.claude/skills/team-skill" && echo team > "$Wt/.claude/skills/team
 check "role none" bash "$RS" "$Wt" none
 eq    "none removes only links" "team-skill" "$(ls "$Wt/.claude/skills")"
 
-check_not "role from another workflow refused (workspace conf wins)" bash "$RS" "$Wt" manager
+check_not "solo-fork excludes the Manager role" bash "$RS" "$Wt" manager
 check_not "unknown role refused" bash "$RS" "$Wt" nope
 
 # Without a workspace conf, the team-forge-pr mapping applies.
 Lone="$HOME/lone/r"; repo "$Lone"
+check_not "default team mapping excludes Manager" bash "$RS" "$Lone" manager
 check "fallback conf has pr role" bash "$RS" "$Lone" pr
 
 # A plain folder (no git) gets links only.

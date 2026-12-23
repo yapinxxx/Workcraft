@@ -1,13 +1,3 @@
-# {{PROJECT}} workspace (solo-fork)
-
-This folder holds every {{PROJECT}} checkout, one folder per role. All except the upstream
-reference are git worktrees of `{{MAIN_CHECKOUT}}/`.
-
-- Layout and common commands: @README.md
-- Roles and how work moves between them: @ROLES.md
-- Working agreement (shared by all projects): @~/github-project/workcraft/core/agreement/AGREEMENT.md
-- Owner's preferences: @~/github-project/workcraft/profile/PROFILE.md
-
 ## Rules
 
 - Branch names and commits in `ROLES.md` / `README.md` are snapshots: check
@@ -22,6 +12,7 @@ reference are git worktrees of `{{MAIN_CHECKOUT}}/`.
 - The reviewer changes no code; the fixer fixes only findings the owner approved; the tester
   pins a full commit.
 - Agents that do not load parent-folder instructions (some tools stop at the repo boundary):
-  tell them to read `../CLAUDE.md`, `../ROLES.md` and their `../tasks/<id>.md` first.
+  read the workspace entry for the active client (`AGENTS.md` or `CLAUDE.md`),
+  `ROLES.md` and the assigned `tasks/<id>.md` before editing.
 - Knowledge is in `{{KNOWLEDGE}}`: before starting or resuming work, use
   `{{SLUG}}-knowledge-resume`. Workflow findings: `{{SLUG}}-workflow-feedback`.

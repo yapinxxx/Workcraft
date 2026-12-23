@@ -1,9 +1,9 @@
 # {{PROJECT}} workspace
 
 Every checkout of {{PROJECT}} work on this machine, one folder per role. Roles and how work
-moves between them: [ROLES.md](ROLES.md). Rules for agent sessions: [CLAUDE.md](CLAUDE.md).
+moves between them: [ROLES.md](ROLES.md). Agent rules live in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
 This folder is not a repo; nothing here is committed into the product.
-`README.md`, `ROLES.md`, `CLAUDE.md`, `WORKFLOW-NOTES.md`, `HANDOFF.template.md` and
+`README.md`, `ROLES.md`, `AGENTS.md`, `CLAUDE.md`, `WORKFLOW-NOTES.md`, `HANDOFF.template.md` and
 `role-skills.conf` are symlinks into the private overlay repo `{{OVERLAY}}`: edit them here,
 commit them there. Personal worktree config lives in `{{OVERLAY}}/config/`.
 
@@ -20,7 +20,6 @@ Created {{TODAY}} from workcraft (`core/workspace`).
 | Folder | Branch | Role |
 |---|---|---|
 | `{{MAIN_CHECKOUT}}/` | `{{MAIN_BRANCH}}` | Reference copy. Pull only; never commit here |
-| `{{PROJECT}}-Manager/<Feature>/` | none (plain folder) | Manager; documents in the vault `1. Projects/<Feature>/` |
 | `{{PROJECT}}-Dev/<Feature>/` | `{{BRANCH_PREFIX}}Dev_<Feature>` | Developer, one per feature |
 | `{{PROJECT}}-Review/` | detached | Code reviewer |
 | `{{PROJECT}}-Fix/` | `{{BRANCH_PREFIX}}Fix_<Feature>`, detached when idle | Fixer |
@@ -33,7 +32,7 @@ Created {{TODAY}} from workcraft (`core/workspace`).
 
 - Folders: Like-This. Branch names are never renamed once pushed.
 - `.git/worktrees/<name>` = folder path with `/` → `-`.
-- One key `<Issue>-<Topic>` per item ties together its vault folder, worktrees and branches.
+- One key `<Issue>-<Topic>` per item ties together its external issue record, worktrees and branches.
 
 ## Common tasks
 
@@ -50,5 +49,5 @@ Run from `{{MAIN_CHECKOUT}}/` (the `{{SLUG}}-worktree` skill has the full steps)
 
 ## Knowledge
 
-Work in progress lives in the vault (`{{VAULT}}/1. Projects/<Feature>/`); confirmed knowledge,
-decisions and the backlog live in [{{KNOWLEDGE}}]({{KNOWLEDGE}}/README.md) (start at `WORK.md`).
+The Project Manager keeps issue status in one external document folder.
+[Project Knowledge]({{KNOWLEDGE}}/README.md) preserves confirmed decisions and lessons.

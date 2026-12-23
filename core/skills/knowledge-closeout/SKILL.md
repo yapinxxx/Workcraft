@@ -13,8 +13,10 @@ was solved, what is left — in the long-lived area note here; the owner archive
 
 ## Mode A — close out one item (after its PRs merged)
 
-1. **Confirm it is done** (read-only): every PR in the vault main note is merged in {{FORGE}};
-   if the work targets both `{{MAIN_BRANCH}}` and a release branch, check both.
+1. **Check readiness.** Verify the linked PRs in {{FORGE}} and check any release branch.
+   Only the owner confirms completion. Wait for that decision before closing the item.
+   In team-forge-pr, the Manager handles all external document steps below. Code roles
+   send their findings through the Coordinator.
 2. **Consolidate into `areas/<feature>.md`** (from `templates/area.md` if missing). Update only
    what changed: Map, Decisions (linking `decisions/`), Known limits, Resolved problems. Set
    `verified:` to today for what you checked.
@@ -22,9 +24,9 @@ was solved, what is left — in the long-lived area note here; the owner archive
    issue text in the vault folder and list them; never create issues yourself.
 4. **Derived caches:** list agent memory entries and skills describing this feature; say which
    are now wrong and propose the edit. Do not edit them without the owner's OK.
-5. **Archive:** copy evidence worth keeping from worktrees into the vault folder; move the
-   WORK.md line to Done with PR numbers and date; tell the owner the vault folder is ready for
-   `4. Archives/`. Run [CLEANUP.md](../../CLEANUP.md) as a *list* — ask before deleting.
+5. **Filing.** Link durable evidence and record the PR numbers and date. Ask the owner
+   to approve a destination outside active projects before moving the issue. Review
+   [CLEANUP.md](../../CLEANUP.md) as a list. Ask before deleting anything.
 6. **Recovery test** (ask first: it starts a separate agent and spends quota). If yes: a fresh
    subagent with no conversation context answers the questions in
    `references/recovery-test.md` from the records only. Fix the gaps it reports. If skipped,

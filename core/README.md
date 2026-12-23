@@ -12,6 +12,8 @@ host or person. What differs between workflows (roles, workspace docs, the workt
 | [`skills/`](skills/) | `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` (each workflow adds its own `worktree`) | Filled in and copied into the knowledge repo's `skills/` |
 | [`scripts/`](scripts/) | `new-project.sh`, `role-skills.sh`, `link-config.sh` | Run from here |
 
+See [role placement and client adapters](agents/README.md) for team and Vault setup.
+
 ## Placeholders
 
 Set in `project.env` (see [`../projects/example/project.env`](../projects/example/project.env)).
@@ -40,7 +42,7 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 
 - Folders: Like-This (each word capitalised, acronyms kept).
 - Role folders in the workspace: `<Project>-Dev/<Feature>/`, `<Project>-Review/`,
-  `<Project>-Fix/`, `<Project>-Test/<Issue>-<Topic>/`, `<Project>-PR/<Feature>/`,
-  `<Project>-Manager/<Feature>/`.
+  `<Project>-Fix/`, `<Project>-Test/<Issue>-<Topic>/`, `<Project>-PR/<Feature>/`.
+- In team-forge-pr, the Manager uses one external document folder per project.
 - An item key `<Issue>-<Topic>` (e.g. `42-Nightly-Report`) ties together the vault folder,
   worktrees and branches of one piece of work, so closing it is a search.

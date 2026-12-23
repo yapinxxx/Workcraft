@@ -9,7 +9,7 @@ take several roles, but only one per worktree at a time.
 
 | Role | Job | Works in | Branch | Hands off |
 |---|---|---|---|---|
-| Manager | Runs one feature's tasks: order, next role, done criteria, handoff checks | `{{PROJECT}}-Manager/<Feature>/` (plain folder) + vault `1. Projects/<Feature>/` | none | Task order and status in the vault; closeout |
+| Manager | Plans work and checks handoffs | One external document folder | none | Issue status and owner decisions |
 | Developer | Builds one feature, apart from other features | `{{PROJECT}}-Dev/<Feature>/` | `{{BRANCH_PREFIX}}Dev_<Feature>` | Commits for review |
 | Code reviewer | Reviews a branch and reports findings; changes no code | `{{PROJECT}}-Review/` | detached at the reviewed commit | A findings list |
 | Fixer | Fixes the findings the owner approved | `{{PROJECT}}-Fix/` | `{{BRANCH_PREFIX}}Fix_<Feature>`, detached when idle | Fix commits, tests run |
@@ -20,20 +20,16 @@ Reference copy of `{{MAIN_BRANCH}}` (pull only, never commit): `{{MAIN_CHECKOUT}
 
 ## Manager
 
-One per feature or problem, never one for the whole project.
+Use one external Manager folder per project, in the owner's vault or a separate
+document location. A feature gets an issue there. The Manager assigns a role,
+defines the scope and expected evidence, and keeps a single current report.
 
-- **Folder:** `{{PROJECT}}-Manager/<Feature>/`, a plain folder (not a worktree), holding only
-  the role setup: `CLAUDE.md` (which feature, which vault folder), skill links.
-- **Documents live in the vault** `{{VAULT}}/1. Projects/<Feature>/`, so archiving is one
-  folder move. Its main note `<Feature>.md` is the item's single status record: background
-  and links, ordered todos, decisions, a dated progress line per day.
-- **Job:** decides task order and the next role; gives each role its context and what "done"
-  means; checks each handoff before accepting it (findings verified, tests really run with
-  output, automation-only results marked); reports in the vault. The owner decides.
-- **Closeout,** when the owner says done: copies evidence worth keeping from worktrees into the
-  vault folder; hands confirmed knowledge to the knowledge repo (`{{SLUG}}-knowledge-closeout`);
-  the owner archives the vault folder.
-- Changes no code, opens no worktree, posts nothing to {{FORGE}} without approval.
+- Code roles send results, revisions and evidence to the Coordinator. The Coordinator
+  alone updates the Outbox. If the handoff is missing, report what remains unverified.
+- The Manager reads the Outbox and summarizes progress, blockers and decisions for
+  the owner. Keep the report readable without a checkout. The Manager changes no code.
+- Only the owner confirms completion and approves where to file a finished issue.
+  Preserve confirmed decisions in Project Knowledge. Keep live status with the Manager.
 
 ## Developer
 
@@ -96,8 +92,10 @@ flowchart LR
     OwnerRev -->|problem| Fix
     OwnerRev -->|OK| PR[PR preparer]
     PR -->|conflict| OwnerRev
-    PR -->|merged| Clean[Remove that PR's worktree]
-    Clean --> Mgr
+    PR -->|merged| Clean[Check evidence before approved cleanup]
+    Clean --> Coord[Coordinator]
+    Coord --> Outbox[Outbox]
+    Outbox -->|read only| Mgr
 ```
 
 **Owner code review** is required before any PR work. The owner reviews in
@@ -110,3 +108,8 @@ Each worktree links only its role's skills, so a session loads what that job nee
 `~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>`
 (mapping in `role-skills.conf`, copied next to this file). Links are ignored by name in the
 repo's `info/exclude`, so they never reach the product repo.
+
+For project-selected locations use `core/scripts/configure-role.sh` in Workcraft.
+The Manager keeps planning, context and critical review skills in its own home.
+The Coordinator uses the assigned Outbox location. Configure both roles from
+the private project settings. See `{{WORKCRAFT}}/core/agents/README.md`.

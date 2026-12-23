@@ -28,7 +28,7 @@ step is missing"), or a handoff failed because of the workflow, not the code.
 
 ## 2. Apply a custom finding
 
-Propose the exact edit to this project's copy (`ROLES.md`, `CLAUDE.md` in `{{OVERLAY}}`, or a
+Propose the exact edit to this project's copy (`ROLES.md`, the active client entry file in `{{OVERLAY}}`, or a
 skill under `{{KNOWLEDGE}}/skills/`), wait for the owner's yes, apply it, then set the line to
 `Status: applied (<file>)`. Workcraft and the product repo are not touched.
 

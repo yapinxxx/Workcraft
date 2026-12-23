@@ -10,14 +10,13 @@ issue), code reviewer (detached), fixer, tester (detached at a pinned commit), u
 
 | | solo-fork | team-forge-pr |
 |---|---|---|
-| Who decides what runs | The owner, through `tasks/` records | A Manager per feature, in the vault |
+| Who decides what runs | The owner, through `tasks/` records | One external Project Manager |
 | Where work lands | Integrated into the fork's main line by the owner | A reviewed PR into a shared main branch |
 | PR worktree | None (optional upstream contribution only) | One per PR, removed after merge |
 | Sync | Regular `upstream` sync of the fork | Rebase onto the team's main |
 | Testing | Pinned commits; shared devices one tester at a time | Per-issue test worktrees |
 
-**Files:** `ROLES.template.md`, `WORKSPACE-README.template.md`, `CLAUDE.template.md`,
-`role-skills.conf`, `skills/worktree/`. Everything else comes from `core/`.
+**Files:** `ROLES.template.md`, `WORKSPACE-README.template.md`, `RULES.template.md`, `role-skills.conf`, `skills/worktree/`. Everything else comes from `core/`.
 
 **Origin:** a personal fork of an open-source input-method project, run with agents in
 parallel worktrees (2026-11).

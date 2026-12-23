@@ -17,7 +17,7 @@ lives in [`../core/`](../core/README.md). A project picks one with `WORKFLOW=` i
 | `README.md` | — (describes the workflow: fits, roles, differences, origin) |
 | `ROLES.template.md` | `ROLES.md` in the overlay |
 | `WORKSPACE-README.template.md` | `README.md` in the overlay |
-| `CLAUDE.template.md` | `CLAUDE.md` in the overlay (imports the agreement and profile) |
+| `RULES.template.md` | One set of rules rendered into both client entries by the [shared adapters](../core/agents/ACTIONS.md) |
 | `role-skills.conf` | `role-skills.conf` in the overlay |
 | `skills/<name>/` | `<slug>-<name>` in the knowledge repo's `skills/` |
 

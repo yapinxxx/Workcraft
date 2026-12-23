@@ -1,9 +1,9 @@
 # {{PROJECT}} workspace
 
 Every checkout of {{PROJECT}} on this machine, one folder per role. Roles and how work moves
-between them: [ROLES.md](ROLES.md). Rules for agent sessions: [CLAUDE.md](CLAUDE.md).
+between them: [ROLES.md](ROLES.md). Agent rules live in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
 This folder is not a repo; nothing here is committed into the fork.
-`README.md`, `ROLES.md`, `CLAUDE.md`, `WORKFLOW-NOTES.md`, `HANDOFF.template.md` and
+`README.md`, `ROLES.md`, `AGENTS.md`, `CLAUDE.md`, `WORKFLOW-NOTES.md`, `HANDOFF.template.md` and
 `role-skills.conf` are symlinks into the private overlay repo `{{OVERLAY}}`: edit them here,
 commit them there.
 

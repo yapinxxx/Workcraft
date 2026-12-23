@@ -6,7 +6,7 @@ set -euo pipefail
 Repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${1:-.}"
 export WORKCRAFT_DENY="$PWD/.fixture-deny"   # never touch the owner's real deny-list
-sed -e 's|^\([A-Z_]*\)=\$HOME/src/|\1=./|' -e 's|^VAULT=.*|VAULT=./Notes|' \
+sed -e 's|^\([A-Z_]*\)=\$HOME/src/|\1=./|' -e 's|^VAULT=.*|VAULT=$PWD/Notes|' \
     -e 's|^SKILLS_DIR=.*|SKILLS_DIR=./skills|' "$Repo/projects/example/project.env" > acme.env
 mkdir -p Acme-Overlay && touch Acme-Overlay/.workcraft-fixture
 bash "$Repo/core/scripts/new-project.sh" acme.env >/dev/null

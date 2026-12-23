@@ -1,6 +1,6 @@
 ---
 name: {{SLUG}}-knowledge-resume
-description: Recover the context of earlier {{PROJECT}} work before continuing it, so nothing is investigated twice. Use whenever the owner starts new development from {{MAIN_BRANCH}}, resumes or reopens a feature or issue, asks "what was I doing on X", "where are we with X", "what did we decide about X", or before branching a new Dev/Fix worktree in the {{PROJECT}} workspace — even if the knowledge repo is not mentioned. Reads the knowledge repo (WORK.md, areas/, decisions/) and the item's vault main note, checks the recorded status against {{FORGE}} and git, and gives a short verified context brief.
+description: Recover the context of earlier {{PROJECT}} work before continuing it, so nothing is investigated twice. Use whenever the owner starts new development from {{MAIN_BRANCH}}, resumes or reopens a feature or issue, asks "what was I doing on X", "where are we with X", "what did we decide about X", or before branching a new Dev/Fix worktree in the {{PROJECT}} workspace — even if the knowledge repo is not mentioned. Reads the knowledge repo (WORK.md, areas/, decisions/) and the approved issue brief, checks the recorded status against {{FORGE}} and git, and gives a short verified context brief.
 ---
 
 # Resume {{PROJECT}} work from the knowledge repo
@@ -21,11 +21,10 @@ built on stale records sends the next session down the wrong path, so status alw
    feature area (`areas/<feature>.md`). Nothing matches → new work, go to step 6.
 2. **Read in this order** (stop when you have enough):
    1. `areas/<feature>.md` — the feature as it is now.
-   2. The item's vault folder `{{VAULT}}/1. Projects/<Feature>/` (paused: `1. Projects/_Paused/`;
-      ongoing duties: `2. Areas of responsibility/`; finished: `4. Archives/`) — its main note
-      `<Feature>.md`: goal, state, todos, decisions, pitfalls, progress log.
+   2. The approved issue brief and handoff. In team-forge-pr, the Manager reads
+      the external issue record. Code roles work from the brief and Outbox evidence.
    3. `decisions/` entries linked from them.
-   4. Only then code: the module `README.md` / `CLAUDE.md`, then the files in the area map.
+   4. Only then code: the module `README.md` / the active client entry file, then the files in the area map.
 3. **Verify the state** (read-only):
    - Look up every PR or issue number in {{FORGE}}; note merged / open / closed and dates.
    - For branches named in the records, fetch only what you need, with a time limit, in the
@@ -52,11 +51,8 @@ built on stale records sends the next session down the wrong path, so status alw
    ```
 
    Keep it short; link to the records rather than copying them.
-6. **New work:** the item gets a vault folder `1. Projects/<Feature>/` with its main note
-   `<Feature>.md`, and whoever coordinates in this workflow (a Manager folder
-   `{{PROJECT}}-Manager/<Feature>/` in team-forge-pr; the owner's `tasks/` records in solo-fork);
-   add a line to `WORK.md` Active.
-   Read the related `areas/` note first.
+6. **New work:** read the related `areas/` note. In team-forge-pr, ask the external
+   Project Manager for the issue brief. In solo-fork, follow the owner's `tasks/` record.
 7. **Fix stale status** you found, then save as below. Tell the owner what changed.
 
 ## Saving knowledge changes
