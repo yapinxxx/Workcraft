@@ -91,5 +91,5 @@ flowchart LR
 
 ## Skills per role
 
-`~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>` (mapping in
+`"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> <role>` (mapping in
 `role-skills.conf`, next to this file).

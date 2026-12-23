@@ -105,7 +105,7 @@ says which worktree to open and gives `git diff origin/{{MAIN_BRANCH}}..HEAD`.
 ## Skills per role
 
 Each worktree links only its role's skills, so a session loads what that job needs:
-`~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>`
+`"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> <role>`
 (mapping in `role-skills.conf`, copied next to this file). Links are ignored by name in the
 repo's `info/exclude`, so they never reach the product repo.
 

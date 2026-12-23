@@ -10,6 +10,10 @@ for p in $(grep -rhoE '\{\{[A-Z_]+\}\}' core workflows --exclude=new-project.sh 
 done
 eq "every placeholder is in Vars" "" "$Unknown"
 
+# Rendered files must point at this checkout, wherever it was cloned.
+eq "no template assumes a clone path" "" \
+    "$(grep -rlF 'github-project/workcraft' core workflows --exclude=README.md)"
+
 # Every placeholder is documented in core/README.md.
 Undoc=""
 for p in $Vars; do grep -q "{{$p}}\|\`$p\`" core/README.md || Undoc+="$p "; done

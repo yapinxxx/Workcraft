@@ -42,8 +42,8 @@ Run from `{{MAIN_CHECKOUT}}/` (the `{{SLUG}}-worktree` skill has the full steps)
 - New issue: `git worktree add ../{{PROJECT}}-<issue> -b {{BRANCH_PREFIX}}<issue> {{MAIN_BRANCH}}`
 - Review: `git worktree add --detach ../{{PROJECT}}-Review-<topic> <head-sha>`
 - Test: `git -C ../{{PROJECT}}-Test checkout --detach <sha>`
-- Role skills: `~/github-project/workcraft/core/scripts/role-skills.sh <worktree> <role>`
-- Personal config: `~/github-project/workcraft/core/scripts/link-config.sh {{OVERLAY}}/config <worktree>`
+- Role skills: `"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> <role>`
+- Personal config: `"{{WORKCRAFT}}/core/scripts/link-config.sh" "{{OVERLAY}}/config" <worktree>`
 
 ## Knowledge
 

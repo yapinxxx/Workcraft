@@ -50,6 +50,8 @@ project, never a name.
   Mandarin → Taigi word list.
 - **en-US original for translations.** The profile requires an en-US original beside every
   zh-TW or fs-TW file, written first as the source for the translation.
+- **Script paths follow the checkout.** Rendered roles, README and worktree skills name the real
+  Workcraft folder instead of `~/github-project/workcraft`.
 
 ## v0.1.0 — 2026-12-03
 

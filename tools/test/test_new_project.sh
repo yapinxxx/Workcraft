@@ -21,6 +21,7 @@ for wf in team-forge-pr solo-fork; do
         "$(sed -n '/^## Shared actions/,$p' "$Ws/AGENTS.md")" \
         "$(sed -n '/^## Shared actions/,$p' "$Ws/CLAUDE.md")"
     check "$wf: Claude adapter" grep -q '.claude/skills' "$Ws/CLAUDE.md"
+    check "$wf: role script path is this checkout" grep -qF "$Repo/core/scripts/role-skills.sh" "$Ws/ROLES.md"
     check "$wf: Codex adapter" grep -q '.agents/skills' "$Ws/AGENTS.md"
     if [ "$wf" = team-forge-pr ]; then
         for client in CLAUDE AGENTS; do
