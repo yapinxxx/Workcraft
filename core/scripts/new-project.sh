@@ -2,7 +2,7 @@
 # Start a project from workcraft: an overlay repo for the workspace files, linked into the
 # workspace, and a knowledge repo with the project's skills.
 #
-# Usage: new-project.sh <project.env> [--dry-run]
+# Usage: new-project.sh <project.env> [--dry-run|--check-paths]
 #
 # Reads the values from <project.env> (see projects/example/project.env), takes the templates of
 # workflows/$WORKFLOW plus core/, fills every {{PLACEHOLDER}}, and writes:
@@ -19,10 +19,14 @@ Root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 Core="$Root/core"
 
 if [ $# -lt 1 ]; then
-    echo "Usage: $0 <project.env> [--dry-run]" >&2
+    echo "Usage: $0 <project.env> [--dry-run|--check-paths]" >&2
     exit 1
 fi
 Env="$1"; Dry="${2:-}"
+if [ "$#" -gt 2 ] || [[ -n "$Dry" && "$Dry" != --dry-run && "$Dry" != --check-paths ]]; then
+    echo "Expected --dry-run or --check-paths" >&2
+    exit 1
+fi
 # shellcheck disable=SC1090
 set -a; source "$Env"; set +a
 TODAY="$(date +%F)"
@@ -41,6 +45,12 @@ Vars=(PROJECT SLUG WORKFLOW WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANC
 for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
+
+python3 -I "$Core/scripts/check-skill-paths.py" "$Dry"
+if [ "$Dry" = --check-paths ]; then
+    echo "Generated skill path check passed."
+    exit 0
+fi
 
 if [ "$WORKFLOW" = team-forge-pr ]; then
     MANAGER_HOME="$(python3 -I "$Core/scripts/placement.py" --manager-home)"

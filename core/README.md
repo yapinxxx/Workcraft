@@ -46,3 +46,13 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 - In team-forge-pr, the Manager uses one external document folder per project.
 - An item key `<Issue>-<Topic>` (e.g. `42-Nightly-Report`) ties together the vault folder,
   worktrees and branches of one piece of work, so closing it is a search.
+
+## Before resuming a copied project
+
+Run `bash core/scripts/new-project.sh /path/to/project.env --check-paths` with
+the destination settings. This read-only check compares path occurrences in
+generated skill manifests with the current templates. A custom template edit
+can also change the expected count. Review the named fields and preserve local
+changes. Update the affected references and rerun. Normal bootstrap stops before
+writing when existing skills need review. This check cannot validate arbitrary
+custom paths or prove that a running client follows its instructions.
