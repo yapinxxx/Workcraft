@@ -13,12 +13,15 @@
 
 ## Proposal
 
-**Each project has one Manager home outside the project repository.** Choose a
+**Each team project has one Manager home outside its code workspace.** Choose a
 [notes vault](notes-vault-workflow.md) or a separate document folder that the owner
 can open with their preferred reading and review tools. Workcraft uses the vault in
 this design. Keep the report independent of code checkouts, branches and Leeway so
 the owner controls where it lives, who can read it and how it is organized.
 
+This boundary belongs to the team workflow. A Vault Manager works inside the
+vault project. Selecting a different home preserves the Manager's planning,
+context and critical review skills. A new location never grants code access.
 The workspace root can point to the Coordinator.
 The developer, reviewer, fixer, tester and PR preparer use task worktrees. The
 Coordinator uses the shared Outbox worktree. [Leeway](leeway.md) can supply tools,

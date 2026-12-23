@@ -63,6 +63,14 @@ a nested folder, start from the role's home and name the issue in the brief.
 
 ### Setup in the vault
 
+The Vault Manager works inside this repo. A Project Manager for another product
+can use a nested folder in the same vault. Each has a different scope. Start both
+clients at each home and verify that a project issue selects the Project Manager
+without replacing the Vault Manager's intake rules.
+
+The role setup in #7 covers Manager placement and client links. The full vault
+workflow below, including its own lifecycle skills, still needs a pilot.
+
 - Keep the Manager entry point and its issue notes in the vault. The workspace and
   [Leeway](leeway.md) may supply shortcuts. Removing either shortcut must leave the
   same Manager accessible. Only the Coordinator writes the Outbox. The Project Manager

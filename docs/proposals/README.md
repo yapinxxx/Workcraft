@@ -14,12 +14,33 @@ and migration belong in follow-up changes.
 
 ## One place to review progress
 
-Choose one Manager home per project, outside the project repository. A vault lets
+For a team project, choose one Manager home outside the code workspace. A vault lets
 the owner review reports alongside planning notes. A standalone document folder
 works when the owner uses another document tool. The owner can read the latest
 summary without opening a worktree. Both setups read the Coordinator’s Outbox.
 The example below uses the vault. In a standalone setup the owner goes directly
 to the Project Manager.
+
+## Decide where each role works
+
+A role defines responsibilities and skills. A workflow supplies defaults. The project
+chooses the home for each role. The client adapter translates the same assignment
+into local instructions and skill links. Changing clients never changes authority.
+
+| Workflow | Manager | Other roles |
+| --- | --- | --- |
+| Team | The owner selects an external folder at setup. A project folder inside a vault is one option. | Use the assigned worktrees for now. Explicit role homes take precedence. |
+| Notes vault | The vault itself is the project. Its Manager starts at the repository root or an assigned folder within it. | Keep project handoffs distinct from vault-wide intake. |
+| Solo fork | The owner coordinates directly. | Keep the selected worktrees and upstream safeguards. |
+
+For example, a vault can host its own Manager at the root and a keyboard
+project's Manager under Projects. Those are different responsibilities for
+different projects. Neither requires a second copy of a report.
+
+Keep the placement decision in private project settings and confirmed intent in
+Project Knowledge. Resolve device paths through Dotfiles if needed. Leeway can
+rebuild shortcuts. Removing it must leave the role, its home and its evidence intact.
+See [client adapters](agent-adapters.md) for the setup and review checks.
 
 ## Follow one request
 
@@ -56,7 +77,7 @@ Leeway can be rebuilt independently of this handoff.
 Use these checks when bringing in an older branch. A clean Git merge alone cannot
 show whether the instructions still describe the intended workflow.
 
-- Start a new issue. Confirm there is just one Manager home outside the project repo.
+- Start a new issue. Confirm the selected Manager home matches the workflow and is unique.
 - Follow one revision from the code roles to the Coordinator’s Outbox. Verify that
   the Manager can read the report and that only the Coordinator updates the Outbox.
 - Recover a decision from Project Knowledge. Keep the current issue status with the Manager.
