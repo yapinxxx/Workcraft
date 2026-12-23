@@ -1,6 +1,8 @@
 """Resolve a project role before writing client-specific entries or links."""
 
+import hashlib
 import os
+import tempfile
 from pathlib import Path
 import re
 import subprocess
@@ -41,6 +43,35 @@ def manager_home(workflow):
     return home
 
 
+def manager_record(workflow):
+    """Share a local last-known home across clients, without recording paths in Git."""
+    root = ENV["VAULT" if workflow == "notes-vault" else "WORKSPACE"]
+    identity = f"{workflow}:{Path(root).resolve()}:{ENV['SLUG']}"
+    key = hashlib.sha256(identity.encode()).hexdigest()
+    return Path.home() / ".local/state/workcraft/managers" / key
+
+
+def check_manager_move(workflow, home):
+    record = manager_record(workflow)
+    if record.exists():
+        prior = record.read_text()
+        if prior != str(home) and ENV.get("WORKCRAFT_CONFIRM_MANAGER_FROM") != prior:
+            sys.exit(f"Manager previously activated at {prior}\n"
+                     f"Requested home: {home}\n"
+                     "Confirm the intended home with the owner. To change it, rerun once "
+                     "with WORKCRAFT_CONFIRM_MANAGER_FROM set to the previous path.")
+    return record
+
+
+def remember_manager(record, home):
+    if record.exists() and record.read_text() == str(home):
+        return
+    record.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", dir=record.parent, delete=False) as f:
+        f.write(str(home))
+    os.replace(f.name, record)
+
+
 def rows(path):
     for line in path.read_text().splitlines():
         if line.strip() and not line.lstrip().startswith("#"):
@@ -64,6 +95,7 @@ def configure(role, client, fallback):
         sys.exit("Only Manager placement is available for notes-vault.")
     if role == "manager":
         home = manager_home(workflow)
+        record = check_manager_move(workflow, home)
     else:
         key = role.upper().replace("-", "_") + "_HOME"
         home = absolute(ENV.get(key) or fallback, key)
@@ -115,14 +147,14 @@ def configure(role, client, fallback):
     for skill in skills:
         if not (home / folder / "skills" / skill).samefile(source / "skills" / skill):
             sys.exit(f"Existing local skill conflicts with {skill}. Review it before starting.")
-    print(f"{client}: start {role} in {home}")
-    if role != "manager":
+    if role == "manager":
+        if create_entry:
+            with path.open("x") as stream:
+                stream.write(text)
+        remember_manager(record, home)
+    else:
         print(f"Read the workflow entry in {ENV['WORKSPACE']}/{entry} and local instructions.")
-        return
-
-    if create_entry:
-        with path.open("x") as stream:
-            stream.write(text)
+    print(f"{client}: start {role} in {home}")
 
 
 def manager_entry(workflow, client, folder, skills):
