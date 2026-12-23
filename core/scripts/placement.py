@@ -97,6 +97,9 @@ def configure(role, client, fallback):
         knowledge = absolute(ENV["KNOWLEDGE"], "KNOWLEDGE")
         if not (knowledge / "skills").is_dir():
             sys.exit("Missing project knowledge skills.")
+        resume = knowledge / "skills" / f"{ENV['SLUG']}-knowledge-resume" / "SKILL.md"
+        if not resume.is_file():
+            sys.exit(f"Missing required project resume skill: {resume}")
         args.append(str(knowledge))
 
     create_entry = False

@@ -64,3 +64,8 @@ Activation checks the source of each required role and project skill. A conflict
 folder, a broken link or two different sources for one name stops setup. Review
 the reported paths, preserve local edits and resolve the conflict before retrying.
 A successful link check verifies files on disk. Test discovery in the client separately.
+
+When `KNOWLEDGE` is set, role activation requires the project's
+`skills/<slug>-knowledge-resume/SKILL.md`. Restore a missing manifest at the
+reported path and retry. Optional project skills can be omitted. A vault with
+no configured Knowledge repo can still start independently.
