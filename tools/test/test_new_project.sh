@@ -2,6 +2,12 @@
 . "$(dirname "$0")/lib.sh"
 NP="$Repo/core/scripts/new-project.sh"
 
+role_command() {
+    local actual
+    actual="$(awk -F '`' '/^`.*<worktree> <role>`/ { print $2 }' "$1")"
+    [ "$actual" = "\"$Repo/core/scripts/role-skills.sh\" <worktree> <role>" ]
+}
+
 for wf in team-forge-pr solo-fork; do
     rm -rf "$HOME/src"
     Env="$(example_env "$wf")"
@@ -21,6 +27,31 @@ for wf in team-forge-pr solo-fork; do
         "$(sed -n '/^## Shared actions/,$p' "$Ws/AGENTS.md")" \
         "$(sed -n '/^## Shared actions/,$p' "$Ws/CLAUDE.md")"
     check "$wf: Claude adapter" grep -q '.claude/skills' "$Ws/CLAUDE.md"
+    for f in README.md ROLES.md "$Repo/core/agreement/AGREEMENT.md" "$Repo/profile/PROFILE.md"; do
+        check "$wf: Claude imports ${f##*/}" grep -qE "^- .*: @$f\$" "$Ws/CLAUDE.md"
+    done
+    eq "$wf: every import resolves" "4" "$(sed -n 's/^- .*: @//p' "$Ws/CLAUDE.md" |
+        (cd "$Ov" && while read -r f; do [ ! -f "$f" ] || echo "$f"; done) | wc -l)"
+    check_not "$wf: Codex entry has no import syntax" grep -qE '(^|[[:space:]])@[~/A-Z]' "$Ws/AGENTS.md"
+    check "$wf: role script path is this checkout" role_command "$Ws/ROLES.md"
+    for wrong in "$Repo/core/scripts/role-skills.sh/old" /old/role-skills.sh; do
+        sed "s|$Repo/core/scripts/role-skills.sh|$wrong|" "$Ws/ROLES.md" > "$HOME/broken"
+        echo "Note: $Repo/core/scripts/role-skills.sh" >> "$HOME/broken"
+        check_not "$wf: wrong command rejected" role_command "$HOME/broken"
+    done
+    if [ "$wf" = team-forge-pr ]; then
+        skill="$Kn/skills/acme-worktree/SKILL.md"
+        echo "Owner note" >> "$skill"
+        cp "$skill" "$HOME/wanted"
+        sed -i 's|".*/core/scripts/link-config.sh"|~/github-project/workcraft/core/scripts/link-config.sh|' "$skill"
+        cp "$skill" "$HOME/old"
+        check_not "legacy command needs review" bash "$NP" "$Env" --dry-run
+        check_not "legacy bootstrap stopped" bash "$NP" "$Env"
+        check "old skill unchanged" cmp "$skill" "$HOME/old"
+        sed -i "s|~/github-project/workcraft/core/scripts/link-config.sh|\"$Repo/core/scripts/link-config.sh\"|" "$skill"
+        check "manual repair preserves edits" cmp "$skill" "$HOME/wanted"
+        check "team dry run after repair" bash "$NP" "$Env" --dry-run
+    fi
     check "$wf: Codex adapter" grep -q '.agents/skills' "$Ws/AGENTS.md"
     if [ "$wf" = team-forge-pr ]; then
         for client in CLAUDE AGENTS; do

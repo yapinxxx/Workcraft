@@ -79,7 +79,7 @@ Deny-list 一逝一个 regex：頭家、產品、主機佮同事的名。伊囥�
    core/scripts/new-project.sh <path>/project.env
    ```
    伊會寫 overlay 佮 knowledge repo，共 overlay 的檔案連入去 workspace，已經有的檔案永遠袂蓋掉（伊會講 `exists`，囥咧無動）。
-4. **做伊印出來的手動步驟：** 共程式 clone 入去 workspace、連專案的 skill、起頭一个 vault 資料夾、共個人的設定（`.envrc`、`.vscode`）囥入去 `overlay/config/`。
+4. **做伊印出來的手動步驟：** 共程式 clone 入去 workspace、連專案的 skill、起頭一个 vault 資料夾、共個人的設定（`.envrc`、`.vscode`）囥入去 `overlay/config/`。佇 workspace 開一擺 Claude Code，允准外口的檔案；猶未允准進前，共用的規則袂載入。
 5. **Review 了 commit** overlay 佮 knowledge repo：`docs: start from workcraft <version>`。
 
 產品的 repo 永遠袂去動著。伊的 git 歷史袂有個人的檔案。

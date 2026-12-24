@@ -33,7 +33,7 @@ git -C {{MAIN_CHECKOUT}} worktree list --porcelain | awk '/^worktree/{print $2}'
    Test: `git -C {{MAIN_CHECKOUT}} worktree add ../{{PROJECT}}-Test/<Issue>-<Topic> -b <branch> origin/{{MAIN_BRANCH}}`
    Existing branch: drop `-b`, pass the branch name.
 3. Rename the admin dir to the folder path with `/` → `-` (below).
-4. Personal config, if the project has some: `~/github-project/workcraft/core/scripts/link-config.sh <config-dir> <worktree>`.
+4. Personal config, if the project has some: `"{{WORKCRAFT}}/core/scripts/link-config.sh" <config-dir> <worktree>`.
 5. For Claude Code role skills, run `"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> <role>`.
    For Codex, append `codex "{{KNOWLEDGE}}"` to link the role and project skills.
 

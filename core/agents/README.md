@@ -6,13 +6,19 @@ in [ACTIONS.md](ACTIONS.md). A client adapter describes how to follow that contr
 
 To add a client, register its short name, entry filename and local directory in
 `clients.conf`. Add a matching Markdown file with skill invocation, a discovery
-fallback and the independent review procedure. Keep permissions in the shared
+fallback and the independent review procedure. If the client can import files, also add
+`<client>.imports.md` so the workspace entry loads the agreement, profile, README and roles
+by itself. Keep permissions in the shared
 contract. Client-specific syntax cannot grant permission to act.
 
 Run `bash tools/test/run.sh test_lint test_new_project test_role_skills`.
 Compare generated entries and test a fresh client session separately before
 claiming support. Existing workspace entries are preserved. Generate into a
 temporary workspace to review an upgrade and carry local edits forward.
+
+Claude Code asks once per project, in an interactive session, to approve files outside the
+workspace. Approve it, or the linked entry and the shared rules stay unloaded. Keep Workcraft
+in a path without spaces, because an import path ends at a space.
 
 ## Choose a home before linking a role
 

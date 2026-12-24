@@ -67,7 +67,7 @@ only through folder layout and symlinks.
 
 ```
 ~/github-project/workcraft/          ← mine, public-safe: the methodology
-            ▲ imported (@~/... in CLAUDE.md), never copied
+            ▲ imported (@... in CLAUDE.md), never copied
             │
 <Project>-Overlay/  (private git)    ← mine: this project's workflow files
    README.md ROLES.md CLAUDE.md WORKFLOW-NOTES.md project.env .workcraft
@@ -112,8 +112,9 @@ project.env          one project's values            ─┘   + copied, filled-i
 ```
 
 - **Imported, not copied:** `core/agreement/AGREEMENT.md` and `profile/PROFILE.md`. The
-  workspace `CLAUDE.md` loads them with `@~/github-project/workcraft/...`, so a rule changed
-  once reaches every project at the next session.
+  workspace `CLAUDE.md` loads them with `@<this checkout>/...`, so a rule changed once reaches
+  every project at the next session. Codex has no import syntax: `AGENTS.md` tells it to read
+  the same files first.
 - **Copied and filled in:** roles, workspace docs, the knowledge repo skeleton and its skills.
   These belong to the project afterwards and may grow project-specific sections. When core
   improves, compare with `diff` and port by hand.
