@@ -167,3 +167,36 @@ environment for both commands, or configure `workcraft.denyFile` in the Workcraf
 checkout. The environment wins. The fallback is `~/.config/workcraft/deny-words`.
 Relative paths resolve from the Workcraft root. Keep the list outside the repository.
 After changing paths, reconcile any identifiers left in the previous private list.
+
+## Local review shortcuts
+
+Run these from the repository root. Both commands use only Python 3 and local Git.
+They make no network or model requests.
+
+```bash
+python3 tools/review.py branches origin/main branch-a branch-b
+python3 tools/review.py log /path/to/one-run.log
+```
+
+Replace the examples with local refs and a saved log. Each branch is compared
+with its merge base against the supplied base. Uncommitted edits are excluded.
+Renames count as deletion and addition. The first ten shared paths identify
+where to read the diff. Shared paths alone cannot establish a conflict.
+Check the printed base and tip IDs before reusing evidence.
+
+To see just the summary while retaining all diagnostics locally, run in Bash:
+
+```bash
+set -o pipefail
+log=$(mktemp) || exit 1
+printf 'Private test log: %s\n' "$log"
+bash tools/test/run.sh 2>&1 | tee "$log" | python3 tools/review.py log
+```
+
+Use a fresh log per run. The helper expects the standard runner format with
+one header per distinct suite and a final total. Exit 0 means reported success,
+1 names failed suites and 2 means the input or comparison could not be verified.
+Keep pipefail enabled so an unsuccessful runner also fails the pipeline.
+For failures, inspect the named suite in the private log locally. Logs may
+contain sensitive paths. Remove them after review. A saved summary describes
+only that run and cannot certify a newer revision.
