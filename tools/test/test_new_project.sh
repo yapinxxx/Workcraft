@@ -51,6 +51,20 @@ for wf in team-forge-pr solo-fork; do
         sed -i "s|~/github-project/workcraft/core/scripts/link-config.sh|\"$Repo/core/scripts/link-config.sh\"|" "$skill"
         check "manual repair preserves edits" cmp "$skill" "$HOME/wanted"
         check "team dry run after repair" bash "$NP" "$Env" --dry-run
+        for fence in '```' '~~~'; do
+            {
+                echo "${fence}text"
+                grep '^4[.] Personal config,' "$HOME/old"
+                echo "$fence"
+            } >> "$skill"
+        done
+        cp "$skill" "$HOME/examples"
+        check "fenced commands allow preview" bash "$NP" "$Env" --dry-run
+        check "fenced commands allow setup" bash "$NP" "$Env"
+        check "examples unchanged" cmp "$skill" "$HOME/examples"
+        grep '^4[.] Personal config,' "$HOME/old" >> "$skill"
+        check_not "active command after fences still blocked" bash "$NP" "$Env" --dry-run
+        cp "$HOME/wanted" "$skill"
     fi
     check "$wf: Codex adapter" grep -q '.agents/skills' "$Ws/AGENTS.md"
     if [ "$wf" = team-forge-pr ]; then

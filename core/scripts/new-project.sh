@@ -45,11 +45,26 @@ Vars=(PROJECT SLUG WORKFLOW WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANC
 for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
-# Earlier team skills used an unquoted, checkout-specific link-config command.
-# Offer a targeted repair without rewriting project-owned skills.
+# Match the old team command only outside Markdown examples.
+has_legacy_command() {
+    awk '
+        {
+            sub(/^[[:space:]]+/, "")
+            if (match($0, /^````*|^~~~~*/)) {
+                mark = substr($0, 1, RLENGTH)
+                if (!fence) fence = mark
+                else if (index(mark, fence) == 1 && substr($0, RLENGTH + 1) ~ /^[[:space:]]*$/) fence = ""
+                next
+            }
+        }
+        !fence && /^4[.] Personal config,.*`~\/.+\/core\/scripts\/link-config[.]sh / { found = 1 }
+        END { exit !found }
+    ' "$1"
+}
+
 if [ "$WORKFLOW" = team-forge-pr ]; then
     Skill="$KNOWLEDGE/skills/$SLUG-worktree/SKILL.md"
-    if [ -f "$Skill" ] && grep -Eq '^4[.] Personal config,.*`~/.+/core/scripts/link-config[.]sh ' "$Skill"; then
+    if [ -f "$Skill" ] && has_legacy_command "$Skill"; then
         echo "Review $Skill before setup. Keep local edits." >&2
         printf 'Replace only the old link-config.sh executable with "%s/core/scripts/link-config.sh" and retry.\n' "$Root" >&2
         exit 1
