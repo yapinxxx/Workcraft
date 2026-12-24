@@ -55,7 +55,11 @@ for folder in (root / "core/skills", workflow / "skills"):
     for template in sorted(folder.glob("*/SKILL.md")):
         dest = knowledge / "skills" / f"{slug}-{template.parent.name}" / "SKILL.md"
         if not dest.is_file():
-            if sys.argv[1] == "--check-paths":
+            # Bootstrap creates missing files, but never replaces a symlink.
+            if dest.is_symlink():
+                print(f"Repair generated skill link before setup: {dest}", file=sys.stderr)
+                issues += 1
+            elif sys.argv[1] == "--check-paths":
                 print(f"Missing generated skill: {dest}", file=sys.stderr)
                 issues += 1
             continue

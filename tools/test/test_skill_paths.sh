@@ -23,6 +23,17 @@ for workflow in team-forge-pr solo-fork; do
     check "$workflow paths corrected" env HOME="$B" bash "$Setup" "$Env" --check-paths
     skill="$B/src/Acme-Knowledge/skills/acme-worktree/SKILL.md"
     workspace="$B/src/Acme-Project"
+    mv "$skill" "$HOME/saved"
+    ln -s "$HOME/missing" "$skill"
+    check_not "$workflow dangling link blocks check" env HOME="$B" bash "$Setup" "$Env" --check-paths
+    check_not "$workflow dangling link blocks preview" env HOME="$B" bash "$Setup" "$Env" --dry-run
+    check_not "$workflow dangling link blocks setup" env HOME="$B" bash "$Setup" "$Env"
+    check_not "$workflow no overlay on link failure" test -e "$B/src/Acme-Overlay"
+    eq "$workflow keeps link" "$HOME/missing" "$(readlink "$skill")"
+    mv "$HOME/saved" "$HOME/missing"
+    check "$workflow repaired link passes" env HOME="$B" bash "$Setup" "$Env" --check-paths
+    mv "$skill" "$HOME/$workflow-link"
+    mv "$HOME/missing" "$skill"
     echo "Owner note: \`$workspace\`" >> "$skill"
     check "$workflow valid note" env HOME="$B" bash "$Setup" "$Env" --check-paths
     echo '
