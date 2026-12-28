@@ -23,7 +23,7 @@ flowchart LR
     end
     subgraph P["one project"]
         env["project.env<br/>(private)"]
-        ov["overlay repo (private)<br/>ROLES · CLAUDE · WORKFLOW-NOTES"]
+        ov["Leeway repo (private)<br/>ROLES · CLAUDE · WORKFLOW-NOTES"]
         kn["knowledge repo<br/>WORK.md · areas · decisions · skills"]
         ws["workspace folder<br/>symlinks + code checkouts"]
         prod["product repo<br/>(never touched)"]
@@ -51,7 +51,7 @@ Just the picture, with icons and notes: [architecture.svg](architecture.svg).
 | **Workflow** | A way of running one kind of project: `team-forge-pr` (team repo, reviewed PRs) or `solo-fork` (one person on a fork) |
 | **Template** | A file with `{{PLACEHOLDERS}}`, copied into a project and filled in once |
 | **Imported** | A file the project reads from workcraft every time (the agreement, the profile), never copied |
-| **Overlay** | The project's private git repo for its workflow files, symlinked into the workspace |
+| **Leeway** | The project's private git repo for its workflow files, symlinked into the workspace |
 | **Knowledge repo** | The project's notes: work index, area notes, decisions, and its skills |
 | **Finding** | Something the workflow got wrong or lacked, tagged `[general]` or `[custom]` |
 
@@ -93,13 +93,13 @@ Personal skills (optional, once per machine): `ln -s ~/github-project/workcraft/
    core/scripts/new-project.sh <path>/project.env --dry-run
    core/scripts/new-project.sh <path>/project.env
    ```
-   It writes the overlay and the knowledge repo, links the overlay files into the workspace,
+   It writes Leeway and the knowledge repo, links Leeway files into the workspace,
    and never overwrites a file that exists (it says `exists` and leaves it).
 4. **Do the printed manual steps:** clone the code into the workspace, link the project
    skills, create the first vault folder, put personal config (`.envrc`, `.vscode`) into
-   `overlay/config/`. Open Claude Code once in the workspace and approve the external files;
+   `Leeway/config/`. Open Claude Code once in the workspace and approve the external files;
    until then the shared rules are not loaded.
-5. **Review and commit** the overlay and the knowledge repo: `docs: start from workcraft <version>`.
+5. **Review and commit** Leeway and the knowledge repo: `docs: start from workcraft <version>`.
 
 The product repo is never touched. Its git history stays clean of personal files.
 
@@ -143,14 +143,14 @@ imported by the workspace `CLAUDE.md`, so a change here reaches every project at
 
 ## 5. The improve loop
 
-1. **Note:** each finding is one line in the overlay's `WORKFLOW-NOTES.md`, tagged
+1. **Note:** each finding is one line in Leeway's `WORKFLOW-NOTES.md`, tagged
    `[general]` (would recur in similar projects) or `[custom]` (this project only), status `open`.
 2. **Custom:** the agent proposes the edit to the project's own copy; you approve; status `applied`.
 3. **General (weekly or at the end):** the agent rewrites it without project names, keeps the
    reason, says which workcraft file it belongs in, and a reviewer with no project context
    checks it (the crossing check); status `proposed`. You pick yes / change / drop.
 4. **Cooling-off:** a yes sets `approved`; the rule waits at least 7 days in the private
-   overlay, then gets a second crossing check and a second read from you.
+   Leeway, then gets a second crossing check and a second read from you.
 5. **Into workcraft:** rules that still pass are edited here, noted under *Unreleased* in
    `CHANGELOG.md`, leak-checked, reviewed and committed; status `harvested`.
 6. **Project end:** a retro in `retros/<YYYY-MM>-<kind-of-project>.md`, named by the kind of
@@ -160,10 +160,10 @@ imported by the workspace `CLAUDE.md`, so a change here reaches every project at
 
 - workcraft is tagged when a tested batch is finished or before a project adopts or updates
   ([`CHANGELOG.md`](../CHANGELOG.md)). Below 1.0 a breaking change bumps MINOR.
-- Each overlay records the version it started from in `.workcraft`.
+- Each Leeway repo records the version it started from in `.workcraft`.
 - **Updating** (no script yet, on purpose): read the CHANGELOG between the two versions, then
   `git diff <old>..<new> -- core workflows/<workflow>` and carry the changes you want into the
-  overlay and the knowledge repo's skills by hand. Imported files (agreement, profile) update
+  Leeway and the knowledge repo's skills by hand. Imported files (agreement, profile) update
   by themselves.
 
 ## 7. Tools
@@ -180,7 +180,7 @@ Details: [`tools/README.md`](../tools/README.md).
 ## 8. Common questions
 
 - **Can I edit a project's ROLES.md directly?** Yes, through the workspace link; it lands in the
-  overlay. If the change would help other projects too, note it as `[general]`.
+  Leeway. If the change would help other projects too, note it as `[general]`.
 - **A script says `exists`.** It never overwrites. Move or merge the file by hand, then rerun.
 - **The commit is blocked by the leak check.** Rewrite the line in general terms; do not weaken
   the deny-list.

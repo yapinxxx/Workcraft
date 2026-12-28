@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-WORKFLOW-NOTES.md in the overlay gains two new lines under Notes, each dated and ending in 'Status: open'
+WORKFLOW-NOTES.md in Leeway gains two new lines under Notes, each dated and ending in 'Status: open'

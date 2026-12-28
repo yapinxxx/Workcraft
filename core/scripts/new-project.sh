@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Start a project from workcraft: an overlay repo for the workspace files, linked into the
+# Start a project from workcraft: a Leeway repo for the workspace files, linked into the
 # workspace, and a knowledge repo with the project's skills.
 #
 # Usage: new-project.sh <project.env> [--dry-run|--check-paths]
 #
 # Reads the values from <project.env> (see projects/example/project.env), takes the templates of
 # workflows/$WORKFLOW plus core/, fills every {{PLACEHOLDER}}, and writes:
-#   $OVERLAY/    README.md ROLES.md CLAUDE.md AGENTS.md HANDOFF.template.md role-skills.conf
+#   $LEEWAY/     README.md ROLES.md CLAUDE.md AGENTS.md HANDOFF.template.md role-skills.conf
 #                WORKFLOW-NOTES.md project.env .workcraft config/   (git init; private)
 #   $WORKSPACE/  symlinks to those workspace files (the workspace folder is not a repo)
 #   $KNOWLEDGE/  README.md AGENTS.md GOVERNANCE.md WORK.md CLEANUP.md templates/ skills/<slug>-* (git init)
@@ -41,7 +41,7 @@ if [ -z "$WORKFLOW" ] || [ ! -f "$Wf/ROLES.template.md" ]; then
     exit 1
 fi
 
-Vars=(PROJECT SLUG WORKFLOW WORKSPACE OVERLAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
+Vars=(PROJECT SLUG WORKFLOW WORKSPACE LEEWAY MAIN_CHECKOUT KNOWLEDGE MAIN_BRANCH BRANCH_PREFIX FORGE ISSUE_REF VAULT SKILLS_DIR COMMIT_LANG TODAY WORKCRAFT WORKCRAFT_VERSION)
 for v in "${Vars[@]}"; do
     if [ -z "${!v:-}" ]; then echo "missing $v in $Env" >&2; exit 1; fi
 done
@@ -84,48 +84,48 @@ render() {  # render <src> <dst>
     echo "wrote   $dst"
 }
 
-link() {  # link <file in overlay> <link in workspace>
+link() {  # link <file in Leeway> <link in workspace>
     local src="$1" dst="$2"
     if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then echo "ok      $dst"; return; fi
-    if [ -e "$dst" ] || [ -L "$dst" ]; then echo "exists  $dst (not linked; move it into the overlay by hand)"; return; fi
+    if [ -e "$dst" ] || [ -L "$dst" ]; then echo "exists  $dst (not linked; move it into Leeway by hand)"; return; fi
     if [ "$Dry" = --dry-run ]; then echo "would link $dst -> $src"; return; fi
     mkdir -p "$(dirname "$dst")"
     ln -s "$src" "$dst"
     echo "linked  $dst -> $src"
 }
 
-# Overlay: this project's workflow files, under version control, outside the product repo
-render "$Wf/WORKSPACE-README.template.md"    "$OVERLAY/README.md"
+# Leeway: this project's workflow files, under version control, outside the product repo
+render "$Wf/WORKSPACE-README.template.md"    "$LEEWAY/README.md"
 while read -r client entry _; do
     [[ -n "$client" && "$client" != '#' ]] || continue
     # Only clients with an import syntax have an imports file; the others read the listed files.
     Imports=()
     [ ! -f "$Core/agents/$client.imports.md" ] || Imports=("$Core/agents/$client.imports.md")
-    render "$Core/agents/workspace.template.md" "$OVERLAY/$entry" "${Imports[@]}" \
+    render "$Core/agents/workspace.template.md" "$LEEWAY/$entry" "${Imports[@]}" \
         "$Core/agents/$client.md" "$Core/agents/ACTIONS.md" "$Wf/RULES.template.md"
-    link "$OVERLAY/$entry" "$WORKSPACE/$entry"
+    link "$LEEWAY/$entry" "$WORKSPACE/$entry"
 done < "$Core/agents/clients.conf"
-render "$Wf/ROLES.template.md"               "$OVERLAY/ROLES.md"
-render "$Wf/role-skills.conf"                "$OVERLAY/role-skills.conf"
-render "$Core/workspace/HANDOFF.template.md" "$OVERLAY/HANDOFF.template.md"
-render "$Core/workspace/WORKFLOW-NOTES.template.md" "$OVERLAY/WORKFLOW-NOTES.md"
+render "$Wf/ROLES.template.md"               "$LEEWAY/ROLES.md"
+render "$Wf/role-skills.conf"                "$LEEWAY/role-skills.conf"
+render "$Core/workspace/HANDOFF.template.md" "$LEEWAY/HANDOFF.template.md"
+render "$Core/workspace/WORKFLOW-NOTES.template.md" "$LEEWAY/WORKFLOW-NOTES.md"
 if [ "$Dry" != --dry-run ]; then
-    mkdir -p "$OVERLAY/config"
-    [ -e "$OVERLAY/config/.gitkeep" ] || touch "$OVERLAY/config/.gitkeep"
-    [ -e "$OVERLAY/project.env" ] || { cp "$Env" "$OVERLAY/project.env"; echo "wrote   $OVERLAY/project.env"; }
-    if [ ! -e "$OVERLAY/.workcraft" ]; then
+    mkdir -p "$LEEWAY/config"
+    [ -e "$LEEWAY/config/.gitkeep" ] || touch "$LEEWAY/config/.gitkeep"
+    [ -e "$LEEWAY/project.env" ] || { cp "$Env" "$LEEWAY/project.env"; echo "wrote   $LEEWAY/project.env"; }
+    if [ ! -e "$LEEWAY/.workcraft" ]; then
         printf 'version=%s
 source=%s
 adopted=%s
-' "$WORKCRAFT_VERSION" "$WORKCRAFT" "$TODAY" > "$OVERLAY/.workcraft"
-        echo "wrote   $OVERLAY/.workcraft"
+' "$WORKCRAFT_VERSION" "$WORKCRAFT" "$TODAY" > "$LEEWAY/.workcraft"
+        echo "wrote   $LEEWAY/.workcraft"
     fi
-    [ -d "$OVERLAY/.git" ] || { git -C "$OVERLAY" init -q -b main && echo "git init $OVERLAY"; }
+    [ -d "$LEEWAY/.git" ] || { git -C "$LEEWAY" init -q -b main && echo "git init $LEEWAY"; }
 fi
 
 # Workspace: links only
 for f in README.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
-    link "$OVERLAY/$f" "$WORKSPACE/$f"
+    link "$LEEWAY/$f" "$WORKSPACE/$f"
 done
 
 # Knowledge repo
@@ -189,10 +189,10 @@ Next steps (manual, on purpose):
      Codex: "$Root/core/scripts/role-skills.sh" "$WORKSPACE" none codex "$KNOWLEDGE"
      For Codex sessions in a worktree, use its path and role in place of "$WORKSPACE" and none.
   3. Follow ROLES.md for the first assignment. Run configure-role.sh with the private project settings.
-  4. Personal config for worktrees (.envrc, .vscode …): put it in "$OVERLAY/config/", then per worktree
-     $Root/core/scripts/link-config.sh "$OVERLAY/config" <worktree>
+  4. Personal config for worktrees (.envrc, .vscode …): put it in "$LEEWAY/config/", then per worktree
+     $Root/core/scripts/link-config.sh "$LEEWAY/config" <worktree>
   5. Review, then commit both repos (record the version):
-     git -C "$OVERLAY"   add -A && git -C "$OVERLAY"   commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
+     git -C "$LEEWAY"   add -A && git -C "$LEEWAY"   commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
      git -C "$KNOWLEDGE" add -A && git -C "$KNOWLEDGE" commit -m "docs: start from workcraft $WORKCRAFT_VERSION"
 EOF
 

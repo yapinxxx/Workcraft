@@ -50,9 +50,9 @@ check "vault role knows intake" grep -q 'intake' "$HOME/Notes/AGENTS.md"
 check_not "vault Manager stays in project" env MANAGER_HOME="$HOME/elsewhere" "$Setup" "$HOME/vault.env" manager codex
 check "Coordinator placement" env COORDINATOR_HOME="$HOME/review" "$Setup" "$Env" coordinator claude
 check "Coordinator skill" test -f "$HOME/review/.claude/skills/context-engineering/SKILL.md"
-mv "$HOME/src/Acme-Overlay" "$HOME/disconnected"
+mv "$HOME/src/Acme-Leeway" "$HOME/disconnected"
 unlink "$Mgr/.agents/skills/context-engineering"
-check "regenerate Manager without overlay" "$Setup" "$Env" manager codex
+check "regenerate Manager without Leeway" "$Setup" "$Env" manager codex
 check "regenerated Manager link" test -f "$Mgr/.agents/skills/context-engineering/SKILL.md"
 check_not "missing skill source" env ROLE_SKILLS_SRC="$HOME/absent" "$Setup" "$Env" manager codex
 for client in codex claude; do

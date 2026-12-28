@@ -123,7 +123,7 @@ bash, git and python3; uses `shellcheck` when installed.
 | `test_link_config` | Linking, backup of a different copy, tracked files skipped, rerun |
 | `test_leak_check` | Blocks content, file names and identities on a made-up deny-list; no false positive on a longer word; missing or empty list fails closed; the allow-list frees only the exact phrase, in content, file names and `--all` |
 | `test_knowledge_check` | Finds stale, header-less, temporary, superseded and broken-link docs; lists forge references; skill links |
-| `test_eval_fixture` | The eval fixture builds, every case has its files, each scaffold rebuilds it, the seeder refuses a real overlay |
+| `test_eval_fixture` | The eval fixture builds, every case has its files, each scaffold rebuilds it, the seeder refuses a real Leeway |
 | `test_fs_tw_check` | Flags Mandarin words outside code; every shipped `*.fs-TW.md` is clean |
 | `test_lint` | Every `{{X}}` is filled by `new-project.sh` and documented; every workflow has its required files; skill front matter; scripts parse |
 
@@ -141,7 +141,7 @@ files the agent wrote (free) and `llm` criteria (judged by a small model).
   starts in.
 - `run.sh` builds it once to render the skills under test, then runs `claude plugin eval
   --scaffold` on each; every case's `scaffold.sh` rebuilds the fixture in its own empty
-  workspace. `seed-fixture.sh` refuses any overlay without the `.workcraft-fixture` marker.
+  workspace. `seed-fixture.sh` refuses any Leeway without the `.workcraft-fixture` marker.
 - Each run is a full agent session on your account plus a no-skill baseline arm. `run.sh`
   defaults to `--allow-tools Write Edit --runs 1 --max-cost-usd 5 --no-publish` per skill (without
   the Write/Edit grant the agent cannot save notes and every file check fails); without `--yes` it only prints

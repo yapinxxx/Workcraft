@@ -18,7 +18,7 @@ for workflow in team-forge-pr solo-fork; do
     eq "$workflow detects five stale skills" 5 "$(grep -c '^Review paths in ' "$HOME/log")"
     check_not "$workflow refuses stale rerun" env HOME="$B" bash "$Setup" "$Env"
     eq "$workflow local edit preserved" "$before" "$(cksum "$manifest")"
-    check_not "$workflow no setup writes" test -e "$B/src/Acme-Overlay"
+    check_not "$workflow no setup writes" test -e "$B/src/Acme-Leeway"
     sed -i "s|$A/|$B/|g" "$B"/src/Acme-Knowledge/skills/*/SKILL.md
     check "$workflow paths corrected" env HOME="$B" bash "$Setup" "$Env" --check-paths
     skill="$B/src/Acme-Knowledge/skills/acme-worktree/SKILL.md"

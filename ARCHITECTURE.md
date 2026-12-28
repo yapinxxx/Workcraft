@@ -69,12 +69,12 @@ only through folder layout and symlinks.
 ~/github-project/workcraft/          ← mine, public-safe: the methodology
             ▲ imported (@... in CLAUDE.md), never copied
             │
-<Project>-Overlay/  (private git)    ← mine: this project's workflow files
+<Project>-Leeway/   (private git)    ← mine: this project's workflow files
    README.md ROLES.md CLAUDE.md WORKFLOW-NOTES.md project.env .workcraft
    config/ (.envrc, .vscode …)
             │ symlinked into ▼
 <Project>-Project/                   ← workspace folder, NOT a repo
-   README.md → overlay   CLAUDE.md → overlay   ROLES.md → overlay
+   README.md → Leeway   CLAUDE.md → Leeway   ROLES.md → Leeway
    <Project>/            ← product repo (the project's git, untouched)
    <Project>-Dev/<Feature>/  …         worktrees; personal config symlinked + excluded
 <Project>-Knowledge/  (private git)  ← mine: decisions, areas, backlog, the project's skills
@@ -85,16 +85,16 @@ only through folder layout and symlinks.
   profile. The product repo needs no file.
 - **Skills:** project skills are linked from the knowledge repo into the agent's skill folder;
   role skills are linked into each worktree and ignored by name in `.git/info/exclude`.
-- **Personal config** lives in `<Overlay>/config/` and is linked into each worktree by
+- **Personal config** lives in `<Leeway>/config/` and is linked into each worktree by
   `link-config.sh`, which skips any file the product repo tracks.
-- **History:** the overlay and the knowledge repo keep it for my files; the product repo for the
+- **History:** Leeway and the knowledge repo keep it for my files; the product repo for the
   product. Nothing personal can reach a release.
 
 | The product repo is… | Workflow files go | Notes |
 |---|---|---|
-| Owned by a team or company | Overlay + knowledge repo only | Nothing in the product repo unless the team adopts it |
-| A fork of an open-source project | Overlay + knowledge repo only | Upstream never sees my workflow |
-| Fully mine | Either; agent files may live in the repo (`AGENTS.md`, `.claude/`) | Private parts still stay in overlay + knowledge |
+| Owned by a team or company | Leeway + knowledge repo only | Nothing in the product repo unless the team adopts it |
+| A fork of an open-source project | Leeway + knowledge repo only | Upstream never sees my workflow |
+| Fully mine | Either; agent files may live in the repo (`AGENTS.md`, `.claude/`) | Private parts still stay in Leeway + knowledge |
 
 - **The team already has `AGENTS.md` / `CLAUDE.md`:** theirs is the authority for code rules;
   the workspace `CLAUDE.md` adds the workflow on top. A conflict is a `[custom]` finding, and
@@ -107,7 +107,7 @@ only through folder layout and symlinks.
 ```
 core/                shared by every workflow        ─┐
 workflows/<name>/    one kind of project             ─┤
-profile/             personal: imported everywhere   ─┼─► project overlay: CLAUDE.md (imports)
+profile/             personal: imported everywhere   ─┼─► project Leeway: CLAUDE.md (imports)
 project.env          one project's values            ─┘   + copied, filled-in templates
 ```
 
@@ -142,7 +142,7 @@ usually not a name and no word list catches it:
 | Allow-list: only rules about how people and agents work may cross | Product behaviour, architecture, customers, security findings, numbers, plans | Rule ([crossing check](core/skills/workflow-feedback/references/crossing-check.md), part 1) |
 | Review by a reader with no project context, seeing only the proposed text | Anything that lets a stranger identify the employer or learn something confidential | Judgement (part 2) |
 | Owner approval of each rule, then owner review of the commit | What both of the above missed | Judgement |
-| Cooling-off: an approved rule waits at least 7 days in the private overlay, then a second crossing check and a second read | Details that felt normal right after the problem | Time + judgement |
+| Cooling-off: an approved rule waits at least 7 days in the private Leeway, then a second crossing check and a second read | Details that felt normal right after the problem | Time + judgement |
 | `tools/leak-check.sh` (pre-commit): private deny-list, extended with every project's identifiers by `new-project.sh`, plus built-in patterns (internal hosts, private IPs, e-mail addresses, home paths) | Names and identifiers | Automatic |
 | Pre-push hook: `leak-check.sh --history` over every commit, message and tag, and the owner's own record `git config workcraft.policy-checked <date>`; no remote until then, never the employer's servers | Anything committed by mistake reaching others | Automatic + physical limit |
 

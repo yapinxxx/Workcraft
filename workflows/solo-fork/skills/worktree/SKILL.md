@@ -31,7 +31,7 @@ git -C {{MAIN_CHECKOUT}} worktree list --porcelain | awk '/^worktree/{print $2}'
 
 1. Pick the base explicitly (the line the issue belongs to) and record its full SHA in the task.
 2. `git -C {{MAIN_CHECKOUT}} worktree add ../{{PROJECT}}-<issue> -b {{BRANCH_PREFIX}}<issue> <base>`
-3. For personal config, run `"{{WORKCRAFT}}/core/scripts/link-config.sh" "{{OVERLAY}}/config" <worktree>`.
+3. For personal config, run `"{{WORKCRAFT}}/core/scripts/link-config.sh" "{{LEEWAY}}/config" <worktree>`.
    For Claude Code role skills, run `"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> dev`.
    For Codex, append `codex "{{KNOWLEDGE}}"` to link the role and project skills.
 

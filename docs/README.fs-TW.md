@@ -30,7 +30,7 @@
 | **Core** | [`core/`](../core/README.md) | 逐个專案攏用會著 | 逐款 workflow 共用的 agreement、知識系統、改進流程佮腳本。無專案的名佮細節。 |
 | **Workflows** | [`workflows/`](../workflows/README.md) | 逐款對應一種專案 | 角色、workspace 文件佮 worktree skill。有 `team-forge-pr` 佮 `solo-fork`。 |
 | **Profile** | [`profile/`](../profile/PROFILE.md) | 我家己，逐个專案攏用 | 語言、commit 佮報告的偏好，閣有個人的 skill（`explain-fs-tw`）。 |
-| **Projects** | [`projects/`](../projects/README.md) | 各專案家己用 | 寫各專案無仝的值（`project.env`）佮另外的筆記。有私人資料的專案，共 overlay 囥佇家己的私人 repo。 |
+| **Projects** | [`projects/`](../projects/README.md) | 各專案家己用 | 寫各專案無仝的值（`project.env`）佮另外的筆記。有私人資料的專案，共 Leeway 囥佇家己的私人 repo。 |
 | **Tools** | [`tools/`](../tools/README.md) | 這个 repo 用 | Leak check（pre-commit）、腳本測試佮 skill eval。 |
 
 - 欲知影按怎設定佮使用，請看[使用指南（fs-TW）](GUIDE.fs-TW.md)抑是[使用指南（en-US）](GUIDE.md)。

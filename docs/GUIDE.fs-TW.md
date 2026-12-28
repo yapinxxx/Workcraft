@@ -19,7 +19,7 @@ flowchart LR
     end
     subgraph P["一个專案"]
         env["project.env<br/>（私人）"]
-        ov["overlay repo（私人）<br/>ROLES · CLAUDE · WORKFLOW-NOTES"]
+        ov["Leeway repo（私人）<br/>ROLES · CLAUDE · WORKFLOW-NOTES"]
         kn["knowledge repo<br/>WORK.md · areas · decisions · skills"]
         ws["workspace 資料夾<br/>symlink＋程式的 checkout"]
         prod["產品的 repo<br/>（永遠袂動著）"]
@@ -47,7 +47,7 @@ flowchart LR
 | **Workflow** | 經營一種專案的方式：`team-forge-pr`（團隊的 repo、有 review 的 PR）抑是 `solo-fork`（一个人佇 fork 頂懸做） |
 | **Template** | 有 `{{PLACEHOLDERS}}` 的檔案，抄入去專案、填一擺就好 |
 | **Imported** | 專案逐擺攏對 workcraft 讀的檔案（agreement、profile），永遠袂抄 |
-| **Overlay** | 專案私人的 git repo，囥伊的 workflow 檔案，用 symlink 連入去 workspace |
+| **Leeway** | 專案私人的 git repo，囥伊的 workflow 檔案，用 symlink 連入去 workspace |
 | **Knowledge repo** | 專案的筆記：工課目錄、area 筆記、決定，閣有伊的 skill |
 | **Finding** | Workflow 做毋著抑是欠缺的所在，標 `[general]` 抑是 `[custom]` |
 
@@ -78,9 +78,9 @@ Deny-list 一逝一个 regex：頭家、產品、主機佮同事的名。伊囥�
    core/scripts/new-project.sh <path>/project.env --dry-run
    core/scripts/new-project.sh <path>/project.env
    ```
-   伊會寫 overlay 佮 knowledge repo，共 overlay 的檔案連入去 workspace，已經有的檔案永遠袂蓋掉（伊會講 `exists`，囥咧無動）。
-4. **做伊印出來的手動步驟：** 共程式 clone 入去 workspace、連專案的 skill、起頭一个 vault 資料夾、共個人的設定（`.envrc`、`.vscode`）囥入去 `overlay/config/`。佇 workspace 開一擺 Claude Code，允准外口的檔案；猶未允准進前，共用的規則袂載入。
-5. **Review 了 commit** overlay 佮 knowledge repo：`docs: start from workcraft <version>`。
+   伊會寫 Leeway 佮 knowledge repo，共 Leeway 的檔案連入去 workspace，已經有的檔案永遠袂蓋掉（伊會講 `exists`，囥咧無動）。
+4. **做伊印出來的手動步驟：** 共程式 clone 入去 workspace、連專案的 skill、起頭一个 vault 資料夾、共個人的設定（`.envrc`、`.vscode`）囥入去 `Leeway/config/`。佇 workspace 開一擺 Claude Code，允准外口的檔案；猶未允准進前，共用的規則袂載入。
+5. **Review 了 commit** Leeway 佮 knowledge repo：`docs: start from workcraft <version>`。
 
 產品的 repo 永遠袂去動著。伊的 git 歷史袂有個人的檔案。
 
@@ -119,18 +119,18 @@ Agent 愛守的規則對 `core/agreement/AGREEMENT.md` 佮 `profile/PROFILE.md` 
 
 ## 5. 改進的循環
 
-1. **記：** 逐條 finding 是 overlay 的 `WORKFLOW-NOTES.md` 內底的一逝，標 `[general]`（仝款的專案會閣發生）抑是 `[custom]`（干焦這个專案），狀態 `open`。
+1. **記：** 逐條 finding 是 Leeway 的 `WORKFLOW-NOTES.md` 內底的一逝，標 `[general]`（仝款的專案會閣發生）抑是 `[custom]`（干焦這个專案），狀態 `open`。
 2. **Custom：** agent 提出欲按怎改專案家己的複本；你答應；狀態 `applied`。
 3. **General（逐禮拜抑是上尾）：** agent 共伊改寫，提掉專案的名，留原因，講伊應該囥佇 workcraft 的佗一个檔案，閣予一个毋知專案的審查者檢查（過關檢查）；狀態 `proposed`。你揀好／欲改／放棄。
-4. **冷靜期：** 你講好就變做 `approved`；規則佇私人的 overlay 等上無 7 工，才閣做第二擺過關檢查，你嘛閣讀一擺。
+4. **冷靜期：** 你講好就變做 `approved`；規則佇私人的 Leeway 等上無 7 工，才閣做第二擺過關檢查，你嘛閣讀一擺。
 5. **入去 workcraft：** 猶原有過的規則佇遮改，佇 `CHANGELOG.md` 的 *Unreleased* 記一逝，過 leak check、review 了 commit；狀態 `harvested`。
 6. **專案結束：** 佇 `retros/<YYYY-MM>-<kind-of-project>.md` 寫一篇 retro，用專案的種類號名，永遠袂用伊真正的名。
 
 ## 6. 版本佮更新專案
 
 - 一批改好閣測過，抑是有專案欲開始用抑是欲更新進前，workcraft 才 tag（[`CHANGELOG.md`](../CHANGELOG.md)）。1.0 以前，會害著舊用法的改變是升 MINOR。
-- 逐个 overlay 攏佇 `.workcraft` 記伊是對佗一个版本開始的。
-- **更新**（刁工猶無腳本）：讀兩个版本中間的 CHANGELOG，才 `git diff <old>..<new> -- core workflows/<workflow>`，共你欲愛的改變用手搬入去 overlay 佮 knowledge repo 的 skill。Import 的檔案（agreement、profile）會家己更新。
+- 逐个 Leeway 攏佇 `.workcraft` 記伊是對佗一个版本開始的。
+- **更新**（刁工猶無腳本）：讀兩个版本中間的 CHANGELOG，才 `git diff <old>..<new> -- core workflows/<workflow>`，共你欲愛的改變用手搬入去 Leeway 佮 knowledge repo 的 skill。Import 的檔案（agreement、profile）會家己更新。
 
 ## 7. 工具
 
@@ -145,7 +145,7 @@ Agent 愛守的規則對 `core/agreement/AGREEMENT.md` 佮 `profile/PROFILE.md` 
 
 ## 8. 定定問的問題
 
-- **我會當直接改專案的 ROLES.md 無？** 會，透過 workspace 的連結改；伊會落佇 overlay。若是這个改變對別的專案嘛有幫助，共伊記做 `[general]`。
+- **我會當直接改專案的 ROLES.md 無？** 會，透過 workspace 的連結改；伊會落佇 Leeway。若是這个改變對別的專案嘛有幫助，共伊記做 `[general]`。
 - **腳本講 `exists`。** 伊永遠袂蓋掉。用手共檔案徙走抑是合起來，才閣跑一擺。
 - **Commit 予 leak check 擋起來。** 共彼逝改寫做一般的講法；莫共 deny-list 放鬆。
 - **若是無一款 workflow 適合，欲用佗一款？** 對上倚的彼款開始；上尾，retro 會講伊是按怎無適合，新的 workflow 就會當對遐生出來。

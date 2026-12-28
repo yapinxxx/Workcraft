@@ -4,7 +4,7 @@ Every checkout of {{PROJECT}} on this machine, one folder per role. Roles and ho
 between them: [ROLES.md](ROLES.md). Agent rules live in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
 This folder is not a repo; nothing here is committed into the fork.
 `README.md`, `ROLES.md`, `AGENTS.md`, `CLAUDE.md`, `WORKFLOW-NOTES.md`, `HANDOFF.template.md` and
-`role-skills.conf` are symlinks into the private overlay repo `{{OVERLAY}}`: edit them here,
+`role-skills.conf` are symlinks into the private Leeway repo `{{LEEWAY}}`: edit them here,
 commit them there.
 
 Created {{TODAY}} from workcraft, workflow `solo-fork`.
@@ -43,7 +43,7 @@ Run from `{{MAIN_CHECKOUT}}/` (the `{{SLUG}}-worktree` skill has the full steps)
 - Review: `git worktree add --detach ../{{PROJECT}}-Review-<topic> <head-sha>`
 - Test: `git -C ../{{PROJECT}}-Test checkout --detach <sha>`
 - Role skills: `"{{WORKCRAFT}}/core/scripts/role-skills.sh" <worktree> <role>`
-- Personal config: `"{{WORKCRAFT}}/core/scripts/link-config.sh" "{{OVERLAY}}/config" <worktree>`
+- Personal config: `"{{WORKCRAFT}}/core/scripts/link-config.sh" "{{LEEWAY}}/config" <worktree>`
 
 ## Knowledge
 

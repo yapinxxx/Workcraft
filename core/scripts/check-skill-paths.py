@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[2]
 workflow = root / "workflows" / os.environ["WORKFLOW"]
 knowledge = Path(os.environ["KNOWLEDGE"])
 slug = os.environ["SLUG"]
-paths = {name: os.environ[name] for name in ("WORKSPACE", "KNOWLEDGE", "OVERLAY")}
+paths = {name: os.environ[name] for name in ("WORKSPACE", "KNOWLEDGE", "LEEWAY")}
 paths["WORKCRAFT"] = str(root)
 issues = 0
 

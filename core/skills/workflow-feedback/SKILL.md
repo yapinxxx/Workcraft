@@ -7,8 +7,8 @@ description: Record and route findings about the {{PROJECT}} workflow itself —
 
 The workflow this project uses came from workcraft (`{{WORKCRAFT}}`). Projects improve it:
 findings are noted while working, custom ones change only this project, general ones flow back
-to workcraft. Notes file: `{{OVERLAY}}/WORKFLOW-NOTES.md` (linked into the workspace). The
-overlay `{{OVERLAY}}` is this project's private repo for its workflow files; commit notes and
+to workcraft. Notes file: `{{LEEWAY}}/WORKFLOW-NOTES.md` (linked into the workspace). The
+Leeway `{{LEEWAY}}` is this project's private repo for its workflow files; commit notes and
 custom changes there after the owner's review.
 
 ## 1. Note the finding (when it happens)
@@ -28,7 +28,7 @@ step is missing"), or a handoff failed because of the workflow, not the code.
 
 ## 2. Apply a custom finding
 
-Propose the exact edit to this project's copy (`ROLES.md`, the active client entry file in `{{OVERLAY}}`, or a
+Propose the exact edit to this project's copy (`ROLES.md`, the active client entry file in `{{LEEWAY}}`, or a
 skill under `{{KNOWLEDGE}}/skills/`), wait for the owner's yes, apply it, then set the line to
 `Status: applied (<file>)`. Workcraft and the product repo are not touched.
 
@@ -54,7 +54,7 @@ skill under `{{KNOWLEDGE}}/skills/`), wait for the owner's yes, apply it, then s
 4. Show all proposals in one list with their crossing-check verdict; set each line to
    `Status: proposed (crossing check: pass)`. Wait for the owner to pick (yes / change / drop).
    A yes sets `Status: approved (<date>)`; the approved text stays in the notes line, in the
-   overlay. Nothing is written to workcraft yet.
+   Leeway. Nothing is written to workcraft yet.
 5. **Cooling-off:** an approved rule waits at least 7 days, until a later weekly check. Then
    it gets a second crossing check (a fresh reviewer again) and the owner reads it once more;
    only if both still pass does it go on. A detail that felt normal right after the problem is

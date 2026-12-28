@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Seed the example project's overlay and knowledge repo with the records the skill evals expect.
-# Usage: seed-fixture.sh <overlay> <knowledge>   (called by run.sh; never on a real project)
+# Seed the example project's Leeway and knowledge repo with the records the skill evals expect.
+# Usage: seed-fixture.sh <leeway> <knowledge>   (called by run.sh; never on a real project)
 set -euo pipefail
 Ov="$1"; Kn="$2"
 [ -e "$Ov/.workcraft-fixture" ] || { echo "seed-fixture: $Ov is not an eval fixture" >&2; exit 1; }
