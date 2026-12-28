@@ -28,6 +28,9 @@ project, never a name.
 - **Leeway repo per project.** `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
   `project.env`, `.workcraft` (adopted version) and `config/` into a private Leeway repo and
   symlinks them into the workspace; the product repo is never touched.
+- **Named frameworks.** `workflows/README.md` defines the Workcraft framework (default, code
+  projects) and the Vault framework (notes vaults, in trial). A project records it as `FRAMEWORK=`
+  in `workcraft.env`; without the line it uses the default, so existing projects need no change.
 - **Several workflows.** `core/` keeps what every workflow shares; `workflows/team-forge-pr/`
   (team repo, reviewed PRs) and `workflows/solo-fork/` (one person on a fork) hold roles,
   workspace docs, the worktree skill and the role → skill mapping.

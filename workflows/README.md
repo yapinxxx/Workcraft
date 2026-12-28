@@ -1,5 +1,23 @@
 # workflows
 
+## Frameworks
+
+A framework is the overall shape of a project; a workflow is one way of running it.
+
+| Framework | Fits | Setting | Workflows |
+|---|---|---|---|
+| **Workcraft framework** (default) | A code project | none, or `FRAMEWORK=workcraft` | `team-forge-pr`, `solo-fork` |
+| **Vault framework** (in trial) | A notes vault run by managers, with no code of its own | `FRAMEWORK=vault` | [`notes-vault`](../docs/proposals/notes-vault-workflow.md), still a proposal |
+
+- **Where it is recorded:** `FRAMEWORK=` in `workcraft.env` in the project's knowledge repo. A project
+  without the line uses the Workcraft framework.
+- **How people and agents see it:** a project on another framework names it in the first lines of its
+  knowledge repo's `README.md` and of the instructions its agents load (`CLAUDE.md`, `AGENTS.md`).
+- **Folder names stay plain:** `<Project>-Knowledge`, without the framework's name.
+- `new-project.sh` does not read `FRAMEWORK=`. It sets up the Workcraft framework only.
+
+## Workflows
+
 Each workflow is one way of running a kind of project. It holds only what differs between
 workflows (roles, workspace docs, the worktree skill, role → skill mapping); everything shared
 lives in [`../core/`](../core/README.md). A project picks one with `WORKFLOW=` in its

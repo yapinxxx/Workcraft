@@ -70,7 +70,7 @@ separate preview and decision.
 
 | File | Holds | Shared |
 | --- | --- | --- |
-| `workcraft.env` in Project Knowledge | Facts that are the same on every device: name, slug, project URL, workflow, main branch, forge, commit language | With the shared part |
+| `workcraft.env` in Project Knowledge | Facts that are the same on every device: name, slug, project URL, framework, workflow, main branch, forge, commit language | With the shared part |
 | Device settings: `~/.config/workcraft/projects/<slug>.env`, or `private/device.env` in Project Knowledge | Real paths on this device: workspace, Leeway, Knowledge, vault, skill folders | Never |
 
 Setup reads both files as plain `KEY=value` lines from a fixed list of keys. It never runs
