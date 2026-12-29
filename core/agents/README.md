@@ -26,7 +26,7 @@ Use a trusted, private shell settings file. Keep it outside disposable workspace
 The project selects each role's home. Dotfiles may supply absolute device paths.
 Keep the confirmed decision in Project Knowledge so deleting Leeway loses no rule.
 
-For a team, set `MANAGER_HOME` to one folder outside the code workspace, overlay
+For a team, set `MANAGER_HOME` to one folder outside the code workspace, Leeway
 and knowledge repo. Bootstrap asks on an interactive terminal when unset and stops
 before writing in unattended mode. Save the choice in your own settings. Bootstrap
 prints a separate activation command so you can inspect the target before linking.

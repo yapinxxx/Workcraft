@@ -70,7 +70,7 @@ separate preview and decision.
 
 | File | Holds | Shared |
 | --- | --- | --- |
-| `workcraft.env` in Project Knowledge | Facts that are the same on every device: name, slug, project URL, workflow, main branch, forge, commit language | With the shared part |
+| `workcraft.env` in Project Knowledge | Facts that are the same on every device: name, slug, project URL, framework, workflow, main branch, forge, commit language | With the shared part |
 | Device settings: `~/.config/workcraft/projects/<slug>.env`, or `private/device.env` in Project Knowledge | Real paths on this device: workspace, Leeway, Knowledge, vault, skill folders | Never |
 
 Setup reads both files as plain `KEY=value` lines from a fixed list of keys. It never runs
@@ -129,11 +129,11 @@ normal review process.
 
 ## Migration and acceptance
 
-The current Overlay may contain hand-written rules, device paths and open findings.
+An existing Leeway may contain hand-written rules, device paths and open findings.
 Treat it as valuable until its contents have been reviewed. This proposal changes
 the existing layout and would require a MINOR release before 1.0.
 
-1. Inventory a copy of the old Overlay. Classify each item using the table above.
+1. Inventory a copy of the existing Leeway. Classify each item using the table above.
    Keep unresolved private findings in the Manager folder for owner review. Never infer permission
    to publish knowledge from the product's visibility.
 2. Preview generation on a disposable copy. Show paths, sources and conflicts. When
@@ -157,7 +157,7 @@ the existing layout and would require a MINOR release before 1.0.
    be refused. Clone the shared part alone and check that it has no device paths.
 
 These are proposed checks. Generator changes, any live migration and retirement of
-the old Overlay require separate implementation work.
+the existing Leeway require separate implementation work.
 
 ## Not adopted
 

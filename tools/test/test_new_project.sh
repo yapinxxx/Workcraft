@@ -12,12 +12,12 @@ for wf in team-forge-pr solo-fork; do
     rm -rf "$HOME/src"
     Env="$(example_env "$wf")"
     check "$wf: bootstrap succeeds" bash "$NP" "$Env"
-    Ov="$HOME/src/Acme-Overlay"; Ws="$HOME/src/Acme-Project"; Kn="$HOME/src/Acme-Knowledge"
+    Ov="$HOME/src/Acme-Leeway"; Ws="$HOME/src/Acme-Project"; Kn="$HOME/src/Acme-Knowledge"
     for f in README.md CLAUDE.md AGENTS.md ROLES.md HANDOFF.template.md role-skills.conf WORKFLOW-NOTES.md; do
-        check "$wf: $f in overlay"          test -f "$Ov/$f"
+        check "$wf: $f in Leeway"          test -f "$Ov/$f"
         eq    "$wf: $f linked into workspace" "$Ov/$f" "$(readlink "$Ws/$f")"
     done
-    check "$wf: overlay is a git repo"   test -d "$Ov/.git"
+    check "$wf: Leeway is a git repo"   test -d "$Ov/.git"
     check "$wf: .workcraft records source" grep -q "^source=$Repo$" "$Ov/.workcraft"
     check "$wf: worktree skill rendered" test -f "$Kn/skills/acme-worktree/SKILL.md"
     check "$wf: core skills rendered"    test -f "$Kn/skills/acme-workflow-feedback/SKILL.md"
@@ -65,7 +65,7 @@ for wf in team-forge-pr solo-fork; do
     check "$wf: Codex workspace skills link" bash "$Repo/core/scripts/role-skills.sh" "$Ws" none codex "$Kn"
     check "$wf: Codex resume skill available" test -f "$Ws/.agents/skills/acme-knowledge-resume/SKILL.md"
     eq    "$wf: no placeholder left" "" "$(grep -rl '{{[A-Z_]*}}' "$Ov" "$Kn" --exclude-dir=.git)"
-    check "$wf: overlay records the workflow" grep -qx "WORKFLOW=$wf" "$Ov/project.env"
+    check "$wf: Leeway records the workflow" grep -qx "WORKFLOW=$wf" "$Ov/project.env"
     eq    "$wf: rerun writes nothing" "" "$(bash "$NP" "$Env" | grep -E '^(wrote|linked)')"
 done
 

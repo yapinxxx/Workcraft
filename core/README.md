@@ -7,7 +7,7 @@ host or person. What differs between workflows (roles, workspace docs, the workt
 | Path | What | Used how |
 |---|---|---|
 | [`agreement/AGREEMENT.md`](agreement/AGREEMENT.md) | Working rules for agents: when to ask, review gates, reporting, git | Referenced by workspace `CLAUDE.md` and `AGENTS.md` |
-| [`workspace/`](workspace/) | `WORKFLOW-NOTES.template.md` (findings about the workflow, tagged general or custom), `HANDOFF.template.md` (one task assignment) | Copied into the overlay |
+| [`workspace/`](workspace/) | `WORKFLOW-NOTES.template.md` (findings about the workflow, tagged general or custom), `HANDOFF.template.md` (one task assignment) | Copied into Leeway |
 | [`knowledge/`](knowledge/) | Knowledge repo skeleton: `README`, `GOVERNANCE`, `WORK`, `CLEANUP`, `templates/` | Copied into a new knowledge repo |
 | [`skills/`](skills/) | `knowledge-resume`, `knowledge-capture`, `knowledge-closeout`, `workflow-feedback` (each workflow adds its own `worktree`) | Filled in and copied into the knowledge repo's `skills/` |
 | [`scripts/`](scripts/) | `new-project.sh`, `role-skills.sh`, `link-config.sh` | Run from here |
@@ -35,7 +35,7 @@ Set in `project.env` (see [`../projects/example/project.env`](../projects/exampl
 | `{{WORKFLOW}}` | Folder in `workflows/` | `team-forge-pr` |
 | `{{SLUG}}` | Lowercase name, used in skill names | `acme` |
 | `{{WORKSPACE}}` | Absolute path of the workspace folder (holds the role folders) | `/home/me/src/Acme-Project` |
-| `{{OVERLAY}}` | Absolute path of the project's private overlay repo (workspace files, notes, config) | `/home/me/src/Acme-Overlay` |
+| `{{LEEWAY}}` | Absolute path of the project's private Leeway repo (workspace files, notes, config) | `/home/me/src/Acme-Leeway` |
 | `{{MAIN_CHECKOUT}}` | Folder in the workspace that owns `.git` (reference copy of the main branch) | `Acme` |
 | `{{KNOWLEDGE}}` | Absolute path of the knowledge repo | `/home/me/src/Acme-Knowledge` |
 | `{{MAIN_BRANCH}}` | Integration branch | `main` |

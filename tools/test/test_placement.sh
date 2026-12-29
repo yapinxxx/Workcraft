@@ -14,6 +14,16 @@ check_not "unattended setup requires a decision" bash "$Bootstrap" "$HOME/missin
 check_not "missing decision leaves no workspace" test -e "$HOME/src"
 check_not "refuse code-side Manager" env MANAGER_HOME="$HOME/src/Acme-Project/App" bash "$Bootstrap" "$HOME/missing.env"
 check "bootstrap project" bash "$Bootstrap" "$Env"
+sed 's/^LEEWAY=/OVERLAY=/' "$HOME/missing.env" > "$HOME/legacy.env"
+echo 'MANAGER_HOME="$OVERLAY/Manager"' >> "$HOME/legacy.env"
+echo 'SLUG=legacy' >> "$HOME/legacy.env"
+echo 'unset KNOWLEDGE' >> "$HOME/legacy.env"
+if "$Setup" "$HOME/legacy.env" manager codex >"$HOME/legacy.log" 2>&1; then
+    fail "legacy team settings accepted"
+fi
+check "explain key migration" grep -Fq 'Rename OVERLAY to LEEWAY' "$HOME/legacy.log"
+check_not "no legacy Manager writes" test -e "$HOME/src/Acme-Leeway/Manager"
+check_not "reject nested Manager after migration" env MANAGER_HOME="$HOME/src/Acme-Leeway/Manager" "$Setup" "$HOME/missing.env" manager codex
 repo "$HOME/Notes"
 Mgr="$HOME/Notes/1. Projects/Acme-Manager"
 check_not "unknown client" "$Setup" "$Env" manager other
@@ -50,9 +60,9 @@ check "vault role knows intake" grep -q 'intake' "$HOME/Notes/AGENTS.md"
 check_not "vault Manager stays in project" env MANAGER_HOME="$HOME/elsewhere" "$Setup" "$HOME/vault.env" manager codex
 check "Coordinator placement" env COORDINATOR_HOME="$HOME/review" "$Setup" "$Env" coordinator claude
 check "Coordinator skill" test -f "$HOME/review/.claude/skills/context-engineering/SKILL.md"
-mv "$HOME/src/Acme-Overlay" "$HOME/disconnected"
+mv "$HOME/src/Acme-Leeway" "$HOME/disconnected"
 unlink "$Mgr/.agents/skills/context-engineering"
-check "regenerate Manager without overlay" "$Setup" "$Env" manager codex
+check "regenerate Manager without Leeway" "$Setup" "$Env" manager codex
 check "regenerated Manager link" test -f "$Mgr/.agents/skills/context-engineering/SKILL.md"
 check_not "missing skill source" env ROLE_SKILLS_SRC="$HOME/absent" "$Setup" "$Env" manager codex
 for client in codex claude; do

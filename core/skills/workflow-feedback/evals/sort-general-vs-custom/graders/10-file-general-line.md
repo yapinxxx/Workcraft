@@ -1,6 +1,6 @@
 ---
 type: regex
-target: { source: file, path: Acme-Overlay/WORKFLOW-NOTES.md }
+target: { source: file, path: Acme-Leeway/WORKFLOW-NOTES.md }
 pattern: '\[general\].*(merge.base|whole range).*Status: open'
 flags: i
 match: contains

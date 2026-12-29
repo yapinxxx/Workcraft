@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[2]
 workflow = root / "workflows" / os.environ["WORKFLOW"]
 knowledge = Path(os.environ["KNOWLEDGE"])
 slug = os.environ["SLUG"]
-paths = {name: os.environ[name] for name in ("WORKSPACE", "KNOWLEDGE", "OVERLAY")}
+paths = {name: os.environ[name] for name in ("WORKSPACE", "KNOWLEDGE", "LEEWAY")}
 paths["WORKCRAFT"] = str(root)
 issues = 0
 
@@ -44,6 +44,9 @@ def changed_paths(template, actual):
                 source = re.sub(r"\n[ \t]+(?=`)", " ", body)
             else:
                 source = body
+                if line.startswith("Leeway `{{LEEWAY}}`"):
+                    # Older feedback skills label this same field "overlay".
+                    source = re.sub(r"^([ \t]*)overlay (?=`)", r"\1Leeway ", body, flags=re.M)
         expected = re.sub(r"{{(\w+)}}", lambda m: values[m[1]], reference)
         candidates = [s.strip() for s in source.splitlines() if s.strip().startswith(label)]
         if not candidates or not all(s.startswith(expected) for s in candidates):

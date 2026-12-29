@@ -28,6 +28,8 @@ def manager_home(workflow):
         return home
     if workflow != "team-forge-pr":
         sys.exit("This workflow has no Manager.")
+    if ENV.get("OVERLAY"):
+        sys.exit("Rename OVERLAY to LEEWAY in the team settings before configuring roles.")
     workspace = Path(ENV["WORKSPACE"]).resolve()
     value = ENV.get("MANAGER_HOME")
     if not value and sys.stdin.isatty():
@@ -37,7 +39,7 @@ def manager_home(workflow):
     home = absolute(value, "MANAGER_HOME")
     if home.is_relative_to(workspace) or workspace.is_relative_to(home):
         sys.exit("Select a separate Manager folder outside the code workspace.")
-    for key in ("OVERLAY", "KNOWLEDGE"):
+    for key in ("LEEWAY", "KNOWLEDGE"):
         if ENV.get(key) and home.is_relative_to(Path(ENV[key]).resolve()):
             sys.exit(f"Keep the Manager outside {key}.")
     return home

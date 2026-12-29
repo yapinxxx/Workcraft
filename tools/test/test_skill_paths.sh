@@ -7,6 +7,18 @@ for workflow in team-forge-pr solo-fork; do
     B="$HOME/$workflow B"
     check "$workflow bootstrap A" env HOME="$A" bash "$Setup" "$Env"
     check "$workflow current paths" env HOME="$A" bash "$Setup" "$Env" --check-paths
+    feedback="$A/src/Acme-Knowledge/skills/acme-workflow-feedback/SKILL.md"
+    cp "$feedback" "$HOME/original"
+    sed -i 's/^Leeway `/overlay `/' "$feedback"
+    echo 'Owner edit' >> "$feedback"
+    cp "$feedback" "$HOME/legacy"
+    check "$workflow old label, same path" env HOME="$A" bash "$Setup" "$Env" --check-paths
+    check "$workflow upgrade rerun" env HOME="$A" bash "$Setup" "$Env"
+    check "$workflow feedback preserved" cmp "$feedback" "$HOME/legacy"
+    sed -i '/^overlay `/s|Acme-Leeway|Acme-Leeway-old|' "$feedback"
+    grep '^overlay `' "$HOME/legacy" | sed 's/^overlay /Leeway /' >> "$feedback"
+    check_not "$workflow current label cannot hide stale old path" env HOME="$A" bash "$Setup" "$Env" --check-paths
+    cp "$HOME/original" "$feedback"
     mkdir -p "$B/src"
     cp -R "$A/src/Acme-Knowledge" "$B/src/"
     manifest="$B/src/Acme-Knowledge/skills/acme-knowledge-resume/SKILL.md"
@@ -18,7 +30,7 @@ for workflow in team-forge-pr solo-fork; do
     eq "$workflow detects five stale skills" 5 "$(grep -c '^Review paths in ' "$HOME/log")"
     check_not "$workflow refuses stale rerun" env HOME="$B" bash "$Setup" "$Env"
     eq "$workflow local edit preserved" "$before" "$(cksum "$manifest")"
-    check_not "$workflow no setup writes" test -e "$B/src/Acme-Overlay"
+    check_not "$workflow no setup writes" test -e "$B/src/Acme-Leeway"
     sed -i "s|$A/|$B/|g" "$B"/src/Acme-Knowledge/skills/*/SKILL.md
     check "$workflow paths corrected" env HOME="$B" bash "$Setup" "$Env" --check-paths
     skill="$B/src/Acme-Knowledge/skills/acme-worktree/SKILL.md"

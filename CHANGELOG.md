@@ -23,11 +23,16 @@ project, never a name.
 - Added Codex workspace and knowledge instructions plus project and role skill links for Codex sessions.
 
 **Breaking** (allowed below 1.0): new layout with `workflows/`, and `project.env` needs
-`WORKFLOW=` and `OVERLAY=`.
+`WORKFLOW=` and `LEEWAY=`. Rename `OVERLAY` to `LEEWAY` before setup or role configuration.
+Keep the same path. Existing workflow-feedback skills retain their original wording.
+Team role setup rejects legacy settings before writing Manager files.
 
-- **Overlay repo per project.** `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
-  `project.env`, `.workcraft` (adopted version) and `config/` into a private overlay repo and
+- **Leeway repo per project.** `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
+  `project.env`, `.workcraft` (adopted version) and `config/` into a private Leeway repo and
   symlinks them into the workspace; the product repo is never touched.
+- **Named frameworks.** `workflows/README.md` defines the Workcraft framework (default, code
+  projects) and the Vault framework (notes vaults, in trial). A project records it as `FRAMEWORK=`
+  in `workcraft.env`; without the line it uses the default, so existing projects need no change.
 - **Several workflows.** `core/` keeps what every workflow shares; `workflows/team-forge-pr/`
   (team repo, reviewed PRs) and `workflows/solo-fork/` (one person on a fork) hold roles,
   workspace docs, the worktree skill and the role → skill mapping.
