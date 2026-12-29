@@ -166,6 +166,16 @@ imported by the workspace `CLAUDE.md`, so a change here reaches every project at
   Leeway and the knowledge repo's skills by hand. Imported files (agreement, profile) update
   by themselves.
 
+### Upgrade from OVERLAY
+
+In each active `project.env`, rename `OVERLAY` to `LEEWAY` and update references to that variable.
+Keep the folder and links in place. Remove any old `OVERLAY` export from the setup shell.
+Team role setup stops if the old setting is still present.
+
+Run `bash core/scripts/new-project.sh <path>/project.env --check-paths` before setup.
+The old workflow-feedback label is accepted. If a path is flagged, check the generated
+field against the configured location and preserve local edits.
+
 ## 7. Tools
 
 | Tool | Use |

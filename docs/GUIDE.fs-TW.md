@@ -132,6 +132,16 @@ Agent 愛守的規則對 `core/agreement/AGREEMENT.md` 佮 `profile/PROFILE.md` 
 - 逐个 Leeway 攏佇 `.workcraft` 記伊是對佗一个版本開始的。
 - **更新**（刁工猶無腳本）：讀兩个版本中間的 CHANGELOG，才 `git diff <old>..<new> -- core workflows/<workflow>`，共你欲愛的改變用手搬入去 Leeway 佮 knowledge repo 的 skill。Import 的檔案（agreement、profile）會家己更新。
 
+### 對 OVERLAY 升級
+
+逐份咧用的 `project.env` 攏愛共 `OVERLAY` 改做 `LEEWAY`，有用著這个變數的所在嘛愛改。
+資料夾佮連結照原本的留咧。若有佇 shell 匯出 `OVERLAY`，愛先提掉。
+若猶有舊設定，團隊角色的設定就會停落來。
+
+設定進前，先跑 `bash core/scripts/new-project.sh <path>/project.env --check-paths`。
+workflow-feedback 舊的標示會當繼續用。若有路徑予伊標出來，共彼个欄位佮設定的所在
+比對看覓，家己改過的文字愛留咧。
+
 ## 7. 工具
 
 | 工具 | 用途 |

@@ -28,6 +28,8 @@ def manager_home(workflow):
         return home
     if workflow != "team-forge-pr":
         sys.exit("This workflow has no Manager.")
+    if ENV.get("OVERLAY"):
+        sys.exit("Rename OVERLAY to LEEWAY in the team settings before configuring roles.")
     workspace = Path(ENV["WORKSPACE"]).resolve()
     value = ENV.get("MANAGER_HOME")
     if not value and sys.stdin.isatty():

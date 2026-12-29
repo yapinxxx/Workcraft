@@ -23,7 +23,9 @@ project, never a name.
 - Added Codex workspace and knowledge instructions plus project and role skill links for Codex sessions.
 
 **Breaking** (allowed below 1.0): new layout with `workflows/`, and `project.env` needs
-`WORKFLOW=` and `LEEWAY=`.
+`WORKFLOW=` and `LEEWAY=`. Rename `OVERLAY` to `LEEWAY` before setup or role configuration.
+Keep the same path. Existing workflow-feedback skills retain their original wording.
+Team role setup rejects legacy settings before writing Manager files.
 
 - **Leeway repo per project.** `new-project.sh` writes the workspace files, `WORKFLOW-NOTES.md`,
   `project.env`, `.workcraft` (adopted version) and `config/` into a private Leeway repo and
