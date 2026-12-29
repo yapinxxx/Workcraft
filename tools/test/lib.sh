@@ -1,6 +1,11 @@
 # Helpers sourced by every test_*.sh. Each test runs with HOME set to a fresh temp dir, so the
 # example project.env ($HOME/src/...) and git's global config both point inside it.
 set -u
+# Tests delete and overwrite files in HOME: only accept one that run.sh created.
+if [ ! -f "$HOME/.workcraft-test-home" ]; then
+    echo "Refusing to use $HOME as a test home. Run: tools/test/run.sh $(basename "$0" .sh)" >&2
+    exit 2
+fi
 Repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 Fails=0
 

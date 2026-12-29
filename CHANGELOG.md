@@ -20,6 +20,8 @@ project, never a name.
 
 ## Unreleased
 
+- Script tests refuse to start outside `tools/test/run.sh`. Started directly, they used the real
+  home and deleted the private deny-list. (From a solo-fork project.)
 - Added Codex workspace and knowledge instructions plus project and role skill links for Codex sessions.
 
 **Breaking** (allowed below 1.0): new layout with `workflows/`, and `project.env` needs

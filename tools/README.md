@@ -10,6 +10,9 @@ which travel inside each skill.
 | [`fs-tw-check.sh`](fs-tw-check.sh) | An fs-TW text has no Mandarin-only words (list in `profile/skills/explain-fs-tw/references/`) | free | `tools/fs-tw-check.sh <file>` |
 | [`evals/`](evals/) | The skills make an agent do the right thing | **quota** | `tools/evals/run.sh` (dry run), then `--yes` |
 
+Start tests only through `tools/test/run.sh [test_name ...]`. It gives each one a temporary home;
+a `test_*.sh` file started directly is refused, because tests delete files in `$HOME`.
+
 Run `tools/test/run.sh` before every commit that touches `core/`, `workflows/` or `tools/`, and
 before tagging. Run the evals before tagging when a skill changed, and after a model change.
 
